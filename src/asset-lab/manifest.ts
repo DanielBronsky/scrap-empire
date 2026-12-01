@@ -1,4 +1,4 @@
-import raw from '../asset-manifest.json';
+import raw from '../../asset-manifest.json';
 
 export type ModelFormat = 'glb' | 'gltf' | 'fbx' | 'obj';
 
@@ -23,7 +23,12 @@ export interface AssetModel {
   id: string;
   name: string;
   library: string;
-  group: string;
+  /** One of manifest.categories (scripts/asset-categories.mjs). */
+  category: string;
+  /** Secondary categories and traits (e.g. "separate-wheels", "animated"). */
+  tags: string[];
+  /** File-name prefix shared with sibling models, if any. */
+  family: string | null;
   preferredFormat: ModelFormat;
   path: string;
   formats: Partial<Record<ModelFormat, string>>;
@@ -39,6 +44,8 @@ export interface AssetModel {
 
 interface Manifest {
   generatedAt: string;
+  categories: string[];
+  byCategory: Record<string, number>;
   libraries: AssetLibrary[];
   models: AssetModel[];
 }

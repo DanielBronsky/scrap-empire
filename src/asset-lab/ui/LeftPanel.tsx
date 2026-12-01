@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { assetUrl, libraryById, manifest, type AssetModel, type ModelFormat } from '../manifest';
 import { useShallow } from 'zustand/react/shallow';
+import { assetUrl, libraryById, manifest, modelById, type AssetModel, type ModelFormat } from '../manifest';
 import { useLab } from '../store';
+import { YARD_PLACEMENTS } from '../yard/yardLayout';
 import { Segmented } from './controls';
 
 const FORMATS: { value: ModelFormat | null; label: string }[] = [
@@ -13,35 +14,105 @@ const FORMATS: { value: ModelFormat | null; label: string }[] = [
 
 function matches(m: AssetModel, q: string) {
   if (!q) return true;
-  const hay = `${m.name} ${m.group} ${m.library} ${(m.nodes ?? []).join(' ')}`.toLowerCase();
+  const hay = `${m.name} ${m.category} ${m.tags.join(' ')} ${m.library} ${(m.nodes ?? []).join(' ')}`.toLowerCase();
   return q.split(/\s+/).every((t) => hay.includes(t));
 }
 
-export function LeftPanel() {
-  const { libraryId, group, search, format, selectedId } = useLab(
-    useShallow((s) => ({ libraryId: s.libraryId, group: s.group, search: s.search, format: s.format, selectedId: s.selectedId })),
+function Thumb({ m }: { m: AssetModel }) {
+  return (
+    <div className="thumb">
+      {m.preview ? (
+        <img src={assetUrl(m.preview)} loading="lazy" alt="" />
+      ) : (
+        <span className="thumb-fallback">{m.preferredFormat.toUpperCase()}</span>
+      )}
+    </div>
   );
-  const { setLibrary, setGroup, setSearch, setFormat, select } = useLab.getState();
+}
+
+/** Yard mode: which assets the demo uses, grouped by library — click to inspect in the lab. */
+function YardList() {
+  const used = useMemo(() => {
+    const counts = new Map<string, number>();
+    YARD_PLACEMENTS.forEach((p) => counts.set(p.model, (counts.get(p.model) ?? 0) + 1));
+    return [...counts.entries()]
+      .map(([id, n]) => ({ m: modelById.get(id)!, n }))
+      .sort((a, b) => a.m.library.localeCompare(b.m.library) || a.m.category.localeCompare(b.m.category));
+  }, []);
+  const open = (id: string) => {
+    useLab.getState().setMode('lab');
+    useLab.getState().select(id);
+  };
+  return (
+    <>
+      <div className="block-title list-title">
+        Assets in demo yard <span className="count">{used.length}</span>
+      </div>
+      <ul className="models">
+        {used.map(({ m, n }) => (
+          <li key={m.id} onClick={() => open(m.id)} title="Open in Asset Lab">
+            <Thumb m={m} />
+            <div className="model-meta">
+              <span className="model-name">{m.name}</span>
+              <span className="model-sub">
+                {libraryById.get(m.library)?.name} · {m.category}
+              </span>
+            </div>
+            <span className="fmt">×{n}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function LeftPanel() {
+  const { mode, libraryId, category, search, format, selectedId } = useLab(
+    useShallow((s) => ({
+      mode: s.mode,
+      libraryId: s.libraryId,
+      category: s.category,
+      search: s.search,
+      format: s.format,
+      selectedId: s.selectedId,
+    })),
+  );
+  const { setLibrary, setCategory, setSearch, setFormat, select } = useLab.getState();
   const listRef = useRef<HTMLUListElement>(null);
 
   const inLibrary = useMemo(
     () => manifest.models.filter((m) => !libraryId || m.library === libraryId),
     [libraryId],
   );
-  const groups = useMemo(() => {
-    const c = new Map<string, number>();
-    inLibrary.forEach((m) => c.set(m.group, (c.get(m.group) ?? 0) + 1));
-    return [...c.entries()].sort((a, b) => (a[0] === 'other' ? 1 : b[0] === 'other' ? -1 : a[0].localeCompare(b[0])));
-  }, [inLibrary]);
+  const categories = useMemo(
+    () =>
+      manifest.categories
+        .map((c) => [c, inLibrary.filter((m) => m.category === c || m.tags.includes(c)).length] as const)
+        .filter(([, n]) => n > 0),
+    [inLibrary],
+  );
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return inLibrary.filter((m) => (!group || m.group === group) && (!format || m.formats[format]) && matches(m, q));
-  }, [inLibrary, group, format, search]);
+    return inLibrary.filter(
+      (m) =>
+        (!category || m.category === category || m.tags.includes(category)) &&
+        (!format || m.formats[format]) &&
+        matches(m, q),
+    );
+  }, [inLibrary, category, format, search]);
 
   // Keep the selected item visible when navigating with the keyboard.
   useEffect(() => {
     listRef.current?.querySelector('.selected')?.scrollIntoView({ block: 'nearest' });
   }, [selectedId]);
+
+  if (mode === 'yard') {
+    return (
+      <aside className="panel left">
+        <YardList />
+      </aside>
+    );
+  }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -76,15 +147,15 @@ export function LeftPanel() {
         <input
           className="search"
           type="search"
-          placeholder="Search models, parts…"
+          placeholder="Search name, tag, part…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <select value={group ?? ''} onChange={(e) => setGroup(e.target.value || null)}>
+        <select value={category ?? ''} onChange={(e) => setCategory(e.target.value || null)}>
           <option value="">All categories ({inLibrary.length})</option>
-          {groups.map(([g, n]) => (
-            <option key={g} value={g}>
-              {g} ({n})
+          {categories.map(([c, n]) => (
+            <option key={c} value={c}>
+              {c} ({n})
             </option>
           ))}
         </select>
@@ -92,23 +163,17 @@ export function LeftPanel() {
       </div>
 
       <div className="block-title list-title">
-        Models <span className="count">{filtered.length}</span>
+        Models <span className="count">{filtered.length} found</span>
       </div>
       <ul className="models" ref={listRef} tabIndex={0} onKeyDown={onKeyDown}>
         {filtered.map((m) => (
           <li key={m.id} className={m.id === selectedId ? 'selected' : ''} onClick={() => select(m.id)}>
-            <div className="thumb">
-              {m.preview ? (
-                <img src={assetUrl(m.preview)} loading="lazy" alt="" />
-              ) : (
-                <span className="thumb-fallback">{m.preferredFormat.toUpperCase()}</span>
-              )}
-            </div>
+            <Thumb m={m} />
             <div className="model-meta">
               <span className="model-name">{m.name}</span>
               <span className="model-sub">
                 {!libraryId && <>{libraryById.get(m.library)?.name} · </>}
-                {m.group}
+                {m.category}
                 {m.animations?.length ? ' · anim' : ''}
                 {m.hasComponents ? ' · parts' : ''}
               </span>

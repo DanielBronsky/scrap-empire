@@ -11,10 +11,16 @@ Format: date — decision — rationale. Newest last. Don't change approved deci
 - 2026-12-01 — Documentation split into `CLAUDE.md` + `docs/*`; `PROJECT_REQUIREMENTS.md` kept as the original approved spec. — Minimize per-session context.
 - 2026-12-01 — Visual presets stored in localStorage (`scrap-empire.asset-lab.presets.v1`) with JSON export/import; material overrides keyed by material name. — Uuids change per load; JSON export lets good presets be committed to the repo.
 - 2026-12-01 — Asset Lab shows raw source units; no automatic rescaling. — Preserve originals; normalization is a production-pipeline decision.
+- 2026-12-01 — Asset Lab is an internal tool with its own entry (`asset-lab.html`) and config (`vite.lab.config.ts`, output `dist-asset-lab/`); code under `src/asset-lab/`. — Keep the future game build free of lab code and of unused assets.
+- 2026-12-01 — 15 categories + tags assigned by rules in `scripts/asset-categories.mjs` (file names + visually checked pack previews). — Machine-readable, regenerable, no invented metadata.
+- 2026-12-01 — Styling = runtime material swap only (original ↔ styled clone from `styling/materialLibrary.ts`); geometry and files untouched. Kenney atlases are not recolored per part; only author-supplied `variation-*.png` atlases can be swapped. — Spec: don't auto-recolor shared palettes; show limits in UI.
+- 2026-12-01 — Lighting presets: Original (neutral), Industrial Daylight (default, main game look), Premium Stylized (rim light, stronger reflections). — Spec §5.
+- 2026-12-01 — Demo yard sizes each placement by a target size in metres instead of pack-wide factors. — Packs use different units; quick, honest comparison.
 
 ## Open questions
 - Unit scale: Anker and Quaternius FBX are in centimetres (crane ≈ 3981 × 3674, taxi ≈ 181 × 131 × 422) while Kenney is ≈ 1 unit per tile. Pick a world unit and per-pack scale factors before building scenes.
 - Quaternius URL: spec says quaternius.com/packs/cars.html, download came from quaternius.itch.io/lowpoly-cars — same pack?
+- Kenney Factory/City Industrial atlases are lavender/blue; our palette is yellow/orange/graphite. Accept, use variation atlases, or allow runtime atlas remap (would be our own derived texture)?
 - How to convert FBX → GLB for production without Blender (and is it needed)?
 - Evidence of human authorship for Kenney packs — which source to cite?
 - Target publishing platforms and their current requirements (not verified).

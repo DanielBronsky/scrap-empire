@@ -4,7 +4,6 @@ import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
 import type { ModelFormat } from '../manifest';
-import type { MaterialSnapshot } from '../store';
 
 export interface LoadedObject {
   object: THREE.Object3D;
@@ -41,43 +40,6 @@ export async function loadModel(url: string, format: ModelFormat): Promise<Loade
       return { object: await loader.loadAsync(url), clips: [] };
     }
   }
-}
-
-export function collectMaterials(root: THREE.Object3D): THREE.Material[] {
-  const set = new Set<THREE.Material>();
-  root.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((m) => set.add(m));
-  });
-  return [...set];
-}
-
-export function snapshotMaterial(m: THREE.Material): MaterialSnapshot {
-  const any = m as THREE.Material & Partial<THREE.MeshStandardMaterial>;
-  return {
-    color: any.color ? '#' + any.color.getHexString() : null,
-    metalness: typeof any.metalness === 'number' ? any.metalness : null,
-    roughness: typeof any.roughness === 'number' ? any.roughness : null,
-  };
-}
-
-/** Frees geometries, materials and textures owned by this object. */
-export function disposeObject(root: THREE.Object3D) {
-  const textures = new Set<THREE.Texture>();
-  root.traverse((o) => {
-    const mesh = o as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    mesh.geometry?.dispose();
-    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-      for (const v of Object.values(m)) if ((v as THREE.Texture)?.isTexture) textures.add(v as THREE.Texture);
-      m.dispose();
-    }
-  });
-  textures.forEach((t) => {
-    (t.source.data as ImageBitmap | undefined)?.close?.();
-    t.dispose();
-  });
 }
 
 export function geometryStats(root: THREE.Object3D) {

@@ -5,6 +5,9 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { modelById } from '../manifest';
 import { useLab, type CameraPreset } from '../store';
+import { YARD_RADIUS } from '../yard/yardLayout';
+import { YardScene } from '../yard/YardScene';
+import { LIGHTING_PRESETS } from './lighting';
 import { ModelStage } from './ModelStage';
 
 const FOV = 40;
@@ -22,11 +25,12 @@ interface OrbitLike extends THREE.EventDispatcher<{ change: object }> {
 
 const DEFAULT_DIR = new THREE.Vector3(1.2, 0.9, 1.6).normalize();
 
-/** Effective size of the model after user scale. */
+/** Effective scene size: the demo yard, or the model after user scale. */
 function useModelRadius() {
   const radius = useLab((s) => s.loaded?.radius ?? 1);
   const scale = useLab((s) => s.scale);
-  return radius * scale;
+  const yard = useLab((s) => s.mode === 'yard');
+  return yard ? YARD_RADIUS : radius * scale;
 }
 
 /** Positions the active camera for presets, camera-type switches and newly loaded models. */
@@ -35,7 +39,7 @@ function CameraRig() {
   const size = useThree((s) => s.size);
   const controls = useThree((s) => s.controls) as unknown as OrbitLike | null;
   const request = useLab((s) => s.cameraRequest);
-  const sizeY = useLab((s) => (s.loaded?.size[1] ?? 1) * s.scale);
+  const sizeY = useLab((s) => (s.mode === 'yard' ? 2 : (s.loaded?.size[1] ?? 1) * s.scale));
   const radius = useModelRadius();
   const lastDir = useRef(DEFAULT_DIR.clone());
   const handled = useRef(-1);
@@ -86,6 +90,7 @@ function StudioEnvironment() {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const envLight = useLab((s) => s.view.envLight);
+  const lighting = useLab((s) => s.view.lighting);
   useEffect(() => {
     const pmrem = new THREE.PMREMGenerator(gl);
     const room = new RoomEnvironment();
@@ -98,14 +103,22 @@ function StudioEnvironment() {
       pmrem.dispose();
     };
   }, [gl, scene]);
+  // Dev-only hook for automated checks (renderer.info.memory after model switches).
   useEffect(() => {
-    scene.environmentIntensity = envLight;
-  }, [scene, envLight]);
+    if (import.meta.env.DEV) (window as unknown as { __gl?: THREE.WebGLRenderer }).__gl = gl;
+  }, [gl]);
+  useEffect(() => {
+    const p = LIGHTING_PRESETS[lighting];
+    scene.environmentIntensity = p.environment * envLight;
+    gl.toneMapping = p.toneMapping;
+    gl.toneMappingExposure = p.exposure;
+  }, [gl, scene, envLight, lighting]);
   return null;
 }
 
 function Lights() {
   const view = useLab((s) => s.view);
+  const preset = LIGHTING_PRESETS[view.lighting];
   const r = Math.max(useModelRadius(), 0.5);
   const light = useRef<THREE.DirectionalLight>(null);
 
@@ -116,25 +129,35 @@ function Lights() {
     cam.left = cam.bottom = -r * 1.6;
     cam.right = cam.top = r * 1.6;
     cam.near = 0.01;
-    cam.far = r * 12;
+    cam.far = r * 14;
     cam.updateProjectionMatrix();
     l.shadow.mapSize.set(view.shadowQuality, view.shadowQuality);
     l.shadow.map?.dispose();
     l.shadow.map = null;
     l.shadow.intensity = view.shadowIntensity;
+    l.shadow.radius = preset.shadowRadius;
     l.shadow.bias = -0.0005;
-    l.shadow.normalBias = r * 0.01;
-  }, [r, view.shadowQuality, view.shadowIntensity]);
+    l.shadow.normalBias = r * 0.004;
+  }, [r, view.shadowQuality, view.shadowIntensity, preset]);
 
+  const [kx, ky, kz] = preset.key.dir;
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#3a3530', 0.35]} />
+      <hemisphereLight args={[preset.hemisphere.sky, preset.hemisphere.ground, preset.hemisphere.intensity * view.keyLight]} />
       <directionalLight
         ref={light}
-        position={[r * 2.5, r * 4, r * 1.8]}
-        intensity={view.keyLight}
+        position={[r * kx, r * ky, r * kz]}
+        color={preset.key.color}
+        intensity={preset.key.intensity * view.keyLight}
         castShadow={view.shadows}
       />
+      {preset.rim && (
+        <directionalLight
+          position={preset.rim.dir.map((v) => v * r) as [number, number, number]}
+          color={preset.rim.color}
+          intensity={preset.rim.intensity * view.keyLight}
+        />
+      )}
     </>
   );
 }
@@ -178,24 +201,33 @@ function Floor() {
 
 export function Viewport() {
   const selectedId = useLab((s) => s.selectedId);
+  const mode = useLab((s) => s.mode);
   const cameraMode = useLab((s) => s.cameraMode);
   const background = useLab((s) => s.view.background);
-  const model = selectedId ? modelById.get(selectedId) : undefined;
+  const model = selectedId && mode === 'lab' ? modelById.get(selectedId) : undefined;
 
+  // PCF + per-preset shadow.radius = soft shadows (PCFSoftShadowMap was removed from three).
   return (
-    <Canvas shadows dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: false }}>
+    <Canvas shadows="percentage" dpr={[1, 2]} gl={{ antialias: true, preserveDrawingBuffer: false }}>
       <color attach="background" args={[background]} />
       {cameraMode === 'perspective' ? (
         <PerspectiveCamera makeDefault fov={FOV} position={[3, 2.5, 4]} />
       ) : (
         <OrthographicCamera makeDefault position={[3, 2.5, 4]} />
       )}
-      <OrbitControls makeDefault enableDamping dampingFactor={0.12} />
+      {/* Yard = fixed isometric game view: zoom + pan only. */}
+      <OrbitControls makeDefault enableDamping dampingFactor={0.12} enableRotate={mode !== 'yard'} />
       <CameraRig />
       <StudioEnvironment />
       <Lights />
-      <Floor />
-      {model && <ModelStage key={model.id} model={model} />}
+      {mode === 'yard' ? (
+        <YardScene />
+      ) : (
+        <>
+          <Floor />
+          {model && <ModelStage key={model.id} model={model} />}
+        </>
+      )}
     </Canvas>
   );
 }

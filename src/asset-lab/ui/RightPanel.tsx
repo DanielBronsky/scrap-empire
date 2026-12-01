@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import type * as THREE from 'three';
 import { downloadPresets, sanitizePresets } from '../presets';
+import type { Look, MaterialSlot } from '../styling/lookSet';
+import { LIGHTING_PRESETS, type LightingPresetId } from '../viewer/lighting';
 import { assetUrl, libraryById, modelById } from '../manifest';
 import { useLab, VIEW_DEFAULTS, type ShadowQuality } from '../store';
 import { ColorInput, Row, Section, Segmented, Slider, Toggle } from './controls';
@@ -57,7 +58,10 @@ function ModelInfo() {
           </>
         )}
         <dt>Category</dt>
-        <dd>{model.group}</dd>
+        <dd>
+          {model.category}
+          {model.tags.length > 0 && <span className="tags"> · {model.tags.join(', ')}</span>}
+        </dd>
         <dt>Loaded</dt>
         <dd>{model.preferredFormat.toUpperCase()}</dd>
         <dt>Formats</dt>
@@ -70,10 +74,12 @@ function ModelInfo() {
           <>
             <dt>Size</dt>
             <dd>{info.size.map((v) => fmt(v * scale)).join(' × ')}</dd>
-            <dt>Geometry</dt>
+            <dt>Polygons</dt>
             <dd>
-              {info.meshes} mesh · {info.triangles.toLocaleString()} tris · {info.vertices.toLocaleString()} verts
+              {info.triangles.toLocaleString()} tris · {info.vertices.toLocaleString()} verts · {info.meshes} mesh
             </dd>
+            <dt>Materials</dt>
+            <dd>{info.slots.length}</dd>
           </>
         )}
       </dl>
@@ -160,34 +166,50 @@ function Transform() {
   );
 }
 
-function MaterialEditor({ material }: { material: THREE.Material }) {
-  const loaded = useLab((s) => s.loaded)!;
-  const override = useLab((s) => s.overrides[material.uuid]);
+const RECIPE_LABEL: Record<string, string> = {
+  atlasMatte: 'atlas · matte',
+  atlasSemiGloss: 'atlas · semi-gloss',
+};
+
+function MaterialEditor({ slot }: { slot: MaterialSlot }) {
+  const look = useLab((s) => s.view.look);
+  const override = useLab((s) => s.overrides[slot.id]);
   const { setOverride, resetMaterial } = useLab.getState();
-  const orig = loaded.originals.get(material.uuid)!;
-  const color = override?.color ?? orig.color;
-  const metalness = override?.metalness ?? orig.metalness;
-  const roughness = override?.roughness ?? orig.roughness;
-  const map = (material as THREE.MeshStandardMaterial).map;
+  const active = look === 'styled' ? slot.styled : slot.original;
+  const snap = look === 'styled' ? slot.snapStyled : slot.snapOriginal;
+  const color = override?.color ?? snap.color;
+  const metalness = override?.metalness ?? snap.metalness;
+  const roughness = override?.roughness ?? snap.roughness;
 
   return (
     <div className={`material ${override ? 'edited' : ''}`}>
       <div className="material-head">
         <span className="swatch" style={{ background: color ?? 'transparent' }} />
-        <span className="material-name">{material.name || '(unnamed)'}</span>
-        <span className="material-type">{material.type.replace(/^Mesh|Material$/g, '')}</span>
+        <span className="material-name">{slot.name || '(unnamed)'}</span>
+        <span className="material-type">
+          {active.type.replace(/^Mesh|Material$/g, '')}
+          {look === 'styled' && ` · ${RECIPE_LABEL[slot.recipe] ?? slot.recipe}`}
+        </span>
         {override && (
-          <button className="link" onClick={() => resetMaterial(material.uuid)}>
+          <button className="link" onClick={() => resetMaterial(slot.id)}>
             reset
           </button>
         )}
       </div>
-      {map && (
-        <div className="material-note">
-          texture: {(map.image as { src?: string } | undefined)?.src?.split('/').pop() ?? map.name ?? 'embedded'}
+      {slot.atlas && (
+        <div className="material-note warn">
+          Shared palette atlas <b>{slot.atlas}</b> · {slot.meshCount} mesh{slot.meshCount === 1 ? '' : 'es'}. Base color multiplies
+          the whole atlas, so every part using this material changes together; per-part recolor would need atlas editing.
         </div>
       )}
-      {color !== null && <ColorInput label="Base color" value={color} onChange={(v) => setOverride(material.uuid, { color: v })} />}
+      {metalness === null && (
+        <div className="material-note">
+          {active.type}: no metalness/roughness. Switch Look → Styled to preview it as PBR.
+        </div>
+      )}
+      {color !== null && (
+        <ColorInput label={slot.atlas ? 'Atlas tint' : 'Base color'} value={color} onChange={(v) => setOverride(slot.id, { color: v })} />
+      )}
       <Slider
         label="Metalness"
         value={metalness ?? 0}
@@ -195,7 +217,7 @@ function MaterialEditor({ material }: { material: THREE.Material }) {
         min={0}
         max={1}
         step={0.01}
-        onChange={(v) => setOverride(material.uuid, { metalness: v })}
+        onChange={(v) => setOverride(slot.id, { metalness: v })}
       />
       <Slider
         label="Roughness"
@@ -204,9 +226,30 @@ function MaterialEditor({ material }: { material: THREE.Material }) {
         min={0}
         max={1}
         step={0.01}
-        onChange={(v) => setOverride(material.uuid, { roughness: v })}
+        onChange={(v) => setOverride(slot.id, { roughness: v })}
       />
     </div>
+  );
+}
+
+/** Alternative atlases shipped by the pack author (Kenney "variation-*"), if this model uses an atlas. */
+function AtlasVariants() {
+  const loaded = useLab((s) => s.loaded);
+  const selectedId = useLab((s) => s.selectedId);
+  const atlas = useLab((s) => s.atlas);
+  const lib = selectedId ? libraryById.get(modelById.get(selectedId)!.library) : undefined;
+  if (!loaded || !lib?.textureVariations.length || !loaded.slots.some((s) => s.atlas)) return null;
+  return (
+    <Row label="Atlas">
+      <Segmented<string | null>
+        options={[
+          { value: null, label: 'default' },
+          ...lib.textureVariations.map((v) => ({ value: v, label: v.split('/').pop()!.replace(/^variation-|\.png$/g, ''), title: v })),
+        ]}
+        value={atlas}
+        onChange={(v) => useLab.getState().setAtlas(v)}
+      />
+    </Row>
   );
 }
 
@@ -214,10 +257,9 @@ function Materials() {
   const loaded = useLab((s) => s.loaded);
   const edited = useLab((s) => Object.keys(s.overrides).length);
   if (!loaded) return null;
-  const nonPbr = loaded.materials.some((m) => !(m as THREE.MeshStandardMaterial).isMeshStandardMaterial);
   return (
     <Section
-      title={`Materials (${loaded.materials.length})`}
+      title={`Materials (${loaded.slots.length})`}
       actions={
         edited > 0 && (
           <button className="link" onClick={() => useLab.setState({ overrides: {} })}>
@@ -226,10 +268,69 @@ function Materials() {
         )
       }
     >
-      {nonPbr && <div className="material-note">Non-PBR materials (FBX/OBJ Phong): metalness/roughness not available.</div>}
-      {loaded.materials.map((m) => (
-        <MaterialEditor key={m.uuid} material={m} />
+      <AtlasVariants />
+      {loaded.slots.map((m) => (
+        <MaterialEditor key={m.id} slot={m} />
       ))}
+    </Section>
+  );
+}
+
+/** Original vs styled materials + lighting preset. Same unmodified model in every combination. */
+function LookControls() {
+  const look = useLab((s) => s.view.look);
+  const lighting = useLab((s) => s.view.lighting);
+  const { setView } = useLab.getState();
+  return (
+    <Section title="Look">
+      <Row label="Materials">
+        <Segmented<Look>
+          options={[
+            { value: 'original', label: 'Original' },
+            { value: 'styled', label: 'Styled', title: 'Scrap Empire material library (press C to compare)' },
+          ]}
+          value={look}
+          onChange={(v) => setView('look', v)}
+        />
+      </Row>
+      <Row label="Lighting">
+        <Segmented<LightingPresetId>
+          options={(Object.keys(LIGHTING_PRESETS) as LightingPresetId[]).map((id) => ({
+            value: id,
+            label: LIGHTING_PRESETS[id].label.replace('Industrial ', '').replace(' Stylized', ''),
+            title: LIGHTING_PRESETS[id].label,
+          }))}
+          value={lighting}
+          onChange={(v) => setView('lighting', v)}
+        />
+      </Row>
+      <div className="material-note">
+        {LIGHTING_PRESETS[lighting].label}: {LIGHTING_PRESETS[lighting].description} Press <kbd>C</kbd> to flip Original/Styled.
+      </div>
+    </Section>
+  );
+}
+
+function YardInfo() {
+  const stats = useLab((s) => s.yardStats);
+  return (
+    <Section title="Demo yard">
+      <div className="material-note">
+        Fixed isometric game view (zoom + pan). Built only from downloaded packs; ground pads are flat primitives in palette
+        colors. Each model is sized by a target size in metres because packs use different units.
+      </div>
+      {stats && (
+        <dl className="info">
+          <dt>Models</dt>
+          <dd>{stats.models} unique</dd>
+          <dt>Instances</dt>
+          <dd>{stats.instances}</dd>
+          <dt>Materials</dt>
+          <dd>{stats.materials}</dd>
+          <dt>Triangles</dt>
+          <dd>{stats.triangles.toLocaleString()}</dd>
+        </dl>
+      )}
     </Section>
   );
 }
@@ -246,8 +347,8 @@ function Scene() {
         </button>
       }
     >
-      <Slider label="Key light" value={view.keyLight} min={0} max={8} step={0.05} onChange={(v) => setView('keyLight', v)} />
-      <Slider label="Environment" value={view.envLight} min={0} max={3} step={0.05} onChange={(v) => setView('envLight', v)} />
+      <Slider label="Light ×" value={view.keyLight} min={0} max={3} step={0.05} onChange={(v) => setView('keyLight', v)} />
+      <Slider label="Reflections ×" value={view.envLight} min={0} max={3} step={0.05} onChange={(v) => setView('envLight', v)} />
       <Toggle label="Shadows" value={view.shadows} onChange={(v) => setView('shadows', v)} />
       {view.shadows && (
         <>
@@ -349,15 +450,27 @@ function Presets() {
 
 export function RightPanel() {
   const { resetAll } = useLab.getState();
+  const yard = useLab((s) => s.mode === 'yard');
   return (
     <aside className="panel right">
       <div className="panel-scroll">
-        <ModelInfo />
-        <Components />
-        <Transform />
-        <Materials />
-        <Scene />
-        <Presets />
+        {yard ? (
+          <>
+            <YardInfo />
+            <LookControls />
+            <Scene />
+          </>
+        ) : (
+          <>
+            <ModelInfo />
+            <LookControls />
+            <Components />
+            <Transform />
+            <Materials />
+            <Scene />
+            <Presets />
+          </>
+        )}
       </div>
       <footer className="panel-footer">
         <button className="danger" onClick={resetAll}>

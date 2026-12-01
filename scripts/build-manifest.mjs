@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { CATEGORIES, categorize } from './asset-categories.mjs';
 
 const ROOT = path.resolve(process.argv[2] ?? 'asset-library');
 const OUT = path.resolve(process.argv[3] ?? 'asset-manifest.json');
@@ -138,7 +139,8 @@ for (const dir of fs.readdirSync(ROOT).sort()) {
       id: `${libId}/${slug(name)}`,
       name,
       library: libId,
-      group: prefixCount[prefix(name)] > 1 ? prefix(name) : 'other',
+      ...categorize(libId, name),
+      family: prefixCount[prefix(name)] > 1 ? prefix(name) : null,
       preferredFormat: preferred,
       path: formats[preferred],
       formats,
@@ -165,7 +167,16 @@ for (const dir of fs.readdirSync(ROOT).sort()) {
   });
 }
 
-const manifest = { generatedAt: new Date().toISOString(), root: rel(ROOT), libraries, skipped, models };
+// Tag traits that matter for gameplay planning, from the actual node hierarchy.
+for (const m of models) {
+  const nodes = (m.nodes ?? []).join(' ').toLowerCase();
+  if (/wheel/.test(nodes) && m.hasComponents) m.tags.push('separate-wheels');
+  if (/door/.test(nodes) && m.hasComponents && m.category !== 'Buildings') m.tags.push('separate-doors');
+  if (m.animations?.length) m.tags.push('animated');
+}
+const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c, models.filter((m) => m.category === c).length]));
+const manifest = { generatedAt: new Date().toISOString(), root: rel(ROOT), categories: CATEGORIES, byCategory, libraries, skipped, models };
 fs.writeFileSync(OUT, JSON.stringify(manifest, null, 2));
 console.log(`libraries: ${libraries.length}, models: ${models.length}, skipped: ${skipped.length}`);
+console.log('by category:', JSON.stringify(byCategory));
 for (const s of skipped) console.log(`  skipped ${s.dir}: ${s.reason}`);

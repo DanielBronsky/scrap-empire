@@ -15,6 +15,9 @@ interface ManifestLibrary {
 }
 
 /**
+ * Asset Lab = internal tool, built separately from the future game (`dist-asset-lab/`).
+ * The game will get its own Vite config and copy only the assets it actually uses.
+ *
  * In dev, Vite serves asset-library/ straight from the project root.
  * In production, copy only what the viewer actually loads: one preferred format per model
  * (plus its external textures), previews and license files. FBX/OBJ duplicates are left out.
@@ -66,7 +69,26 @@ function assetLibrary(): Plugin {
   };
 }
 
+/** Dev convenience: open the lab at `/` instead of `/asset-lab.html`. */
+function labIndex(): Plugin {
+  return {
+    name: 'scrap-empire-asset-lab-index',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (req.url === '/' || req.url?.startsWith('/?')) req.url = '/asset-lab.html' + req.url.slice(1);
+        next();
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), assetLibrary()],
+  plugins: [react(), labIndex(), assetLibrary()],
   publicDir: false,
+  build: {
+    outDir: 'dist-asset-lab',
+    rolldownOptions: { input: 'asset-lab.html' },
+    // three + R3F + the inlined manifest; acceptable for an internal tool.
+    chunkSizeWarningLimit: 2000,
+  },
 });

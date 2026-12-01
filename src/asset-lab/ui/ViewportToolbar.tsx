@@ -9,8 +9,28 @@ export function ViewportToolbar() {
   const loading = useLab((s) => s.loading);
   const error = useLab((s) => s.error);
   const selectedId = useLab((s) => s.selectedId);
+  const yard = useLab((s) => s.mode === 'yard');
   const { setCameraMode, requestCamera, setView } = useLab.getState();
-  const model = selectedId ? modelById.get(selectedId) : undefined;
+  const model = selectedId && !yard ? modelById.get(selectedId) : undefined;
+
+  if (yard) {
+    return (
+      <>
+        <div className="vp-toolbar">
+          <div className="btn-group">
+            <button onClick={() => requestCamera('iso')} title="Back to the game camera">
+              Reset view
+            </button>
+          </div>
+        </div>
+        <div className="vp-title">
+          Demo yard<span>ISOMETRIC · ORTHO</span>
+        </div>
+        {loading && <div className="vp-status">Loading yard assets…</div>}
+        {error && <div className="vp-status error">Failed to load: {error}</div>}
+      </>
+    );
+  }
 
   return (
     <>

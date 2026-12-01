@@ -11,9 +11,9 @@
 | 6 | Publishing prep | Platform integrations, ads, perf, mobile + save testing, polish, license verification, RC | — |
 | 7 | Launch & iterate | Publish only when quality met; monitor analytics/retention; iterate; paid traffic only after validated engagement | — |
 
-## Phase 1 status (2026-12-01, runtime-checked)
-- Done: manifest generator (397 models: 309 GLB, 88 FBX; 6 packs), loaders GLB/FBX/OBJ with disposal, browser/search/categories/format filter, persp/ortho + iso/front/side/top presets, auto-center, grid/ground (scale-aware), scale/rotation, material inspection + overrides + reset, lights/shadows/background, animation playback, full hierarchy with per-node visibility, visual presets (save/apply/export/import), production-only asset copy in build, `#model=` deep links.
-- Missing: shared material library (`ART_DIRECTION.md`); palette check in-engine; selection list of production assets; asset comparison view.
+## Phase 1 status (2026-12-01, runtime-checked in headless Chrome)
+- Done: manifest with 15 categories + tags (397 models: 309 GLB, 88 FBX; 6 packs); Asset Lab (browser, search, categories, format filter, cameras incl. iso, grid/ground, lights/shadows, hierarchy, animations, material edit/reset with per-material limits, atlas variations, visual presets); reusable material library + Original/Styled comparison; 3 lighting presets; demo junkyard (41 models, 86 instances, fixed iso camera); lab split from future game build; console clean of our errors; disposal verified (renderer memory returns to baseline).
+- Missing: per-pack world-unit normalization; production asset shortlist; in-game palette remap for Kenney atlases (decision needed).
 
-## Next smallest task
-Decide unit normalization for FBX packs (cm vs Kenney units), then start the production asset shortlist + shared material library.
+## Next smallest task (needs approval)
+Decide world units + per-pack scale, then pick the production shortlist for the Phase 2 prototype yard.

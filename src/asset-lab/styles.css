@@ -661,3 +661,26 @@ input[type='color'] {
 .preset-apply small {
   color: var(--text-faint);
 }
+
+/* ---------- look / notes ---------- */
+.material-note.warn {
+  color: #d7b46a;
+}
+.material-note b {
+  font-weight: 600;
+}
+.tags {
+  color: var(--text-faint);
+  font-size: 10px;
+}
+kbd {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 3px;
+  color: var(--text-dim);
+}
+.topbar .segmented {
+  width: 220px;
+}

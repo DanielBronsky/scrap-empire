@@ -26,6 +26,9 @@ Stack: Vite + React + TypeScript + Three.js + React Three Fiber + Drei + Zustand
 - Record significant decisions in `docs/DECISIONS.md`; don't silently change approved requirements.
 - Reply to the developer in Russian.
 
+## Tasks
+Large task specs live in `tasks/NNN-name.md` (template `tasks/_TEMPLATE.md`). When asked to run one, read only that file + the docs it needs. One task per session; before finishing, update `docs/ROADMAP.md` / `docs/DECISIONS.md`.
+
 ## Where details live (read only what the task needs)
 | Topic | File |
 |---|---|
@@ -43,4 +46,4 @@ Stack: Vite + React + TypeScript + Three.js + React Three Fiber + Drei + Zustand
 | Original full approved spec (consult only if docs are ambiguous) | `PROJECT_REQUIREMENTS.md` |
 
 ## Commands
-`npm run dev` (rebuilds manifest, starts Vite) · `npm run build` · `npm run typecheck` · `npm run manifest` (`scripts/build-manifest.mjs` → `asset-manifest.json`).
+`npm run lab` (rebuilds manifest, starts Asset Lab at http://localhost:5173) · `npm run lab:build` (→ `dist-asset-lab/`) · `npm run typecheck` · `npm run manifest`. Asset Lab is an internal tool (`src/asset-lab/`); the game will get its own entry/config in Phase 2.

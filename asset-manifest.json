@@ -1,6 +1,40 @@
 {
-  "generatedAt": "2026-12-01T07:18:00.715Z",
+  "generatedAt": "2026-12-01T07:57:17.576Z",
   "root": "asset-library",
+  "categories": [
+    "Vehicles",
+    "Vehicle Parts",
+    "Trucks",
+    "Heavy Machinery",
+    "Factory Equipment",
+    "Conveyors",
+    "Buildings",
+    "Construction",
+    "Containers",
+    "Resources",
+    "Tools",
+    "Fences",
+    "Environment",
+    "Decorations",
+    "Other"
+  ],
+  "byCategory": {
+    "Vehicles": 23,
+    "Vehicle Parts": 22,
+    "Trucks": 6,
+    "Heavy Machinery": 5,
+    "Factory Equipment": 59,
+    "Conveyors": 38,
+    "Buildings": 119,
+    "Construction": 20,
+    "Containers": 25,
+    "Resources": 16,
+    "Tools": 18,
+    "Fences": 7,
+    "Environment": 22,
+    "Decorations": 16,
+    "Other": 1
+  },
   "libraries": [
     {
       "id": "construction-pack",
@@ -134,7 +168,9 @@
       "id": "construction-pack/barrel-a",
       "name": "Barrel A",
       "library": "construction-pack",
-      "group": "barrel",
+      "category": "Containers",
+      "tags": [],
+      "family": "barrel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Barrel A.fbx",
       "formats": {
@@ -159,7 +195,9 @@
       "id": "construction-pack/barrel-b",
       "name": "Barrel B",
       "library": "construction-pack",
-      "group": "barrel",
+      "category": "Containers",
+      "tags": [],
+      "family": "barrel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Barrel B.fbx",
       "formats": {
@@ -186,7 +224,12 @@
       "id": "construction-pack/barrier-a",
       "name": "Barrier A",
       "library": "construction-pack",
-      "group": "barrier",
+      "category": "Fences",
+      "tags": [
+        "road-safety",
+        "Construction"
+      ],
+      "family": "barrier",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Barrier A.fbx",
       "formats": {
@@ -209,7 +252,12 @@
       "id": "construction-pack/barrier-b",
       "name": "Barrier B",
       "library": "construction-pack",
-      "group": "barrier",
+      "category": "Fences",
+      "tags": [
+        "road-safety",
+        "Construction"
+      ],
+      "family": "barrier",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Barrier B.fbx",
       "formats": {
@@ -232,7 +280,12 @@
       "id": "construction-pack/barrier-c",
       "name": "Barrier C",
       "library": "construction-pack",
-      "group": "barrier",
+      "category": "Fences",
+      "tags": [
+        "road-safety",
+        "Construction"
+      ],
+      "family": "barrier",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Barrier C.fbx",
       "formats": {
@@ -259,7 +312,12 @@
       "id": "construction-pack/barrier-d",
       "name": "Barrier D",
       "library": "construction-pack",
-      "group": "barrier",
+      "category": "Fences",
+      "tags": [
+        "road-safety",
+        "Construction"
+      ],
+      "family": "barrier",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Barrier D.fbx",
       "formats": {
@@ -284,7 +342,9 @@
       "id": "construction-pack/bin",
       "name": "Bin",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Containers",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Bin.fbx",
       "formats": {
@@ -307,7 +367,11 @@
       "id": "construction-pack/bolts",
       "name": "Bolts",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Bolts.fbx",
       "formats": {
@@ -332,7 +396,9 @@
       "id": "construction-pack/box-a",
       "name": "Box A",
       "library": "construction-pack",
-      "group": "box",
+      "category": "Containers",
+      "tags": [],
+      "family": "box",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Box A.fbx",
       "formats": {
@@ -357,7 +423,9 @@
       "id": "construction-pack/box-b",
       "name": "Box B",
       "library": "construction-pack",
-      "group": "box",
+      "category": "Containers",
+      "tags": [],
+      "family": "box",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Box B.fbx",
       "formats": {
@@ -382,7 +450,9 @@
       "id": "construction-pack/box-c",
       "name": "Box C",
       "library": "construction-pack",
-      "group": "box",
+      "category": "Containers",
+      "tags": [],
+      "family": "box",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Box C.fbx",
       "formats": {
@@ -406,7 +476,11 @@
       "id": "construction-pack/brick-a",
       "name": "Brick A",
       "library": "construction-pack",
-      "group": "brick",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "brick",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Brick A.fbx",
       "formats": {
@@ -429,7 +503,11 @@
       "id": "construction-pack/brick-b",
       "name": "Brick B",
       "library": "construction-pack",
-      "group": "brick",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "brick",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Brick B.fbx",
       "formats": {
@@ -454,7 +532,11 @@
       "id": "construction-pack/brick-c",
       "name": "Brick C",
       "library": "construction-pack",
-      "group": "brick",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "brick",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Brick C.fbx",
       "formats": {
@@ -477,7 +559,9 @@
       "id": "construction-pack/bucket",
       "name": "Bucket",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Containers",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Bucket.fbx",
       "formats": {
@@ -501,7 +585,11 @@
       "id": "construction-pack/cement-bag-a",
       "name": "Cement Bag A",
       "library": "construction-pack",
-      "group": "cement",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "cement",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Cement Bag A.fbx",
       "formats": {
@@ -525,7 +613,11 @@
       "id": "construction-pack/cement-bag-b",
       "name": "Cement Bag B",
       "library": "construction-pack",
-      "group": "cement",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "cement",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Cement Bag B.fbx",
       "formats": {
@@ -551,7 +643,11 @@
       "id": "construction-pack/cement-mixer",
       "name": "Cement Mixer",
       "library": "construction-pack",
-      "group": "cement",
+      "category": "Heavy Machinery",
+      "tags": [
+        "Construction"
+      ],
+      "family": "cement",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Cement Mixer.fbx",
       "formats": {
@@ -576,7 +672,11 @@
       "id": "construction-pack/cinderblock",
       "name": "Cinderblock",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Cinderblock.fbx",
       "formats": {
@@ -599,7 +699,9 @@
       "id": "construction-pack/clipboard",
       "name": "Clipboard",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Clipboard.fbx",
       "formats": {
@@ -624,7 +726,12 @@
       "id": "construction-pack/cone-a",
       "name": "Cone A",
       "library": "construction-pack",
-      "group": "cone",
+      "category": "Construction",
+      "tags": [
+        "road-safety",
+        "Decorations"
+      ],
+      "family": "cone",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Cone A.fbx",
       "formats": {
@@ -648,7 +755,12 @@
       "id": "construction-pack/cone-b",
       "name": "Cone B",
       "library": "construction-pack",
-      "group": "cone",
+      "category": "Construction",
+      "tags": [
+        "road-safety",
+        "Decorations"
+      ],
+      "family": "cone",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Cone B.fbx",
       "formats": {
@@ -673,7 +785,9 @@
       "id": "construction-pack/container",
       "name": "Container",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Containers",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Container.fbx",
       "formats": {
@@ -697,7 +811,12 @@
       "id": "construction-pack/crane",
       "name": "Crane",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Heavy Machinery",
+      "tags": [
+        "crane",
+        "Construction"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Crane.fbx",
       "formats": {
@@ -724,7 +843,9 @@
       "id": "construction-pack/drill",
       "name": "Drill",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Drill.fbx",
       "formats": {
@@ -749,7 +870,9 @@
       "id": "construction-pack/fence-a",
       "name": "Fence A",
       "library": "construction-pack",
-      "group": "fence",
+      "category": "Fences",
+      "tags": [],
+      "family": "fence",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Fence A.fbx",
       "formats": {
@@ -773,7 +896,9 @@
       "id": "construction-pack/fence-b",
       "name": "Fence B",
       "library": "construction-pack",
-      "group": "fence",
+      "category": "Fences",
+      "tags": [],
+      "family": "fence",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Fence B.fbx",
       "formats": {
@@ -796,7 +921,9 @@
       "id": "construction-pack/fence-gate",
       "name": "Fence Gate",
       "library": "construction-pack",
-      "group": "fence",
+      "category": "Fences",
+      "tags": [],
+      "family": "fence",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Fence Gate .fbx",
       "formats": {
@@ -820,7 +947,9 @@
       "id": "construction-pack/floor",
       "name": "Floor",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Construction",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Floor.fbx",
       "formats": {
@@ -843,7 +972,9 @@
       "id": "construction-pack/fuel-can",
       "name": "Fuel Can",
       "library": "construction-pack",
-      "group": "fuel",
+      "category": "Containers",
+      "tags": [],
+      "family": "fuel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Fuel Can.fbx",
       "formats": {
@@ -866,7 +997,9 @@
       "id": "construction-pack/fuel-tank",
       "name": "Fuel Tank",
       "library": "construction-pack",
-      "group": "fuel",
+      "category": "Containers",
+      "tags": [],
+      "family": "fuel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Fuel Tank.fbx",
       "formats": {
@@ -891,7 +1024,9 @@
       "id": "construction-pack/gas-tank-a",
       "name": "Gas Tank A",
       "library": "construction-pack",
-      "group": "gas",
+      "category": "Containers",
+      "tags": [],
+      "family": "gas",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Gas Tank A.fbx",
       "formats": {
@@ -915,7 +1050,9 @@
       "id": "construction-pack/gas-tanks-b",
       "name": "Gas Tanks B",
       "library": "construction-pack",
-      "group": "gas",
+      "category": "Containers",
+      "tags": [],
+      "family": "gas",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Gas Tanks B.fbx",
       "formats": {
@@ -939,7 +1076,11 @@
       "id": "construction-pack/goggles",
       "name": "Goggles",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [
+        "ppe"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Goggles.fbx",
       "formats": {
@@ -964,7 +1105,9 @@
       "id": "construction-pack/hammer",
       "name": "Hammer",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Hammer.fbx",
       "formats": {
@@ -988,7 +1131,11 @@
       "id": "construction-pack/headphones",
       "name": "Headphones",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [
+        "ppe"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Headphones.fbx",
       "formats": {
@@ -1012,7 +1159,11 @@
       "id": "construction-pack/helmet",
       "name": "Helmet",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [
+        "ppe"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Helmet.fbx",
       "formats": {
@@ -1035,7 +1186,9 @@
       "id": "construction-pack/ladder-a",
       "name": "Ladder A",
       "library": "construction-pack",
-      "group": "ladder",
+      "category": "Construction",
+      "tags": [],
+      "family": "ladder",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Ladder A.fbx",
       "formats": {
@@ -1059,7 +1212,9 @@
       "id": "construction-pack/ladder-b",
       "name": "Ladder B",
       "library": "construction-pack",
-      "group": "ladder",
+      "category": "Construction",
+      "tags": [],
+      "family": "ladder",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Ladder B.fbx",
       "formats": {
@@ -1083,7 +1238,9 @@
       "id": "construction-pack/ladder-c",
       "name": "Ladder C",
       "library": "construction-pack",
-      "group": "ladder",
+      "category": "Construction",
+      "tags": [],
+      "family": "ladder",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Ladder C.fbx",
       "formats": {
@@ -1107,7 +1264,9 @@
       "id": "construction-pack/level",
       "name": "Level",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Level.fbx",
       "formats": {
@@ -1132,7 +1291,9 @@
       "id": "construction-pack/mallet",
       "name": "Mallet",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Mallet.fbx",
       "formats": {
@@ -1156,7 +1317,11 @@
       "id": "construction-pack/nails",
       "name": "Nails",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Nails.fbx",
       "formats": {
@@ -1181,7 +1346,9 @@
       "id": "construction-pack/paint-bucket",
       "name": "Paint Bucket",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Containers",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Paint Bucket.fbx",
       "formats": {
@@ -1206,7 +1373,9 @@
       "id": "construction-pack/pallet",
       "name": "Pallet",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Containers",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pallet.fbx",
       "formats": {
@@ -1230,7 +1399,9 @@
       "id": "construction-pack/pillar-a",
       "name": "Pillar A",
       "library": "construction-pack",
-      "group": "pillar",
+      "category": "Construction",
+      "tags": [],
+      "family": "pillar",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pillar A.fbx",
       "formats": {
@@ -1253,7 +1424,9 @@
       "id": "construction-pack/pillar-b",
       "name": "Pillar B",
       "library": "construction-pack",
-      "group": "pillar",
+      "category": "Construction",
+      "tags": [],
+      "family": "pillar",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pillar B.fbx",
       "formats": {
@@ -1276,7 +1449,11 @@
       "id": "construction-pack/pipe-a",
       "name": "Pipe A",
       "library": "construction-pack",
-      "group": "pipe",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "pipe",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pipe A.fbx",
       "formats": {
@@ -1299,7 +1476,11 @@
       "id": "construction-pack/pipe-b",
       "name": "Pipe B",
       "library": "construction-pack",
-      "group": "pipe",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "pipe",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pipe B.fbx",
       "formats": {
@@ -1322,7 +1503,9 @@
       "id": "construction-pack/pipe-holder-a",
       "name": "Pipe Holder A",
       "library": "construction-pack",
-      "group": "pipe",
+      "category": "Construction",
+      "tags": [],
+      "family": "pipe",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pipe Holder A.fbx",
       "formats": {
@@ -1346,7 +1529,9 @@
       "id": "construction-pack/pipe-holder-b",
       "name": "Pipe Holder B",
       "library": "construction-pack",
-      "group": "pipe",
+      "category": "Construction",
+      "tags": [],
+      "family": "pipe",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Pipe Holder B.fbx",
       "formats": {
@@ -1371,7 +1556,11 @@
       "id": "construction-pack/plank-a",
       "name": "Plank A",
       "library": "construction-pack",
-      "group": "plank",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "plank",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Plank A.fbx",
       "formats": {
@@ -1394,7 +1583,11 @@
       "id": "construction-pack/plank-b",
       "name": "Plank B",
       "library": "construction-pack",
-      "group": "plank",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "plank",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Plank B.fbx",
       "formats": {
@@ -1417,7 +1610,9 @@
       "id": "construction-pack/plank-holder",
       "name": "Plank Holder",
       "library": "construction-pack",
-      "group": "plank",
+      "category": "Construction",
+      "tags": [],
+      "family": "plank",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Plank Holder.fbx",
       "formats": {
@@ -1441,7 +1636,9 @@
       "id": "construction-pack/radio",
       "name": "Radio",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Decorations",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Radio.fbx",
       "formats": {
@@ -1466,7 +1663,9 @@
       "id": "construction-pack/rake",
       "name": "Rake",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Rake.fbx",
       "formats": {
@@ -1490,7 +1689,9 @@
       "id": "construction-pack/saw",
       "name": "Saw",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Saw.fbx",
       "formats": {
@@ -1514,7 +1715,9 @@
       "id": "construction-pack/scaffolding-a",
       "name": "Scaffolding A",
       "library": "construction-pack",
-      "group": "scaffolding",
+      "category": "Construction",
+      "tags": [],
+      "family": "scaffolding",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Scaffolding A.fbx",
       "formats": {
@@ -1538,7 +1741,9 @@
       "id": "construction-pack/scaffolding-b",
       "name": "Scaffolding B",
       "library": "construction-pack",
-      "group": "scaffolding",
+      "category": "Construction",
+      "tags": [],
+      "family": "scaffolding",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Scaffolding B.fbx",
       "formats": {
@@ -1562,7 +1767,9 @@
       "id": "construction-pack/screwdriver",
       "name": "Screwdriver",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Screwdriver.fbx",
       "formats": {
@@ -1587,7 +1794,9 @@
       "id": "construction-pack/shovel",
       "name": "Shovel",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Shovel.fbx",
       "formats": {
@@ -1611,7 +1820,9 @@
       "id": "construction-pack/skip",
       "name": "Skip",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Containers",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Skip.fbx",
       "formats": {
@@ -1634,7 +1845,9 @@
       "id": "construction-pack/sledgehammer",
       "name": "Sledgehammer",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Sledgehammer.fbx",
       "formats": {
@@ -1658,7 +1871,9 @@
       "id": "construction-pack/spanner-a",
       "name": "Spanner A",
       "library": "construction-pack",
-      "group": "spanner",
+      "category": "Tools",
+      "tags": [],
+      "family": "spanner",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Spanner A.fbx",
       "formats": {
@@ -1681,7 +1896,9 @@
       "id": "construction-pack/spanner-b",
       "name": "Spanner B",
       "library": "construction-pack",
-      "group": "spanner",
+      "category": "Tools",
+      "tags": [],
+      "family": "spanner",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Spanner B.fbx",
       "formats": {
@@ -1704,7 +1921,11 @@
       "id": "construction-pack/spool-a",
       "name": "Spool A",
       "library": "construction-pack",
-      "group": "spool",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "spool",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Spool A.fbx",
       "formats": {
@@ -1728,7 +1949,11 @@
       "id": "construction-pack/spool-b",
       "name": "Spool B",
       "library": "construction-pack",
-      "group": "spool",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "spool",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Spool B.fbx",
       "formats": {
@@ -1753,7 +1978,9 @@
       "id": "construction-pack/stairs",
       "name": "Stairs",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Construction",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Stairs.fbx",
       "formats": {
@@ -1776,7 +2003,11 @@
       "id": "construction-pack/steel-a",
       "name": "Steel A",
       "library": "construction-pack",
-      "group": "steel",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "steel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Steel A.fbx",
       "formats": {
@@ -1799,7 +2030,11 @@
       "id": "construction-pack/steel-b",
       "name": "Steel B",
       "library": "construction-pack",
-      "group": "steel",
+      "category": "Resources",
+      "tags": [
+        "building-material"
+      ],
+      "family": "steel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Steel B.fbx",
       "formats": {
@@ -1822,7 +2057,9 @@
       "id": "construction-pack/steel-holder",
       "name": "Steel Holder",
       "library": "construction-pack",
-      "group": "steel",
+      "category": "Construction",
+      "tags": [],
+      "family": "steel",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Steel Holder .fbx",
       "formats": {
@@ -1846,7 +2083,9 @@
       "id": "construction-pack/tape-measure",
       "name": "Tape Measure",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Tape Measure.fbx",
       "formats": {
@@ -1871,7 +2110,9 @@
       "id": "construction-pack/toilet-a",
       "name": "Toilet A",
       "library": "construction-pack",
-      "group": "toilet",
+      "category": "Decorations",
+      "tags": [],
+      "family": "toilet",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Toilet A.fbx",
       "formats": {
@@ -1896,7 +2137,9 @@
       "id": "construction-pack/toilet-b",
       "name": "Toilet B",
       "library": "construction-pack",
-      "group": "toilet",
+      "category": "Decorations",
+      "tags": [],
+      "family": "toilet",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Toilet B.fbx",
       "formats": {
@@ -1921,7 +2164,9 @@
       "id": "construction-pack/toolbox",
       "name": "Toolbox",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Toolbox.fbx",
       "formats": {
@@ -1946,7 +2191,9 @@
       "id": "construction-pack/wall",
       "name": "Wall",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Construction",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Wall.fbx",
       "formats": {
@@ -1969,7 +2216,9 @@
       "id": "construction-pack/wheelbarrow",
       "name": "Wheelbarrow",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Tools",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Wheelbarrow.fbx",
       "formats": {
@@ -1994,7 +2243,9 @@
       "id": "construction-pack/window",
       "name": "Window",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Construction",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Window.fbx",
       "formats": {
@@ -2017,7 +2268,9 @@
       "id": "construction-pack/wood-stand",
       "name": "Wood Stand",
       "library": "construction-pack",
-      "group": "other",
+      "category": "Construction",
+      "tags": [],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Wood Stand.fbx",
       "formats": {
@@ -2041,7 +2294,9 @@
       "id": "construction-pack/work-light-a",
       "name": "Work Light A",
       "library": "construction-pack",
-      "group": "work",
+      "category": "Decorations",
+      "tags": [],
+      "family": "work",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Work Light A.fbx",
       "formats": {
@@ -2066,7 +2321,9 @@
       "id": "construction-pack/work-light-b",
       "name": "Work Light B",
       "library": "construction-pack",
-      "group": "work",
+      "category": "Decorations",
+      "tags": [],
+      "family": "work",
       "preferredFormat": "fbx",
       "path": "asset-library/ankers_construction-pack/Low Poly Construction/Work Light B.fbx",
       "formats": {
@@ -2091,7 +2348,12 @@
       "id": "building-kit/barricade-doorway-a",
       "name": "barricade-doorway-a",
       "library": "building-kit",
-      "group": "barricade",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "boarded-up"
+      ],
+      "family": "barricade",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/barricade-doorway-a.glb",
       "formats": {
@@ -2118,7 +2380,12 @@
       "id": "building-kit/barricade-doorway-b",
       "name": "barricade-doorway-b",
       "library": "building-kit",
-      "group": "barricade",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "boarded-up"
+      ],
+      "family": "barricade",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/barricade-doorway-b.glb",
       "formats": {
@@ -2145,7 +2412,12 @@
       "id": "building-kit/barricade-doorway-c",
       "name": "barricade-doorway-c",
       "library": "building-kit",
-      "group": "barricade",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "boarded-up"
+      ],
+      "family": "barricade",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/barricade-doorway-c.glb",
       "formats": {
@@ -2172,7 +2444,12 @@
       "id": "building-kit/barricade-window-a",
       "name": "barricade-window-a",
       "library": "building-kit",
-      "group": "barricade",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "boarded-up"
+      ],
+      "family": "barricade",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/barricade-window-a.glb",
       "formats": {
@@ -2199,7 +2476,12 @@
       "id": "building-kit/barricade-window-b",
       "name": "barricade-window-b",
       "library": "building-kit",
-      "group": "barricade",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "boarded-up"
+      ],
+      "family": "barricade",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/barricade-window-b.glb",
       "formats": {
@@ -2226,7 +2508,12 @@
       "id": "building-kit/barricade-window-c",
       "name": "barricade-window-c",
       "library": "building-kit",
-      "group": "barricade",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "boarded-up"
+      ],
+      "family": "barricade",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/barricade-window-c.glb",
       "formats": {
@@ -2253,7 +2540,12 @@
       "id": "building-kit/border",
       "name": "border",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border.glb",
       "formats": {
@@ -2280,7 +2572,12 @@
       "id": "building-kit/border-corner",
       "name": "border-corner",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-corner.glb",
       "formats": {
@@ -2307,7 +2604,12 @@
       "id": "building-kit/border-corner-diagonal",
       "name": "border-corner-diagonal",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-corner-diagonal.glb",
       "formats": {
@@ -2334,7 +2636,12 @@
       "id": "building-kit/border-corner-round",
       "name": "border-corner-round",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-corner-round.glb",
       "formats": {
@@ -2361,7 +2668,12 @@
       "id": "building-kit/border-corner-small",
       "name": "border-corner-small",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-corner-small.glb",
       "formats": {
@@ -2388,7 +2700,12 @@
       "id": "building-kit/border-high",
       "name": "border-high",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-high.glb",
       "formats": {
@@ -2415,7 +2732,12 @@
       "id": "building-kit/border-high-corner",
       "name": "border-high-corner",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-high-corner.glb",
       "formats": {
@@ -2442,7 +2764,12 @@
       "id": "building-kit/border-high-corner-diagonal",
       "name": "border-high-corner-diagonal",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-high-corner-diagonal.glb",
       "formats": {
@@ -2469,7 +2796,12 @@
       "id": "building-kit/border-high-corner-round",
       "name": "border-high-corner-round",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-high-corner-round.glb",
       "formats": {
@@ -2496,7 +2828,12 @@
       "id": "building-kit/border-high-corner-small",
       "name": "border-high-corner-small",
       "library": "building-kit",
-      "group": "border",
+      "category": "Environment",
+      "tags": [
+        "modular",
+        "curb"
+      ],
+      "family": "border",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/border-high-corner-small.glb",
       "formats": {
@@ -2523,7 +2860,11 @@
       "id": "building-kit/column",
       "name": "column",
       "library": "building-kit",
-      "group": "column",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "column",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/column.glb",
       "formats": {
@@ -2550,7 +2891,11 @@
       "id": "building-kit/column-thin",
       "name": "column-thin",
       "library": "building-kit",
-      "group": "column",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "column",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/column-thin.glb",
       "formats": {
@@ -2577,7 +2922,11 @@
       "id": "building-kit/column-wide",
       "name": "column-wide",
       "library": "building-kit",
-      "group": "column",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "column",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/column-wide.glb",
       "formats": {
@@ -2604,7 +2953,11 @@
       "id": "building-kit/detail-pipe",
       "name": "detail-pipe",
       "library": "building-kit",
-      "group": "other",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/detail-pipe.glb",
       "formats": {
@@ -2631,7 +2984,12 @@
       "id": "building-kit/door-rotate-round-a",
       "name": "door-rotate-round-a",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-round-a.glb",
       "formats": {
@@ -2664,7 +3022,12 @@
       "id": "building-kit/door-rotate-round-b",
       "name": "door-rotate-round-b",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-round-b.glb",
       "formats": {
@@ -2697,7 +3060,12 @@
       "id": "building-kit/door-rotate-round-c",
       "name": "door-rotate-round-c",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-round-c.glb",
       "formats": {
@@ -2730,7 +3098,12 @@
       "id": "building-kit/door-rotate-round-d",
       "name": "door-rotate-round-d",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-round-d.glb",
       "formats": {
@@ -2765,7 +3138,12 @@
       "id": "building-kit/door-rotate-square-a",
       "name": "door-rotate-square-a",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-square-a.glb",
       "formats": {
@@ -2798,7 +3176,12 @@
       "id": "building-kit/door-rotate-square-b",
       "name": "door-rotate-square-b",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-square-b.glb",
       "formats": {
@@ -2831,7 +3214,12 @@
       "id": "building-kit/door-rotate-square-c",
       "name": "door-rotate-square-c",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-square-c.glb",
       "formats": {
@@ -2864,7 +3252,12 @@
       "id": "building-kit/door-rotate-square-d",
       "name": "door-rotate-square-d",
       "library": "building-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/door-rotate-square-d.glb",
       "formats": {
@@ -2899,7 +3292,11 @@
       "id": "building-kit/floor",
       "name": "floor",
       "library": "building-kit",
-      "group": "floor",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/floor.glb",
       "formats": {
@@ -2926,7 +3323,11 @@
       "id": "building-kit/floor-corner-diagonal",
       "name": "floor-corner-diagonal",
       "library": "building-kit",
-      "group": "floor",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/floor-corner-diagonal.glb",
       "formats": {
@@ -2953,7 +3354,11 @@
       "id": "building-kit/floor-corner-round",
       "name": "floor-corner-round",
       "library": "building-kit",
-      "group": "floor",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/floor-corner-round.glb",
       "formats": {
@@ -2980,7 +3385,11 @@
       "id": "building-kit/floor-half",
       "name": "floor-half",
       "library": "building-kit",
-      "group": "floor",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/floor-half.glb",
       "formats": {
@@ -3007,7 +3416,11 @@
       "id": "building-kit/floor-quarter",
       "name": "floor-quarter",
       "library": "building-kit",
-      "group": "floor",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/floor-quarter.glb",
       "formats": {
@@ -3034,7 +3447,11 @@
       "id": "building-kit/gutter-vertical",
       "name": "gutter-vertical",
       "library": "building-kit",
-      "group": "gutter",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "gutter",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/gutter-vertical.glb",
       "formats": {
@@ -3061,7 +3478,11 @@
       "id": "building-kit/gutter-vertical-bottom",
       "name": "gutter-vertical-bottom",
       "library": "building-kit",
-      "group": "gutter",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "gutter",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/gutter-vertical-bottom.glb",
       "formats": {
@@ -3088,7 +3509,11 @@
       "id": "building-kit/gutter-vertical-short",
       "name": "gutter-vertical-short",
       "library": "building-kit",
-      "group": "gutter",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "gutter",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/gutter-vertical-short.glb",
       "formats": {
@@ -3115,7 +3540,11 @@
       "id": "building-kit/gutter-vertical-top",
       "name": "gutter-vertical-top",
       "library": "building-kit",
-      "group": "gutter",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "gutter",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/gutter-vertical-top.glb",
       "formats": {
@@ -3142,7 +3571,11 @@
       "id": "building-kit/gutter-vertical-wall",
       "name": "gutter-vertical-wall",
       "library": "building-kit",
-      "group": "gutter",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "gutter",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/gutter-vertical-wall.glb",
       "formats": {
@@ -3169,7 +3602,11 @@
       "id": "building-kit/plating",
       "name": "plating",
       "library": "building-kit",
-      "group": "plating",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "plating",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/plating.glb",
       "formats": {
@@ -3196,7 +3633,11 @@
       "id": "building-kit/plating-detailed",
       "name": "plating-detailed",
       "library": "building-kit",
-      "group": "plating",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "plating",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/plating-detailed.glb",
       "formats": {
@@ -3223,7 +3664,11 @@
       "id": "building-kit/plating-detailed-wide",
       "name": "plating-detailed-wide",
       "library": "building-kit",
-      "group": "plating",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "plating",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/plating-detailed-wide.glb",
       "formats": {
@@ -3250,7 +3695,11 @@
       "id": "building-kit/plating-wide",
       "name": "plating-wide",
       "library": "building-kit",
-      "group": "plating",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "plating",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/plating-wide.glb",
       "formats": {
@@ -3277,7 +3726,11 @@
       "id": "building-kit/roof-flat-center",
       "name": "roof-flat-center",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-center.glb",
       "formats": {
@@ -3304,7 +3757,11 @@
       "id": "building-kit/roof-flat-corner",
       "name": "roof-flat-corner",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-corner.glb",
       "formats": {
@@ -3331,7 +3788,11 @@
       "id": "building-kit/roof-flat-corner-inner",
       "name": "roof-flat-corner-inner",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-corner-inner.glb",
       "formats": {
@@ -3358,7 +3819,11 @@
       "id": "building-kit/roof-flat-patch",
       "name": "roof-flat-patch",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-patch.glb",
       "formats": {
@@ -3385,7 +3850,11 @@
       "id": "building-kit/roof-flat-patch-large",
       "name": "roof-flat-patch-large",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-patch-large.glb",
       "formats": {
@@ -3412,7 +3881,11 @@
       "id": "building-kit/roof-flat-side",
       "name": "roof-flat-side",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-side.glb",
       "formats": {
@@ -3439,7 +3912,11 @@
       "id": "building-kit/roof-flat-square",
       "name": "roof-flat-square",
       "library": "building-kit",
-      "group": "roof",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "roof",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/roof-flat-square.glb",
       "formats": {
@@ -3466,7 +3943,11 @@
       "id": "building-kit/stairs-center",
       "name": "stairs-center",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-center.glb",
       "formats": {
@@ -3493,7 +3974,11 @@
       "id": "building-kit/stairs-center-short",
       "name": "stairs-center-short",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-center-short.glb",
       "formats": {
@@ -3520,7 +4005,11 @@
       "id": "building-kit/stairs-closed",
       "name": "stairs-closed",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-closed.glb",
       "formats": {
@@ -3547,7 +4036,11 @@
       "id": "building-kit/stairs-closed-short",
       "name": "stairs-closed-short",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-closed-short.glb",
       "formats": {
@@ -3574,7 +4067,11 @@
       "id": "building-kit/stairs-open",
       "name": "stairs-open",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-open.glb",
       "formats": {
@@ -3601,7 +4098,11 @@
       "id": "building-kit/stairs-open-short",
       "name": "stairs-open-short",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-open-short.glb",
       "formats": {
@@ -3628,7 +4129,11 @@
       "id": "building-kit/stairs-sides",
       "name": "stairs-sides",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-sides.glb",
       "formats": {
@@ -3657,7 +4162,11 @@
       "id": "building-kit/stairs-sides-short",
       "name": "stairs-sides-short",
       "library": "building-kit",
-      "group": "stairs",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "stairs",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/stairs-sides-short.glb",
       "formats": {
@@ -3686,7 +4195,11 @@
       "id": "building-kit/wall",
       "name": "wall",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall.glb",
       "formats": {
@@ -3713,7 +4226,11 @@
       "id": "building-kit/wall-corner",
       "name": "wall-corner",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner.glb",
       "formats": {
@@ -3740,7 +4257,11 @@
       "id": "building-kit/wall-corner-column",
       "name": "wall-corner-column",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner-column.glb",
       "formats": {
@@ -3767,7 +4288,11 @@
       "id": "building-kit/wall-corner-column-bottom",
       "name": "wall-corner-column-bottom",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner-column-bottom.glb",
       "formats": {
@@ -3794,7 +4319,11 @@
       "id": "building-kit/wall-corner-column-small",
       "name": "wall-corner-column-small",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner-column-small.glb",
       "formats": {
@@ -3821,7 +4350,11 @@
       "id": "building-kit/wall-corner-column-small-bottom",
       "name": "wall-corner-column-small-bottom",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner-column-small-bottom.glb",
       "formats": {
@@ -3848,7 +4381,11 @@
       "id": "building-kit/wall-corner-diagonal",
       "name": "wall-corner-diagonal",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner-diagonal.glb",
       "formats": {
@@ -3875,7 +4412,11 @@
       "id": "building-kit/wall-corner-round",
       "name": "wall-corner-round",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-corner-round.glb",
       "formats": {
@@ -3902,7 +4443,11 @@
       "id": "building-kit/wall-doorway-round",
       "name": "wall-doorway-round",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-doorway-round.glb",
       "formats": {
@@ -3929,7 +4474,11 @@
       "id": "building-kit/wall-doorway-square",
       "name": "wall-doorway-square",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-doorway-square.glb",
       "formats": {
@@ -3956,7 +4505,11 @@
       "id": "building-kit/wall-doorway-wide-round",
       "name": "wall-doorway-wide-round",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-doorway-wide-round.glb",
       "formats": {
@@ -3983,7 +4536,11 @@
       "id": "building-kit/wall-doorway-wide-square",
       "name": "wall-doorway-wide-square",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-doorway-wide-square.glb",
       "formats": {
@@ -4010,7 +4567,11 @@
       "id": "building-kit/wall-half",
       "name": "wall-half",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-half.glb",
       "formats": {
@@ -4037,7 +4598,11 @@
       "id": "building-kit/wall-low",
       "name": "wall-low",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-low.glb",
       "formats": {
@@ -4064,7 +4629,11 @@
       "id": "building-kit/wall-window-round",
       "name": "wall-window-round",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-round.glb",
       "formats": {
@@ -4093,7 +4662,11 @@
       "id": "building-kit/wall-window-round-detailed",
       "name": "wall-window-round-detailed",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-round-detailed.glb",
       "formats": {
@@ -4122,7 +4695,11 @@
       "id": "building-kit/wall-window-square",
       "name": "wall-window-square",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-square.glb",
       "formats": {
@@ -4151,7 +4728,11 @@
       "id": "building-kit/wall-window-square-detailed",
       "name": "wall-window-square-detailed",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-square-detailed.glb",
       "formats": {
@@ -4180,7 +4761,11 @@
       "id": "building-kit/wall-window-wide-round",
       "name": "wall-window-wide-round",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-wide-round.glb",
       "formats": {
@@ -4209,7 +4794,11 @@
       "id": "building-kit/wall-window-wide-round-detailed",
       "name": "wall-window-wide-round-detailed",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-wide-round-detailed.glb",
       "formats": {
@@ -4238,7 +4827,11 @@
       "id": "building-kit/wall-window-wide-square",
       "name": "wall-window-wide-square",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-wide-square.glb",
       "formats": {
@@ -4267,7 +4860,11 @@
       "id": "building-kit/wall-window-wide-square-detailed",
       "name": "wall-window-wide-square-detailed",
       "library": "building-kit",
-      "group": "wall",
+      "category": "Buildings",
+      "tags": [
+        "modular"
+      ],
+      "family": "wall",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_building-kit/Models/GLB format/wall-window-wide-square-detailed.glb",
       "formats": {
@@ -4296,7 +4893,13 @@
       "id": "car-kit/ambulance",
       "name": "ambulance",
       "library": "car-kit",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels",
+        "separate-doors"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/ambulance.glb",
       "formats": {
@@ -4329,7 +4932,11 @@
       "id": "car-kit/box",
       "name": "box",
       "library": "car-kit",
-      "group": "other",
+      "category": "Containers",
+      "tags": [
+        "box"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/box.glb",
       "formats": {
@@ -4356,7 +4963,12 @@
       "id": "car-kit/cone",
       "name": "cone",
       "library": "car-kit",
-      "group": "cone",
+      "category": "Construction",
+      "tags": [
+        "road-safety",
+        "Decorations"
+      ],
+      "family": "cone",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/cone.glb",
       "formats": {
@@ -4383,7 +4995,12 @@
       "id": "car-kit/cone-flat",
       "name": "cone-flat",
       "library": "car-kit",
-      "group": "cone",
+      "category": "Construction",
+      "tags": [
+        "road-safety",
+        "Decorations"
+      ],
+      "family": "cone",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/cone-flat.glb",
       "formats": {
@@ -4410,7 +5027,12 @@
       "id": "car-kit/debris-bolt",
       "name": "debris-bolt",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-bolt.glb",
       "formats": {
@@ -4437,7 +5059,12 @@
       "id": "car-kit/debris-bumper",
       "name": "debris-bumper",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-bumper.glb",
       "formats": {
@@ -4464,7 +5091,12 @@
       "id": "car-kit/debris-door",
       "name": "debris-door",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-door.glb",
       "formats": {
@@ -4491,7 +5123,12 @@
       "id": "car-kit/debris-door-window",
       "name": "debris-door-window",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-door-window.glb",
       "formats": {
@@ -4518,7 +5155,12 @@
       "id": "car-kit/debris-drivetrain",
       "name": "debris-drivetrain",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-drivetrain.glb",
       "formats": {
@@ -4545,7 +5187,12 @@
       "id": "car-kit/debris-drivetrain-axle",
       "name": "debris-drivetrain-axle",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-drivetrain-axle.glb",
       "formats": {
@@ -4572,7 +5219,12 @@
       "id": "car-kit/debris-nut",
       "name": "debris-nut",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-nut.glb",
       "formats": {
@@ -4599,7 +5251,12 @@
       "id": "car-kit/debris-plate-a",
       "name": "debris-plate-a",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-plate-a.glb",
       "formats": {
@@ -4626,7 +5283,12 @@
       "id": "car-kit/debris-plate-b",
       "name": "debris-plate-b",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-plate-b.glb",
       "formats": {
@@ -4653,7 +5315,12 @@
       "id": "car-kit/debris-plate-small-a",
       "name": "debris-plate-small-a",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-plate-small-a.glb",
       "formats": {
@@ -4680,7 +5347,12 @@
       "id": "car-kit/debris-plate-small-b",
       "name": "debris-plate-small-b",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-plate-small-b.glb",
       "formats": {
@@ -4707,7 +5379,12 @@
       "id": "car-kit/debris-spoiler-a",
       "name": "debris-spoiler-a",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-spoiler-a.glb",
       "formats": {
@@ -4734,7 +5411,12 @@
       "id": "car-kit/debris-spoiler-b",
       "name": "debris-spoiler-b",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "scrap",
+        "Resources"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-spoiler-b.glb",
       "formats": {
@@ -4761,7 +5443,12 @@
       "id": "car-kit/debris-tire",
       "name": "debris-tire",
       "library": "car-kit",
-      "group": "debris",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "debris",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/debris-tire.glb",
       "formats": {
@@ -4788,7 +5475,13 @@
       "id": "car-kit/delivery",
       "name": "delivery",
       "library": "car-kit",
-      "group": "delivery",
+      "category": "Trucks",
+      "tags": [
+        "Vehicles",
+        "separate-wheels",
+        "separate-doors"
+      ],
+      "family": "delivery",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/delivery.glb",
       "formats": {
@@ -4820,7 +5513,12 @@
       "id": "car-kit/delivery-flat",
       "name": "delivery-flat",
       "library": "car-kit",
-      "group": "delivery",
+      "category": "Trucks",
+      "tags": [
+        "Vehicles",
+        "separate-wheels"
+      ],
+      "family": "delivery",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/delivery-flat.glb",
       "formats": {
@@ -4851,7 +5549,12 @@
       "id": "car-kit/firetruck",
       "name": "firetruck",
       "library": "car-kit",
-      "group": "other",
+      "category": "Trucks",
+      "tags": [
+        "Vehicles",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/firetruck.glb",
       "formats": {
@@ -4883,7 +5586,13 @@
       "id": "car-kit/garbage-truck",
       "name": "garbage-truck",
       "library": "car-kit",
-      "group": "other",
+      "category": "Trucks",
+      "tags": [
+        "Vehicles",
+        "scrap-hauling",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/garbage-truck.glb",
       "formats": {
@@ -4916,7 +5625,12 @@
       "id": "car-kit/hatchback-sports",
       "name": "hatchback-sports",
       "library": "car-kit",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/hatchback-sports.glb",
       "formats": {
@@ -4947,7 +5661,13 @@
       "id": "car-kit/kart-oobi",
       "name": "kart-oobi",
       "library": "car-kit",
-      "group": "kart",
+      "category": "Vehicles",
+      "tags": [
+        "kart",
+        "has-character",
+        "separate-wheels"
+      ],
+      "family": "kart",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/kart-oobi.glb",
       "formats": {
@@ -4979,7 +5699,13 @@
       "id": "car-kit/kart-oodi",
       "name": "kart-oodi",
       "library": "car-kit",
-      "group": "kart",
+      "category": "Vehicles",
+      "tags": [
+        "kart",
+        "has-character",
+        "separate-wheels"
+      ],
+      "family": "kart",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/kart-oodi.glb",
       "formats": {
@@ -5011,7 +5737,13 @@
       "id": "car-kit/kart-ooli",
       "name": "kart-ooli",
       "library": "car-kit",
-      "group": "kart",
+      "category": "Vehicles",
+      "tags": [
+        "kart",
+        "has-character",
+        "separate-wheels"
+      ],
+      "family": "kart",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/kart-ooli.glb",
       "formats": {
@@ -5043,7 +5775,13 @@
       "id": "car-kit/kart-oopi",
       "name": "kart-oopi",
       "library": "car-kit",
-      "group": "kart",
+      "category": "Vehicles",
+      "tags": [
+        "kart",
+        "has-character",
+        "separate-wheels"
+      ],
+      "family": "kart",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/kart-oopi.glb",
       "formats": {
@@ -5075,7 +5813,13 @@
       "id": "car-kit/kart-oozi",
       "name": "kart-oozi",
       "library": "car-kit",
-      "group": "kart",
+      "category": "Vehicles",
+      "tags": [
+        "kart",
+        "has-character",
+        "separate-wheels"
+      ],
+      "family": "kart",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/kart-oozi.glb",
       "formats": {
@@ -5107,7 +5851,12 @@
       "id": "car-kit/police",
       "name": "police",
       "library": "car-kit",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/police.glb",
       "formats": {
@@ -5139,7 +5888,12 @@
       "id": "car-kit/race",
       "name": "race",
       "library": "car-kit",
-      "group": "race",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": "race",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/race.glb",
       "formats": {
@@ -5170,7 +5924,12 @@
       "id": "car-kit/race-future",
       "name": "race-future",
       "library": "car-kit",
-      "group": "race",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": "race",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/race-future.glb",
       "formats": {
@@ -5201,7 +5960,12 @@
       "id": "car-kit/sedan",
       "name": "sedan",
       "library": "car-kit",
-      "group": "sedan",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": "sedan",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/sedan.glb",
       "formats": {
@@ -5232,7 +5996,12 @@
       "id": "car-kit/sedan-sports",
       "name": "sedan-sports",
       "library": "car-kit",
-      "group": "sedan",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": "sedan",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/sedan-sports.glb",
       "formats": {
@@ -5264,7 +6033,12 @@
       "id": "car-kit/suv",
       "name": "suv",
       "library": "car-kit",
-      "group": "suv",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": "suv",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/suv.glb",
       "formats": {
@@ -5296,7 +6070,12 @@
       "id": "car-kit/suv-luxury",
       "name": "suv-luxury",
       "library": "car-kit",
-      "group": "suv",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": "suv",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/suv-luxury.glb",
       "formats": {
@@ -5327,7 +6106,12 @@
       "id": "car-kit/taxi",
       "name": "taxi",
       "library": "car-kit",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/taxi.glb",
       "formats": {
@@ -5358,7 +6142,12 @@
       "id": "car-kit/tractor",
       "name": "tractor",
       "library": "car-kit",
-      "group": "tractor",
+      "category": "Heavy Machinery",
+      "tags": [
+        "Vehicles",
+        "separate-wheels"
+      ],
+      "family": "tractor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/tractor.glb",
       "formats": {
@@ -5389,7 +6178,12 @@
       "id": "car-kit/tractor-police",
       "name": "tractor-police",
       "library": "car-kit",
-      "group": "tractor",
+      "category": "Heavy Machinery",
+      "tags": [
+        "Vehicles",
+        "separate-wheels"
+      ],
+      "family": "tractor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/tractor-police.glb",
       "formats": {
@@ -5421,7 +6215,13 @@
       "id": "car-kit/tractor-shovel",
       "name": "tractor-shovel",
       "library": "car-kit",
-      "group": "tractor",
+      "category": "Heavy Machinery",
+      "tags": [
+        "Vehicles",
+        "loader",
+        "separate-wheels"
+      ],
+      "family": "tractor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/tractor-shovel.glb",
       "formats": {
@@ -5453,7 +6253,12 @@
       "id": "car-kit/truck",
       "name": "truck",
       "library": "car-kit",
-      "group": "truck",
+      "category": "Trucks",
+      "tags": [
+        "Vehicles",
+        "separate-wheels"
+      ],
+      "family": "truck",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/truck.glb",
       "formats": {
@@ -5484,7 +6289,12 @@
       "id": "car-kit/truck-flat",
       "name": "truck-flat",
       "library": "car-kit",
-      "group": "truck",
+      "category": "Trucks",
+      "tags": [
+        "Vehicles",
+        "separate-wheels"
+      ],
+      "family": "truck",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/truck-flat.glb",
       "formats": {
@@ -5515,7 +6325,12 @@
       "id": "car-kit/van",
       "name": "van",
       "library": "car-kit",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/van.glb",
       "formats": {
@@ -5546,7 +6361,12 @@
       "id": "car-kit/wheel-dark",
       "name": "wheel-dark",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-dark.glb",
       "formats": {
@@ -5573,7 +6393,12 @@
       "id": "car-kit/wheel-default",
       "name": "wheel-default",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-default.glb",
       "formats": {
@@ -5600,7 +6425,12 @@
       "id": "car-kit/wheel-racing",
       "name": "wheel-racing",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-racing.glb",
       "formats": {
@@ -5627,7 +6457,12 @@
       "id": "car-kit/wheel-tractor-back",
       "name": "wheel-tractor-back",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-tractor-back.glb",
       "formats": {
@@ -5654,7 +6489,12 @@
       "id": "car-kit/wheel-tractor-dark-back",
       "name": "wheel-tractor-dark-back",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-tractor-dark-back.glb",
       "formats": {
@@ -5681,7 +6521,12 @@
       "id": "car-kit/wheel-tractor-dark-front",
       "name": "wheel-tractor-dark-front",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-tractor-dark-front.glb",
       "formats": {
@@ -5708,7 +6553,12 @@
       "id": "car-kit/wheel-tractor-front",
       "name": "wheel-tractor-front",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-tractor-front.glb",
       "formats": {
@@ -5735,7 +6585,12 @@
       "id": "car-kit/wheel-truck",
       "name": "wheel-truck",
       "library": "car-kit",
-      "group": "wheel",
+      "category": "Vehicle Parts",
+      "tags": [
+        "wheel",
+        "scrap"
+      ],
+      "family": "wheel",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_car-kit/Models/GLB format/wheel-truck.glb",
       "formats": {
@@ -5762,7 +6617,11 @@
       "id": "city-kit-industrial/building-a",
       "name": "building-a",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-a.glb",
       "formats": {
@@ -5790,7 +6649,11 @@
       "id": "city-kit-industrial/building-b",
       "name": "building-b",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-b.glb",
       "formats": {
@@ -5818,7 +6681,11 @@
       "id": "city-kit-industrial/building-c",
       "name": "building-c",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-c.glb",
       "formats": {
@@ -5846,7 +6713,11 @@
       "id": "city-kit-industrial/building-d",
       "name": "building-d",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-d.glb",
       "formats": {
@@ -5874,7 +6745,11 @@
       "id": "city-kit-industrial/building-e",
       "name": "building-e",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-e.glb",
       "formats": {
@@ -5902,7 +6777,11 @@
       "id": "city-kit-industrial/building-f",
       "name": "building-f",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-f.glb",
       "formats": {
@@ -5930,7 +6809,11 @@
       "id": "city-kit-industrial/building-g",
       "name": "building-g",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-g.glb",
       "formats": {
@@ -5958,7 +6841,11 @@
       "id": "city-kit-industrial/building-h",
       "name": "building-h",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-h.glb",
       "formats": {
@@ -5986,7 +6873,11 @@
       "id": "city-kit-industrial/building-i",
       "name": "building-i",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-i.glb",
       "formats": {
@@ -6014,7 +6905,11 @@
       "id": "city-kit-industrial/building-j",
       "name": "building-j",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-j.glb",
       "formats": {
@@ -6042,7 +6937,11 @@
       "id": "city-kit-industrial/building-k",
       "name": "building-k",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-k.glb",
       "formats": {
@@ -6070,7 +6969,11 @@
       "id": "city-kit-industrial/building-l",
       "name": "building-l",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-l.glb",
       "formats": {
@@ -6098,7 +7001,11 @@
       "id": "city-kit-industrial/building-m",
       "name": "building-m",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-m.glb",
       "formats": {
@@ -6126,7 +7033,11 @@
       "id": "city-kit-industrial/building-n",
       "name": "building-n",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-n.glb",
       "formats": {
@@ -6154,7 +7065,11 @@
       "id": "city-kit-industrial/building-o",
       "name": "building-o",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-o.glb",
       "formats": {
@@ -6182,7 +7097,11 @@
       "id": "city-kit-industrial/building-p",
       "name": "building-p",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-p.glb",
       "formats": {
@@ -6210,7 +7129,11 @@
       "id": "city-kit-industrial/building-q",
       "name": "building-q",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-q.glb",
       "formats": {
@@ -6238,7 +7161,11 @@
       "id": "city-kit-industrial/building-r",
       "name": "building-r",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-r.glb",
       "formats": {
@@ -6266,7 +7193,11 @@
       "id": "city-kit-industrial/building-s",
       "name": "building-s",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-s.glb",
       "formats": {
@@ -6294,7 +7225,11 @@
       "id": "city-kit-industrial/building-t",
       "name": "building-t",
       "library": "city-kit-industrial",
-      "group": "building",
+      "category": "Buildings",
+      "tags": [
+        "industrial"
+      ],
+      "family": "building",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/building-t.glb",
       "formats": {
@@ -6322,7 +7257,12 @@
       "id": "city-kit-industrial/chimney-basic",
       "name": "chimney-basic",
       "library": "city-kit-industrial",
-      "group": "chimney",
+      "category": "Buildings",
+      "tags": [
+        "industrial",
+        "detail"
+      ],
+      "family": "chimney",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/chimney-basic.glb",
       "formats": {
@@ -6349,7 +7289,12 @@
       "id": "city-kit-industrial/chimney-large",
       "name": "chimney-large",
       "library": "city-kit-industrial",
-      "group": "chimney",
+      "category": "Buildings",
+      "tags": [
+        "industrial",
+        "detail"
+      ],
+      "family": "chimney",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/chimney-large.glb",
       "formats": {
@@ -6376,7 +7321,12 @@
       "id": "city-kit-industrial/chimney-medium",
       "name": "chimney-medium",
       "library": "city-kit-industrial",
-      "group": "chimney",
+      "category": "Buildings",
+      "tags": [
+        "industrial",
+        "detail"
+      ],
+      "family": "chimney",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/chimney-medium.glb",
       "formats": {
@@ -6403,7 +7353,12 @@
       "id": "city-kit-industrial/chimney-small",
       "name": "chimney-small",
       "library": "city-kit-industrial",
-      "group": "chimney",
+      "category": "Buildings",
+      "tags": [
+        "industrial",
+        "detail"
+      ],
+      "family": "chimney",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/chimney-small.glb",
       "formats": {
@@ -6430,7 +7385,12 @@
       "id": "city-kit-industrial/detail-tank",
       "name": "detail-tank",
       "library": "city-kit-industrial",
-      "group": "detail",
+      "category": "Containers",
+      "tags": [
+        "tank",
+        "Factory Equipment"
+      ],
+      "family": "detail",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/detail-tank.glb",
       "formats": {
@@ -6457,7 +7417,12 @@
       "id": "city-kit-industrial/detail-tank-large",
       "name": "detail-tank-large",
       "library": "city-kit-industrial",
-      "group": "detail",
+      "category": "Containers",
+      "tags": [
+        "tank",
+        "Factory Equipment"
+      ],
+      "family": "detail",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/detail-tank-large.glb",
       "formats": {
@@ -6484,7 +7449,11 @@
       "id": "city-kit-industrial/shipping-container-a",
       "name": "shipping-container-a",
       "library": "city-kit-industrial",
-      "group": "shipping",
+      "category": "Containers",
+      "tags": [
+        "shipping-container"
+      ],
+      "family": "shipping",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/shipping-container-a.glb",
       "formats": {
@@ -6511,7 +7480,11 @@
       "id": "city-kit-industrial/shipping-container-b",
       "name": "shipping-container-b",
       "library": "city-kit-industrial",
-      "group": "shipping",
+      "category": "Containers",
+      "tags": [
+        "shipping-container"
+      ],
+      "family": "shipping",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/shipping-container-b.glb",
       "formats": {
@@ -6539,7 +7512,11 @@
       "id": "city-kit-industrial/shipping-container-c",
       "name": "shipping-container-c",
       "library": "city-kit-industrial",
-      "group": "shipping",
+      "category": "Containers",
+      "tags": [
+        "shipping-container"
+      ],
+      "family": "shipping",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/shipping-container-c.glb",
       "formats": {
@@ -6566,7 +7543,12 @@
       "id": "city-kit-industrial/solar-panel-flat",
       "name": "solar-panel-flat",
       "library": "city-kit-industrial",
-      "group": "solar",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "solar",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/solar-panel-flat.glb",
       "formats": {
@@ -6594,7 +7576,12 @@
       "id": "city-kit-industrial/solar-panel-landscape",
       "name": "solar-panel-landscape",
       "library": "city-kit-industrial",
-      "group": "solar",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "solar",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/solar-panel-landscape.glb",
       "formats": {
@@ -6622,7 +7609,12 @@
       "id": "city-kit-industrial/solar-panel-landscape-group",
       "name": "solar-panel-landscape-group",
       "library": "city-kit-industrial",
-      "group": "solar",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "solar",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/solar-panel-landscape-group.glb",
       "formats": {
@@ -6650,7 +7642,12 @@
       "id": "city-kit-industrial/solar-panel-portrait",
       "name": "solar-panel-portrait",
       "library": "city-kit-industrial",
-      "group": "solar",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "solar",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/solar-panel-portrait.glb",
       "formats": {
@@ -6678,7 +7675,12 @@
       "id": "city-kit-industrial/solar-panel-portrait-group",
       "name": "solar-panel-portrait-group",
       "library": "city-kit-industrial",
-      "group": "solar",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "solar",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/solar-panel-portrait-group.glb",
       "formats": {
@@ -6706,7 +7708,12 @@
       "id": "city-kit-industrial/water-tower",
       "name": "water-tower",
       "library": "city-kit-industrial",
-      "group": "other",
+      "category": "Buildings",
+      "tags": [
+        "industrial",
+        "detail"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/water-tower.glb",
       "formats": {
@@ -6733,7 +7740,12 @@
       "id": "city-kit-industrial/windmill",
       "name": "windmill",
       "library": "city-kit-industrial",
-      "group": "windmill",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "windmill",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/windmill.glb",
       "formats": {
@@ -6761,7 +7773,12 @@
       "id": "city-kit-industrial/windmill-low",
       "name": "windmill-low",
       "library": "city-kit-industrial",
-      "group": "windmill",
+      "category": "Environment",
+      "tags": [
+        "energy",
+        "Decorations"
+      ],
+      "family": "windmill",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/windmill-low.glb",
       "formats": {
@@ -6789,7 +7806,11 @@
       "id": "factory-kit/arrow",
       "name": "arrow",
       "library": "factory-kit",
-      "group": "arrow",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "arrow",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/arrow.glb",
       "formats": {
@@ -6816,7 +7837,11 @@
       "id": "factory-kit/arrow-basic",
       "name": "arrow-basic",
       "library": "factory-kit",
-      "group": "arrow",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "arrow",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/arrow-basic.glb",
       "formats": {
@@ -6843,7 +7868,11 @@
       "id": "factory-kit/arrow-basic-rounded",
       "name": "arrow-basic-rounded",
       "library": "factory-kit",
-      "group": "arrow",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "arrow",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/arrow-basic-rounded.glb",
       "formats": {
@@ -6870,7 +7899,11 @@
       "id": "factory-kit/arrow-rounded",
       "name": "arrow-rounded",
       "library": "factory-kit",
-      "group": "arrow",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "arrow",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/arrow-rounded.glb",
       "formats": {
@@ -6897,7 +7930,12 @@
       "id": "factory-kit/box-large",
       "name": "box-large",
       "library": "factory-kit",
-      "group": "box",
+      "category": "Containers",
+      "tags": [
+        "box",
+        "crate"
+      ],
+      "family": "box",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/box-large.glb",
       "formats": {
@@ -6924,7 +7962,12 @@
       "id": "factory-kit/box-long",
       "name": "box-long",
       "library": "factory-kit",
-      "group": "box",
+      "category": "Containers",
+      "tags": [
+        "box",
+        "crate"
+      ],
+      "family": "box",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/box-long.glb",
       "formats": {
@@ -6951,7 +7994,12 @@
       "id": "factory-kit/box-small",
       "name": "box-small",
       "library": "factory-kit",
-      "group": "box",
+      "category": "Containers",
+      "tags": [
+        "box",
+        "crate"
+      ],
+      "family": "box",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/box-small.glb",
       "formats": {
@@ -6978,7 +8026,12 @@
       "id": "factory-kit/box-wide",
       "name": "box-wide",
       "library": "factory-kit",
-      "group": "box",
+      "category": "Containers",
+      "tags": [
+        "box",
+        "crate"
+      ],
+      "family": "box",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/box-wide.glb",
       "formats": {
@@ -7005,7 +8058,11 @@
       "id": "factory-kit/button-floor-round",
       "name": "button-floor-round",
       "library": "factory-kit",
-      "group": "button",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "button",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/button-floor-round.glb",
       "formats": {
@@ -7037,7 +8094,11 @@
       "id": "factory-kit/button-floor-round-small",
       "name": "button-floor-round-small",
       "library": "factory-kit",
-      "group": "button",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "button",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/button-floor-round-small.glb",
       "formats": {
@@ -7069,7 +8130,11 @@
       "id": "factory-kit/button-floor-square",
       "name": "button-floor-square",
       "library": "factory-kit",
-      "group": "button",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "button",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/button-floor-square.glb",
       "formats": {
@@ -7101,7 +8166,11 @@
       "id": "factory-kit/button-floor-square-small",
       "name": "button-floor-square-small",
       "library": "factory-kit",
-      "group": "button",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "button",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/button-floor-square-small.glb",
       "formats": {
@@ -7133,7 +8202,12 @@
       "id": "factory-kit/catwalk-corner",
       "name": "catwalk-corner",
       "library": "factory-kit",
-      "group": "catwalk",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "catwalk",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/catwalk-corner.glb",
       "formats": {
@@ -7160,7 +8234,12 @@
       "id": "factory-kit/catwalk-cross",
       "name": "catwalk-cross",
       "library": "factory-kit",
-      "group": "catwalk",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "catwalk",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/catwalk-cross.glb",
       "formats": {
@@ -7187,7 +8266,12 @@
       "id": "factory-kit/catwalk-junction",
       "name": "catwalk-junction",
       "library": "factory-kit",
-      "group": "catwalk",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "catwalk",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/catwalk-junction.glb",
       "formats": {
@@ -7214,7 +8298,12 @@
       "id": "factory-kit/catwalk-stairs",
       "name": "catwalk-stairs",
       "library": "factory-kit",
-      "group": "catwalk",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "catwalk",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/catwalk-stairs.glb",
       "formats": {
@@ -7241,7 +8330,12 @@
       "id": "factory-kit/catwalk-stairs-loop",
       "name": "catwalk-stairs-loop",
       "library": "factory-kit",
-      "group": "catwalk",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "catwalk",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/catwalk-stairs-loop.glb",
       "formats": {
@@ -7268,7 +8362,12 @@
       "id": "factory-kit/catwalk-straight",
       "name": "catwalk-straight",
       "library": "factory-kit",
-      "group": "catwalk",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "catwalk",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/catwalk-straight.glb",
       "formats": {
@@ -7295,7 +8394,9 @@
       "id": "factory-kit/cog-a",
       "name": "cog-a",
       "library": "factory-kit",
-      "group": "cog",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "cog",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/cog-a.glb",
       "formats": {
@@ -7322,7 +8423,9 @@
       "id": "factory-kit/cog-b",
       "name": "cog-b",
       "library": "factory-kit",
-      "group": "cog",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "cog",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/cog-b.glb",
       "formats": {
@@ -7349,7 +8452,9 @@
       "id": "factory-kit/cog-c",
       "name": "cog-c",
       "library": "factory-kit",
-      "group": "cog",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "cog",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/cog-c.glb",
       "formats": {
@@ -7376,7 +8481,9 @@
       "id": "factory-kit/cog-d",
       "name": "cog-d",
       "library": "factory-kit",
-      "group": "cog",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "cog",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/cog-d.glb",
       "formats": {
@@ -7403,7 +8510,9 @@
       "id": "factory-kit/cog-e",
       "name": "cog-e",
       "library": "factory-kit",
-      "group": "cog",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "cog",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/cog-e.glb",
       "formats": {
@@ -7430,7 +8539,11 @@
       "id": "factory-kit/cone",
       "name": "cone",
       "library": "factory-kit",
-      "group": "other",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/cone.glb",
       "formats": {
@@ -7457,7 +8570,11 @@
       "id": "factory-kit/conveyor",
       "name": "conveyor",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor.glb",
       "formats": {
@@ -7484,7 +8601,11 @@
       "id": "factory-kit/conveyor-bars",
       "name": "conveyor-bars",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars.glb",
       "formats": {
@@ -7511,7 +8632,11 @@
       "id": "factory-kit/conveyor-bars-fence",
       "name": "conveyor-bars-fence",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-fence.glb",
       "formats": {
@@ -7538,7 +8663,11 @@
       "id": "factory-kit/conveyor-bars-fence-slope",
       "name": "conveyor-bars-fence-slope",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-fence-slope.glb",
       "formats": {
@@ -7565,7 +8694,11 @@
       "id": "factory-kit/conveyor-bars-high",
       "name": "conveyor-bars-high",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-high.glb",
       "formats": {
@@ -7592,7 +8725,11 @@
       "id": "factory-kit/conveyor-bars-high-slope",
       "name": "conveyor-bars-high-slope",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-high-slope.glb",
       "formats": {
@@ -7619,7 +8756,11 @@
       "id": "factory-kit/conveyor-bars-sides",
       "name": "conveyor-bars-sides",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-sides.glb",
       "formats": {
@@ -7646,7 +8787,11 @@
       "id": "factory-kit/conveyor-bars-stripe",
       "name": "conveyor-bars-stripe",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-stripe.glb",
       "formats": {
@@ -7673,7 +8818,11 @@
       "id": "factory-kit/conveyor-bars-stripe-fence",
       "name": "conveyor-bars-stripe-fence",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-stripe-fence.glb",
       "formats": {
@@ -7700,7 +8849,11 @@
       "id": "factory-kit/conveyor-bars-stripe-fence-slope",
       "name": "conveyor-bars-stripe-fence-slope",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-stripe-fence-slope.glb",
       "formats": {
@@ -7727,7 +8880,11 @@
       "id": "factory-kit/conveyor-bars-stripe-high",
       "name": "conveyor-bars-stripe-high",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-stripe-high.glb",
       "formats": {
@@ -7754,7 +8911,11 @@
       "id": "factory-kit/conveyor-bars-stripe-high-slope",
       "name": "conveyor-bars-stripe-high-slope",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-stripe-high-slope.glb",
       "formats": {
@@ -7781,7 +8942,11 @@
       "id": "factory-kit/conveyor-bars-stripe-side",
       "name": "conveyor-bars-stripe-side",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-bars-stripe-side.glb",
       "formats": {
@@ -7808,7 +8973,11 @@
       "id": "factory-kit/conveyor-corner",
       "name": "conveyor-corner",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-corner.glb",
       "formats": {
@@ -7835,7 +9004,11 @@
       "id": "factory-kit/conveyor-cross",
       "name": "conveyor-cross",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-cross.glb",
       "formats": {
@@ -7862,7 +9035,11 @@
       "id": "factory-kit/conveyor-junction-t",
       "name": "conveyor-junction-t",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-junction-t.glb",
       "formats": {
@@ -7889,7 +9066,11 @@
       "id": "factory-kit/conveyor-long",
       "name": "conveyor-long",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long.glb",
       "formats": {
@@ -7916,7 +9097,11 @@
       "id": "factory-kit/conveyor-long-part-end",
       "name": "conveyor-long-part-end",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-part-end.glb",
       "formats": {
@@ -7943,7 +9128,11 @@
       "id": "factory-kit/conveyor-long-part-middle",
       "name": "conveyor-long-part-middle",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-part-middle.glb",
       "formats": {
@@ -7970,7 +9159,11 @@
       "id": "factory-kit/conveyor-long-sides",
       "name": "conveyor-long-sides",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-sides.glb",
       "formats": {
@@ -7997,7 +9190,11 @@
       "id": "factory-kit/conveyor-long-sides-part-end",
       "name": "conveyor-long-sides-part-end",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-sides-part-end.glb",
       "formats": {
@@ -8024,7 +9221,11 @@
       "id": "factory-kit/conveyor-long-sides-part-middle",
       "name": "conveyor-long-sides-part-middle",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-sides-part-middle.glb",
       "formats": {
@@ -8051,7 +9252,11 @@
       "id": "factory-kit/conveyor-long-stripe",
       "name": "conveyor-long-stripe",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-stripe.glb",
       "formats": {
@@ -8078,7 +9283,11 @@
       "id": "factory-kit/conveyor-long-stripe-sides",
       "name": "conveyor-long-stripe-sides",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-stripe-sides.glb",
       "formats": {
@@ -8105,7 +9314,11 @@
       "id": "factory-kit/conveyor-long-stripe-sides-part-end",
       "name": "conveyor-long-stripe-sides-part-end",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-stripe-sides-part-end.glb",
       "formats": {
@@ -8132,7 +9345,11 @@
       "id": "factory-kit/conveyor-long-stripe-sides-part-middle",
       "name": "conveyor-long-stripe-sides-part-middle",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-long-stripe-sides-part-middle.glb",
       "formats": {
@@ -8159,7 +9376,11 @@
       "id": "factory-kit/conveyor-sides",
       "name": "conveyor-sides",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-sides.glb",
       "formats": {
@@ -8186,7 +9407,11 @@
       "id": "factory-kit/conveyor-sides-cross",
       "name": "conveyor-sides-cross",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-sides-cross.glb",
       "formats": {
@@ -8213,7 +9438,11 @@
       "id": "factory-kit/conveyor-sides-junction-t",
       "name": "conveyor-sides-junction-t",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-sides-junction-t.glb",
       "formats": {
@@ -8240,7 +9469,11 @@
       "id": "factory-kit/conveyor-stripe",
       "name": "conveyor-stripe",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe.glb",
       "formats": {
@@ -8267,7 +9500,11 @@
       "id": "factory-kit/conveyor-stripe-corner",
       "name": "conveyor-stripe-corner",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-corner.glb",
       "formats": {
@@ -8294,7 +9531,11 @@
       "id": "factory-kit/conveyor-stripe-cross",
       "name": "conveyor-stripe-cross",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-cross.glb",
       "formats": {
@@ -8321,7 +9562,11 @@
       "id": "factory-kit/conveyor-stripe-junction-t",
       "name": "conveyor-stripe-junction-t",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-junction-t.glb",
       "formats": {
@@ -8348,7 +9593,11 @@
       "id": "factory-kit/conveyor-stripe-part-end",
       "name": "conveyor-stripe-part-end",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-part-end.glb",
       "formats": {
@@ -8375,7 +9624,11 @@
       "id": "factory-kit/conveyor-stripe-part-middle",
       "name": "conveyor-stripe-part-middle",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-part-middle.glb",
       "formats": {
@@ -8402,7 +9655,11 @@
       "id": "factory-kit/conveyor-stripe-sides",
       "name": "conveyor-stripe-sides",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-sides.glb",
       "formats": {
@@ -8429,7 +9686,11 @@
       "id": "factory-kit/conveyor-stripe-sides-cross",
       "name": "conveyor-stripe-sides-cross",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-sides-cross.glb",
       "formats": {
@@ -8456,7 +9717,11 @@
       "id": "factory-kit/conveyor-stripe-sides-junction-t",
       "name": "conveyor-stripe-sides-junction-t",
       "library": "factory-kit",
-      "group": "conveyor",
+      "category": "Conveyors",
+      "tags": [
+        "Factory Equipment"
+      ],
+      "family": "conveyor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/conveyor-stripe-sides-junction-t.glb",
       "formats": {
@@ -8483,7 +9748,12 @@
       "id": "factory-kit/crane",
       "name": "crane",
       "library": "factory-kit",
-      "group": "crane",
+      "category": "Factory Equipment",
+      "tags": [
+        "Heavy Machinery",
+        "crane"
+      ],
+      "family": "crane",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/crane.glb",
       "formats": {
@@ -8511,7 +9781,12 @@
       "id": "factory-kit/crane-lift",
       "name": "crane-lift",
       "library": "factory-kit",
-      "group": "crane",
+      "category": "Factory Equipment",
+      "tags": [
+        "Heavy Machinery",
+        "crane"
+      ],
+      "family": "crane",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/crane-lift.glb",
       "formats": {
@@ -8540,7 +9815,13 @@
       "id": "factory-kit/crane-magnet",
       "name": "crane-magnet",
       "library": "factory-kit",
-      "group": "crane",
+      "category": "Factory Equipment",
+      "tags": [
+        "Heavy Machinery",
+        "magnet",
+        "scrap-handling"
+      ],
+      "family": "crane",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/crane-magnet.glb",
       "formats": {
@@ -8567,7 +9848,13 @@
       "id": "factory-kit/door",
       "name": "door",
       "library": "factory-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior",
+        "animated"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/door.glb",
       "formats": {
@@ -8599,7 +9886,12 @@
       "id": "factory-kit/door-wide-closed",
       "name": "door-wide-closed",
       "library": "factory-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/door-wide-closed.glb",
       "formats": {
@@ -8626,7 +9918,12 @@
       "id": "factory-kit/door-wide-half",
       "name": "door-wide-half",
       "library": "factory-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/door-wide-half.glb",
       "formats": {
@@ -8653,7 +9950,12 @@
       "id": "factory-kit/door-wide-open",
       "name": "door-wide-open",
       "library": "factory-kit",
-      "group": "door",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "door",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/door-wide-open.glb",
       "formats": {
@@ -8680,7 +9982,11 @@
       "id": "factory-kit/floor",
       "name": "floor",
       "library": "factory-kit",
-      "group": "floor",
+      "category": "Environment",
+      "tags": [
+        "floor-tile"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/floor.glb",
       "formats": {
@@ -8707,7 +10013,11 @@
       "id": "factory-kit/floor-large",
       "name": "floor-large",
       "library": "factory-kit",
-      "group": "floor",
+      "category": "Environment",
+      "tags": [
+        "floor-tile"
+      ],
+      "family": "floor",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/floor-large.glb",
       "formats": {
@@ -8734,7 +10044,9 @@
       "id": "factory-kit/hopper-high-round",
       "name": "hopper-high-round",
       "library": "factory-kit",
-      "group": "hopper",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "hopper",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/hopper-high-round.glb",
       "formats": {
@@ -8761,7 +10073,9 @@
       "id": "factory-kit/hopper-high-square",
       "name": "hopper-high-square",
       "library": "factory-kit",
-      "group": "hopper",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "hopper",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/hopper-high-square.glb",
       "formats": {
@@ -8788,7 +10102,9 @@
       "id": "factory-kit/hopper-round",
       "name": "hopper-round",
       "library": "factory-kit",
-      "group": "hopper",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "hopper",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/hopper-round.glb",
       "formats": {
@@ -8815,7 +10131,9 @@
       "id": "factory-kit/hopper-square",
       "name": "hopper-square",
       "library": "factory-kit",
-      "group": "hopper",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "hopper",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/hopper-square.glb",
       "formats": {
@@ -8842,7 +10160,11 @@
       "id": "factory-kit/indicator-special-area",
       "name": "indicator-special-area",
       "library": "factory-kit",
-      "group": "indicator",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "indicator",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/indicator-special-area.glb",
       "formats": {
@@ -8869,7 +10191,11 @@
       "id": "factory-kit/indicator-special-arrow",
       "name": "indicator-special-arrow",
       "library": "factory-kit",
-      "group": "indicator",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "indicator",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/indicator-special-arrow.glb",
       "formats": {
@@ -8896,7 +10222,11 @@
       "id": "factory-kit/indicator-special-cross",
       "name": "indicator-special-cross",
       "library": "factory-kit",
-      "group": "indicator",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "indicator",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/indicator-special-cross.glb",
       "formats": {
@@ -8923,7 +10253,11 @@
       "id": "factory-kit/indicator-special-lines",
       "name": "indicator-special-lines",
       "library": "factory-kit",
-      "group": "indicator",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "indicator",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/indicator-special-lines.glb",
       "formats": {
@@ -8950,7 +10284,11 @@
       "id": "factory-kit/lever-double",
       "name": "lever-double",
       "library": "factory-kit",
-      "group": "lever",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "lever",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/lever-double.glb",
       "formats": {
@@ -8982,7 +10320,11 @@
       "id": "factory-kit/lever-single",
       "name": "lever-single",
       "library": "factory-kit",
-      "group": "lever",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "lever",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/lever-single.glb",
       "formats": {
@@ -9014,7 +10356,9 @@
       "id": "factory-kit/machine",
       "name": "machine",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine.glb",
       "formats": {
@@ -9041,7 +10385,9 @@
       "id": "factory-kit/machine-bed",
       "name": "machine-bed",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine-bed.glb",
       "formats": {
@@ -9068,7 +10414,9 @@
       "id": "factory-kit/machine-connection-hole",
       "name": "machine-connection-hole",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine-connection-hole.glb",
       "formats": {
@@ -9095,7 +10443,9 @@
       "id": "factory-kit/machine-connection-pipe",
       "name": "machine-connection-pipe",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine-connection-pipe.glb",
       "formats": {
@@ -9122,7 +10472,9 @@
       "id": "factory-kit/machine-fortified",
       "name": "machine-fortified",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine-fortified.glb",
       "formats": {
@@ -9149,7 +10501,9 @@
       "id": "factory-kit/machine-window",
       "name": "machine-window",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine-window.glb",
       "formats": {
@@ -9177,7 +10531,9 @@
       "id": "factory-kit/machine-window-bar",
       "name": "machine-window-bar",
       "library": "factory-kit",
-      "group": "machine",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "machine",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/machine-window-bar.glb",
       "formats": {
@@ -9205,7 +10561,11 @@
       "id": "factory-kit/oopi",
       "name": "oopi",
       "library": "factory-kit",
-      "group": "other",
+      "category": "Other",
+      "tags": [
+        "character"
+      ],
+      "family": null,
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/oopi.glb",
       "formats": {
@@ -9232,7 +10592,11 @@
       "id": "factory-kit/pipe-glass-large",
       "name": "pipe-glass-large",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large.glb",
       "formats": {
@@ -9260,7 +10624,11 @@
       "id": "factory-kit/pipe-glass-large-bend",
       "name": "pipe-glass-large-bend",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-bend.glb",
       "formats": {
@@ -9288,7 +10656,11 @@
       "id": "factory-kit/pipe-glass-large-bump",
       "name": "pipe-glass-large-bump",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-bump.glb",
       "formats": {
@@ -9316,7 +10688,11 @@
       "id": "factory-kit/pipe-glass-large-cross",
       "name": "pipe-glass-large-cross",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-cross.glb",
       "formats": {
@@ -9344,7 +10720,11 @@
       "id": "factory-kit/pipe-glass-large-curve",
       "name": "pipe-glass-large-curve",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-curve.glb",
       "formats": {
@@ -9372,7 +10752,11 @@
       "id": "factory-kit/pipe-glass-large-junction",
       "name": "pipe-glass-large-junction",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-junction.glb",
       "formats": {
@@ -9400,7 +10784,11 @@
       "id": "factory-kit/pipe-glass-large-long",
       "name": "pipe-glass-large-long",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-long.glb",
       "formats": {
@@ -9428,7 +10816,11 @@
       "id": "factory-kit/pipe-glass-large-side",
       "name": "pipe-glass-large-side",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-side.glb",
       "formats": {
@@ -9456,7 +10848,11 @@
       "id": "factory-kit/pipe-glass-large-valve",
       "name": "pipe-glass-large-valve",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-glass-large-valve.glb",
       "formats": {
@@ -9484,7 +10880,11 @@
       "id": "factory-kit/pipe-large",
       "name": "pipe-large",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large.glb",
       "formats": {
@@ -9511,7 +10911,11 @@
       "id": "factory-kit/pipe-large-bend",
       "name": "pipe-large-bend",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-bend.glb",
       "formats": {
@@ -9538,7 +10942,11 @@
       "id": "factory-kit/pipe-large-bump",
       "name": "pipe-large-bump",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-bump.glb",
       "formats": {
@@ -9565,7 +10973,11 @@
       "id": "factory-kit/pipe-large-cross",
       "name": "pipe-large-cross",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-cross.glb",
       "formats": {
@@ -9592,7 +11004,11 @@
       "id": "factory-kit/pipe-large-curve",
       "name": "pipe-large-curve",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-curve.glb",
       "formats": {
@@ -9619,7 +11035,11 @@
       "id": "factory-kit/pipe-large-junction",
       "name": "pipe-large-junction",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-junction.glb",
       "formats": {
@@ -9646,7 +11066,11 @@
       "id": "factory-kit/pipe-large-long",
       "name": "pipe-large-long",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-long.glb",
       "formats": {
@@ -9673,7 +11097,11 @@
       "id": "factory-kit/pipe-large-side",
       "name": "pipe-large-side",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-side.glb",
       "formats": {
@@ -9700,7 +11128,11 @@
       "id": "factory-kit/pipe-large-valve",
       "name": "pipe-large-valve",
       "library": "factory-kit",
-      "group": "pipe",
+      "category": "Factory Equipment",
+      "tags": [
+        "piping"
+      ],
+      "family": "pipe",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/pipe-large-valve.glb",
       "formats": {
@@ -9727,7 +11159,11 @@
       "id": "factory-kit/piston-round",
       "name": "piston-round",
       "library": "factory-kit",
-      "group": "piston",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "piston",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/piston-round.glb",
       "formats": {
@@ -9760,7 +11196,11 @@
       "id": "factory-kit/piston-square",
       "name": "piston-square",
       "library": "factory-kit",
-      "group": "piston",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "piston",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/piston-square.glb",
       "formats": {
@@ -9793,7 +11233,11 @@
       "id": "factory-kit/piston-thin-round",
       "name": "piston-thin-round",
       "library": "factory-kit",
-      "group": "piston",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "piston",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/piston-thin-round.glb",
       "formats": {
@@ -9826,7 +11270,11 @@
       "id": "factory-kit/piston-thin-square",
       "name": "piston-thin-square",
       "library": "factory-kit",
-      "group": "piston",
+      "category": "Factory Equipment",
+      "tags": [
+        "animated"
+      ],
+      "family": "piston",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/piston-thin-square.glb",
       "formats": {
@@ -9859,7 +11307,9 @@
       "id": "factory-kit/robot-arm-a",
       "name": "robot-arm-a",
       "library": "factory-kit",
-      "group": "robot",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "robot",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/robot-arm-a.glb",
       "formats": {
@@ -9894,7 +11344,9 @@
       "id": "factory-kit/robot-arm-b",
       "name": "robot-arm-b",
       "library": "factory-kit",
-      "group": "robot",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "robot",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/robot-arm-b.glb",
       "formats": {
@@ -9927,7 +11379,9 @@
       "id": "factory-kit/scanner-high",
       "name": "scanner-high",
       "library": "factory-kit",
-      "group": "scanner",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "scanner",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/scanner-high.glb",
       "formats": {
@@ -9954,7 +11408,9 @@
       "id": "factory-kit/scanner-low",
       "name": "scanner-low",
       "library": "factory-kit",
-      "group": "scanner",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "scanner",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/scanner-low.glb",
       "formats": {
@@ -9981,7 +11437,9 @@
       "id": "factory-kit/screen-flat",
       "name": "screen-flat",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-flat.glb",
       "formats": {
@@ -10008,7 +11466,9 @@
       "id": "factory-kit/screen-hanging-small",
       "name": "screen-hanging-small",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-hanging-small.glb",
       "formats": {
@@ -10035,7 +11495,9 @@
       "id": "factory-kit/screen-hanging-wide",
       "name": "screen-hanging-wide",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-hanging-wide.glb",
       "formats": {
@@ -10062,7 +11524,9 @@
       "id": "factory-kit/screen-panel-flat",
       "name": "screen-panel-flat",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-panel-flat.glb",
       "formats": {
@@ -10089,7 +11553,9 @@
       "id": "factory-kit/screen-panel-small",
       "name": "screen-panel-small",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-panel-small.glb",
       "formats": {
@@ -10116,7 +11582,9 @@
       "id": "factory-kit/screen-panel-wide",
       "name": "screen-panel-wide",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-panel-wide.glb",
       "formats": {
@@ -10143,7 +11611,9 @@
       "id": "factory-kit/screen-small",
       "name": "screen-small",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-small.glb",
       "formats": {
@@ -10170,7 +11640,9 @@
       "id": "factory-kit/screen-wide",
       "name": "screen-wide",
       "library": "factory-kit",
-      "group": "screen",
+      "category": "Factory Equipment",
+      "tags": [],
+      "family": "screen",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/screen-wide.glb",
       "formats": {
@@ -10197,7 +11669,12 @@
       "id": "factory-kit/structure-corner-inner",
       "name": "structure-corner-inner",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-corner-inner.glb",
       "formats": {
@@ -10224,7 +11701,12 @@
       "id": "factory-kit/structure-corner-outer",
       "name": "structure-corner-outer",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-corner-outer.glb",
       "formats": {
@@ -10251,7 +11733,12 @@
       "id": "factory-kit/structure-doorway",
       "name": "structure-doorway",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-doorway.glb",
       "formats": {
@@ -10278,7 +11765,12 @@
       "id": "factory-kit/structure-doorway-wide",
       "name": "structure-doorway-wide",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-doorway-wide.glb",
       "formats": {
@@ -10305,7 +11797,12 @@
       "id": "factory-kit/structure-high",
       "name": "structure-high",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-high.glb",
       "formats": {
@@ -10332,7 +11829,12 @@
       "id": "factory-kit/structure-medium",
       "name": "structure-medium",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-medium.glb",
       "formats": {
@@ -10359,7 +11861,12 @@
       "id": "factory-kit/structure-short",
       "name": "structure-short",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-short.glb",
       "formats": {
@@ -10386,7 +11893,12 @@
       "id": "factory-kit/structure-tall",
       "name": "structure-tall",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-tall.glb",
       "formats": {
@@ -10413,7 +11925,12 @@
       "id": "factory-kit/structure-wall",
       "name": "structure-wall",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-wall.glb",
       "formats": {
@@ -10440,7 +11957,12 @@
       "id": "factory-kit/structure-window",
       "name": "structure-window",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-window.glb",
       "formats": {
@@ -10467,7 +11989,12 @@
       "id": "factory-kit/structure-window-wide",
       "name": "structure-window-wide",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-window-wide.glb",
       "formats": {
@@ -10494,7 +12021,12 @@
       "id": "factory-kit/structure-yellow-high",
       "name": "structure-yellow-high",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-yellow-high.glb",
       "formats": {
@@ -10521,7 +12053,12 @@
       "id": "factory-kit/structure-yellow-medium",
       "name": "structure-yellow-medium",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-yellow-medium.glb",
       "formats": {
@@ -10548,7 +12085,12 @@
       "id": "factory-kit/structure-yellow-short",
       "name": "structure-yellow-short",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-yellow-short.glb",
       "formats": {
@@ -10575,7 +12117,12 @@
       "id": "factory-kit/structure-yellow-tall",
       "name": "structure-yellow-tall",
       "library": "factory-kit",
-      "group": "structure",
+      "category": "Buildings",
+      "tags": [
+        "modular",
+        "interior"
+      ],
+      "family": "structure",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/structure-yellow-tall.glb",
       "formats": {
@@ -10602,7 +12149,11 @@
       "id": "factory-kit/top",
       "name": "top",
       "library": "factory-kit",
-      "group": "top",
+      "category": "Environment",
+      "tags": [
+        "floor-tile"
+      ],
+      "family": "top",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/top.glb",
       "formats": {
@@ -10629,7 +12180,11 @@
       "id": "factory-kit/top-large",
       "name": "top-large",
       "library": "factory-kit",
-      "group": "top",
+      "category": "Environment",
+      "tags": [
+        "floor-tile"
+      ],
+      "family": "top",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/top-large.glb",
       "formats": {
@@ -10656,7 +12211,11 @@
       "id": "factory-kit/top-large-checkerboard",
       "name": "top-large-checkerboard",
       "library": "factory-kit",
-      "group": "top",
+      "category": "Environment",
+      "tags": [
+        "floor-tile"
+      ],
+      "family": "top",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/top-large-checkerboard.glb",
       "formats": {
@@ -10683,7 +12242,11 @@
       "id": "factory-kit/warning-orange",
       "name": "warning-orange",
       "library": "factory-kit",
-      "group": "warning",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "warning",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/warning-orange.glb",
       "formats": {
@@ -10710,7 +12273,11 @@
       "id": "factory-kit/warning-traffic",
       "name": "warning-traffic",
       "library": "factory-kit",
-      "group": "warning",
+      "category": "Decorations",
+      "tags": [
+        "signage"
+      ],
+      "family": "warning",
       "preferredFormat": "glb",
       "path": "asset-library/kenney_factory-kit_3.0/Models/GLB format/warning-traffic.glb",
       "formats": {
@@ -10737,7 +12304,12 @@
       "id": "lowpoly-cars/cop",
       "name": "Cop",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/Cop.fbx",
       "formats": {
@@ -10771,7 +12343,12 @@
       "id": "lowpoly-cars/normalcar1",
       "name": "NormalCar1",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/NormalCar1.fbx",
       "formats": {
@@ -10805,7 +12382,12 @@
       "id": "lowpoly-cars/normalcar2",
       "name": "NormalCar2",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/NormalCar2.fbx",
       "formats": {
@@ -10838,7 +12420,12 @@
       "id": "lowpoly-cars/suv",
       "name": "SUV",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/SUV.fbx",
       "formats": {
@@ -10870,7 +12457,12 @@
       "id": "lowpoly-cars/sportscar",
       "name": "SportsCar",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/SportsCar.fbx",
       "formats": {
@@ -10903,7 +12495,12 @@
       "id": "lowpoly-cars/sportscar2",
       "name": "SportsCar2",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/SportsCar2.fbx",
       "formats": {
@@ -10935,7 +12532,12 @@
       "id": "lowpoly-cars/taxi",
       "name": "Taxi",
       "library": "lowpoly-cars",
-      "group": "other",
+      "category": "Vehicles",
+      "tags": [
+        "car",
+        "separate-wheels"
+      ],
+      "family": null,
       "preferredFormat": "fbx",
       "path": "asset-library/quaternius_lowpoly-cars/Realistic Car Pack - Nov 2018/FBX/Taxi.fbx",
       "formats": {

@@ -39,5 +39,19 @@ Source of local facts: `License.txt` files, our `SOURCE.txt` sidecars (written b
 - Authorship evidence: page states "No generative AI was used"; publication Nov 2018 (predates modern generative AI)
 - Formats: FBX, OBJ (+ .blend) · Models: 7 (Cop SUV is Patreon-only, not included) · Usage: Asset Lab only · **Status: partially verified**
 
+## Inventory (from `asset-manifest.json`, 2026-12-01)
+397 unique models. Duplicate formats: every Kenney model exists as GLB + FBX + OBJ (GLB used); Quaternius FBX + OBJ (+ .blend, ignored; FBX used); Anker FBX only. Production/lab builds copy one format per model.
+
+| Pack | Models | Formats | Textures | Materials | Animated | Multi-part | Main categories |
+|---|---|---|---|---|---|---|---|
+| Kenney Factory Kit 3.0 | 143 | GLB/FBX/OBJ | 1 shared palette atlas + 1 variation | 2 (`colormap`, `material-glass`) | 11 (buttons, levers, pistons, door) | 15 | Factory Equipment 59, Conveyors 38, Buildings 25 |
+| Kenney Car Kit 3.1 | 50 | GLB/FBX/OBJ | 1 shared atlas | 1 | 0 | 25 | Vehicle Parts 22, Vehicles 16, Trucks 6, Heavy Machinery 3 |
+| Kenney City Kit Industrial 2.0 | 37 | GLB/FBX/OBJ | 1 shared atlas + 3 variations | 2 | 0 | 2 (windmill blades) | Buildings 25, Containers 5, Environment 7 |
+| Kenney Building Kit 1.0 | 79 | GLB/FBX/OBJ | 1 shared atlas + 1 variation | 2 (`colormap`, `glass`) | 8 (doors) | 18 | Buildings 69, Environment 10 |
+| Anker's Low Poly Construction | 81 | FBX (cm units) | none — named color materials | 15 | 0 | 0 | Tools 18, Construction 18, Resources 16, Containers 15, Fences 7 |
+| Quaternius LowPoly Cars | 7 | FBX/OBJ (cm units) | none — named color materials | 14 | 0 | 7 (front wheels separate, back wheels one node) | Vehicles 7 |
+
+Separately accessible vehicle parts: 25 Kenney vehicles (4 wheels each; ambulance + delivery: doors; garbage truck: arm + trash; tractor-shovel: shovel; sedan-sports: spoiler; firetruck/police/tractor-police: grill; karts: character) and 7 Quaternius cars (wheels). No model has separate engine, hood or seats.
+
 ## Production usage
 None yet. Add a row per asset when it enters the game: asset · pack · local path · project usage · status.

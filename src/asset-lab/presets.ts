@@ -25,10 +25,12 @@ function sanitizeView(v: unknown): typeof VIEW_DEFAULTS {
   const o = (v ?? {}) as Record<string, unknown>;
   const d = VIEW_DEFAULTS;
   return {
+    lighting: o.lighting === 'original' || o.lighting === 'premium' || o.lighting === 'daylight' ? o.lighting : d.lighting,
+    look: o.look === 'styled' ? 'styled' : 'original',
     grid: typeof o.grid === 'boolean' ? o.grid : d.grid,
     ground: typeof o.ground === 'boolean' ? o.ground : d.ground,
     background: typeof o.background === 'string' && HEX.test(o.background) ? o.background : d.background,
-    keyLight: num(o.keyLight, 0, 8) ? (o.keyLight as number) : d.keyLight,
+    keyLight: num(o.keyLight, 0, 3) ? (o.keyLight as number) : d.keyLight,
     envLight: num(o.envLight, 0, 3) ? (o.envLight as number) : d.envLight,
     shadows: typeof o.shadows === 'boolean' ? o.shadows : d.shadows,
     shadowQuality: SHADOW_QUALITIES.includes(o.shadowQuality as ShadowQuality) ? (o.shadowQuality as ShadowQuality) : d.shadowQuality,

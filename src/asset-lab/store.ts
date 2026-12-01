@@ -1,17 +1,11 @@
 import { create } from 'zustand';
-import type * as THREE from 'three';
 import { modelById, type ModelFormat } from './manifest';
-import { VIEW_DEFAULTS, type CameraMode, type CameraPreset, type MaterialOverride } from './labConfig';
+import { VIEW_DEFAULTS, type CameraMode, type CameraPreset, type LabMode, type MaterialOverride } from './labConfig';
+import type { MaterialSlot } from './styling/lookSet';
 import { loadPresets, storePresets, type VisualPreset } from './presets';
 
 export { VIEW_DEFAULTS };
-export type { CameraMode, CameraPreset, MaterialOverride, ShadowQuality } from './labConfig';
-
-export interface MaterialSnapshot {
-  color: string | null;
-  metalness: number | null;
-  roughness: number | null;
-}
+export type { CameraMode, CameraPreset, LabMode, MaterialOverride, ShadowQuality } from './labConfig';
 
 export interface HierarchyNode {
   uuid: string;
@@ -22,8 +16,8 @@ export interface HierarchyNode {
 
 export interface LoadedModel {
   modelId: string;
-  materials: THREE.Material[];
-  originals: Map<string, MaterialSnapshot>;
+  /** Original material ↔ styled counterpart pairs (see styling/lookSet.ts). */
+  slots: MaterialSlot[];
   /** Full node hierarchy (depth-first), excluding the loader's root. */
   hierarchy: HierarchyNode[];
   animations: string[];
@@ -40,18 +34,23 @@ const MODEL_EDIT_DEFAULTS = {
   overrides: {} as Record<string, MaterialOverride>,
   hidden: {} as Record<string, boolean>,
   animation: null as string | null,
+  /** Alternative texture atlas shipped with the pack (project-relative path), null = default. */
+  atlas: null as string | null,
 };
 
 interface LabState {
+  mode: LabMode;
+
   // browser
   libraryId: string | null;
-  group: string | null;
+  category: string | null;
   search: string;
   format: ModelFormat | null;
   selectedId: string | null;
 
   // loading
   loaded: LoadedModel | null;
+  yardStats: { models: number; instances: number; triangles: number; materials: number } | null;
   loading: boolean;
   error: string | null;
 
@@ -68,12 +67,14 @@ interface LabState {
   overrides: Record<string, MaterialOverride>;
   hidden: Record<string, boolean>;
   animation: string | null;
+  atlas: string | null;
 
   // saved looks
   presets: VisualPreset[];
 
+  setMode: (m: LabMode) => void;
   setLibrary: (id: string | null) => void;
-  setGroup: (g: string | null) => void;
+  setCategory: (c: string | null) => void;
   setSearch: (s: string) => void;
   setFormat: (f: ModelFormat | null) => void;
   select: (id: string) => void;
@@ -93,6 +94,7 @@ interface LabState {
   resetMaterial: (uuid: string) => void;
   toggleHidden: (uuid: string) => void;
   setAnimation: (name: string | null) => void;
+  setAtlas: (path: string | null) => void;
 
   savePreset: (name: string, withMaterials: boolean) => void;
   applyPreset: (name: string) => void;
@@ -114,26 +116,45 @@ function modelFromHash(): string | null {
   return id && modelById.has(id) ? id : null;
 }
 
+const START_IN_YARD = new URLSearchParams(location.hash.slice(1)).get('mode') === 'yard';
+
 export const useLab = create<LabState>()((set, get) => ({
+  mode: START_IN_YARD ? 'yard' : 'lab',
   libraryId: null,
-  group: null,
+  category: null,
   search: '',
   format: null,
   selectedId: modelFromHash(),
 
   loaded: null,
+  yardStats: null,
   loading: false,
   error: null,
 
-  cameraMode: 'perspective',
-  cameraRequest: { preset: 'fit', n: 0 },
+  cameraMode: START_IN_YARD ? 'orthographic' : 'perspective',
+  cameraRequest: { preset: START_IN_YARD ? 'iso' : 'fit', n: 0 },
 
-  view: { ...VIEW_DEFAULTS },
+  view: START_IN_YARD ? { ...VIEW_DEFAULTS, look: 'styled', grid: false } : { ...VIEW_DEFAULTS },
   ...MODEL_EDIT_DEFAULTS,
   presets: loadPresets(),
 
-  setLibrary: (libraryId) => set({ libraryId, group: null }),
-  setGroup: (group) => set({ group }),
+  setMode: (mode) => {
+    if (mode === get().mode) return;
+    // The demo yard is a fixed isometric game view; the lab keeps the user's camera.
+    set((s) => ({
+      mode,
+      loaded: null,
+      loading: false,
+      error: null,
+      cameraMode: mode === 'yard' ? 'orthographic' : 'perspective',
+      cameraRequest: { preset: mode === 'yard' ? 'iso' : 'fit', n: s.cameraRequest.n + 1 },
+      view: mode === 'yard' ? { ...s.view, look: 'styled', grid: false } : { ...s.view, grid: true },
+    }));
+    const id = get().selectedId;
+    history.replaceState(null, '', mode === 'yard' ? '#mode=yard' : id ? `#model=${encodeURIComponent(id)}` : '#');
+  },
+  setLibrary: (libraryId) => set({ libraryId, category: null }),
+  setCategory: (category) => set({ category }),
   setSearch: (search) => set({ search }),
   setFormat: (format) => set({ format }),
   select: (id) => {
@@ -173,13 +194,14 @@ export const useLab = create<LabState>()((set, get) => ({
     }),
   toggleHidden: (uuid) => set((s) => ({ hidden: { ...s.hidden, [uuid]: !s.hidden[uuid] } })),
   setAnimation: (animation) => set({ animation }),
+  setAtlas: (atlas) => set({ atlas }),
 
   savePreset: (name, withMaterials) => {
     const { loaded, overrides, view, cameraMode, selectedId, presets } = get();
     let materials: Record<string, MaterialOverride> | null = null;
     if (withMaterials && loaded) {
       materials = {};
-      for (const m of loaded.materials) if (overrides[m.uuid] && m.name) materials[m.name] = { ...overrides[m.uuid] };
+      for (const m of loaded.slots) if (overrides[m.id] && m.name) materials[m.name] = { ...overrides[m.id] };
       if (!Object.keys(materials).length) materials = null;
     }
     const preset: VisualPreset = {
@@ -199,7 +221,7 @@ export const useLab = create<LabState>()((set, get) => ({
     const patch: Partial<LabState> = { view: { ...p.view }, cameraMode: p.cameraMode };
     if (p.materials && loaded) {
       const overrides: Record<string, MaterialOverride> = {};
-      for (const m of loaded.materials) if (p.materials[m.name]) overrides[m.uuid] = { ...p.materials[m.name] };
+      for (const m of loaded.slots) if (p.materials[m.name]) overrides[m.id] = { ...p.materials[m.name] };
       patch.overrides = overrides;
     }
     set(patch);
