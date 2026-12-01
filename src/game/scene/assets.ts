@@ -10,7 +10,9 @@ import list from '../gameAssets.json';
 export type AssetKey =
   | 'car' | 'terminal' | 'pallet' | 'skip' | 'fence'
   // desert decor (Task 006, visual only)
-  | 'stoneLargeD' | 'stoneLargeB' | 'stoneSmallH' | 'stoneSmallG' | 'grass' | 'tire' | 'bumper' | 'door';
+  | 'stoneLargeD' | 'stoneLargeB' | 'stoneSmallH' | 'stoneSmallG' | 'grass' | 'tire' | 'bumper' | 'door'
+  // yard composition (Tasks 008/012, visual only)
+  | 'carSuv' | 'carVan' | 'carHatch' | 'carLux' | 'carTruck' | 'plate' | 'drivetrain' | 'garage';
 interface Entry {
   key: AssetKey;
   id: string;

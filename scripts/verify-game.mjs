@@ -3,6 +3,8 @@
 //   npm run verify:game            typecheck + browser checks + production build
 //   npm run verify:game -- --quick browser checks only
 //   npm run verify:game -- --shots also save the review screenshot (artifacts/visual-review/phase-2.0/)
+//   npm run verify:game -- --shots-013 also save the task 013 control shots desktop/portrait/landscape + targets.json
+//   npm run verify:game -- --compare also save the car-condition comparison (Task 007, same light and camera)
 //   Visual preset: default `desert` (Task 006); `?look=classic` shows the Phase 2.0 look.
 // Headless Chrome renders with SwiftShader: this proves behaviour, NOT real GPU / mobile performance.
 // Vite 8 refuses a second dev server of the same project while `npm run game` runs: stop it, or set BASE_URL to it.
@@ -10,11 +12,23 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { IGNORED_CONSOLE, openBrowser, sleep, startLabServer, waitFor } from './verify/cdp.mjs';
+import { readPng, writePng } from './lib/png.mjs';
 
 const args = new Set(process.argv.slice(2));
 const QUICK = args.has('--quick');
 const SHOTS = args.has('--shots');
+const SHOTS_013 = args.has('--shots-013');
+const COMPARE = args.has('--compare');
 const SHOT_DIR = 'artifacts/visual-review/phase-2.0';
+const SHOT_DIR_013 = 'artifacts/visual-review/task-013';
+const COMPARE_FILE = path.join(SHOT_DIR, 'vehicle-condition-faded-dirty-rusty.png');
+/** Same FNV-1a pick as src/game/scene/carCondition.ts (Task 007): car id → visual condition. */
+const CONDITIONS = ['faded', 'dirty', 'rusty'];
+const conditionOf = (id) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193);
+  return CONDITIONS[(h >>> 0) % CONDITIONS.length];
+};
 
 const results = [];
 const check = (name, ok, detail = '') => {
@@ -66,6 +80,33 @@ async function mouseButton(label) {
   await mouseAt(p);
   return true;
 }
+/** Zoomed crops around the car, one per forced condition (dev preview), returned as decoded PNGs. */
+async function conditionTiles() {
+  const [x, y] = await point('car');
+  const clip = { x: x - 190, y: y - 120, width: 380, height: 230, scale: 1.5 };
+  const tiles = [];
+  for (const c of CONDITIONS) {
+    await g(`carCondition(${JSON.stringify(c)})`);
+    await sleep(700);
+    const r = await page.send('Page.captureScreenshot', { format: 'png', clip });
+    const file = path.join(SHOT_DIR, `.tile-${c}.png`);
+    fs.mkdirSync(SHOT_DIR, { recursive: true });
+    fs.writeFileSync(file, Buffer.from(r.data, 'base64'));
+    tiles.push(readPng(file));
+    fs.rmSync(file);
+  }
+  return tiles;
+}
+function stitch(rows, file) {
+  const tw = rows[0][0].width, th = rows[0][0].height, gap = 6;
+  const width = tw * rows[0].length + gap * (rows[0].length - 1), height = th * rows.length + gap * (rows.length - 1);
+  const data = Buffer.alloc(width * height * 4, 255);
+  rows.forEach((row, ri) => row.forEach((t, ci) => {
+    for (let yy = 0; yy < th; yy++)
+      t.data.copy(data, ((ri * (th + gap) + yy) * width + ci * (tw + gap)) * 4, yy * tw * 4, (yy + 1) * tw * 4);
+  }));
+  writePng(file, { width, height, data });
+}
 const toastText = () => page.eval(`window.__game.meta().toast?.text ?? ''`);
 const inViewport = ([x, y], w, h) => x > 0 && y > 0 && x < w && y < h;
 
@@ -91,6 +132,14 @@ try {
   check('HUD "Принять машину" works (mouse)', await mouseButton('Принять машину'));
   await until("s.car?.stage === 'parked'", 'car 1 parked');
   check('car delivered to intake', true);
+  const cond1 = await g('carCondition()');
+  check('car condition follows its id (desert look)', cond1 === conditionOf('car-1'), cond1);
+  const compareRows = [];
+  if (COMPARE) {
+    await idle('car 1 settled');
+    compareRows.push(await conditionTiles());
+    await g(`carCondition(${JSON.stringify(cond1)})`);
+  }
   check('tap on car with wheels on explains why', (await g(`perform({ kind: 'car' })`)) === false && (await toastText()).startsWith('Сначала сними колёса'));
 
   await mouseAt(await point('wheel-front-left'));
@@ -117,6 +166,12 @@ try {
   }
   await until('s.car.wheelsRemoved.length === 4', 'all wheels off');
   await idle('wheel flights');
+  if (COMPARE) {
+    await sleep(500); // body lowered to the ground
+    compareRows.push(await conditionTiles());
+    await g(`carCondition(${JSON.stringify(cond1)})`);
+    stitch(compareRows, COMPARE_FILE);
+  }
   await mouseAt(await point('car'));
   await until("s.car?.stage === 'in_press'", 'car into press (tap on car)');
   await idle('body moved into press');
@@ -148,6 +203,7 @@ try {
   // ---------- cycle 2: refresh during crushing ----------
   await g(`perform({ kind: 'receive' })`);
   await until("s.car?.stage === 'parked'", 'car 2 parked');
+  const cond2 = await g('carCondition()');
   for (const w of ['wheel-front-left', 'wheel-front-right', 'wheel-back-left', 'wheel-back-right']) await g(`perform({ kind: 'wheel', wheel: '${w}' })`);
   await idle('car 2 wheels');
   await g(`perform({ kind: 'car' })`);
@@ -161,6 +217,7 @@ try {
     stage: s.car?.stage,
     inv: s.inventory,
   });
+  check('car condition reproduced after refresh', cond2 === conditionOf('car-2') && (await g('carCondition()')) === cond2, { before: cond2, id: s.car?.id });
   await g(`perform({ kind: 'press' })`);
   await until('s.car === null && s.inventory.bales === 1', 'crush 2 complete');
   const dupCrush = await g(`dispatch({ type: 'completeCrush', carId: 'car-2' })`);
@@ -277,6 +334,10 @@ try {
     { lookNew, lookOld },
   );
 
+  // Tasks 008/012: a camera ray through the centre of every decor object must never stop on decor
+  const probe = await g('decorProbe()');
+  check('yard decor (garage, stored cars, scrap piles) never takes a tap', probe && probe.probed >= 30 && probe.hitDecor === 0, probe);
+
   // ---------- resize / mobile portrait ----------
   await page.resize(390, 844);
   await sleep(800);
@@ -286,6 +347,127 @@ try {
   await page.resize(W, H);
   await sleep(500);
   check('back to landscape: yard re-framed', inViewport(await point('terminal'), W, H));
+
+  // ---------- Task 013: framing between the HUD panels, full cycle by mouse and by touch, rotation mid-game ----------
+  const VIEWS = [['desktop', 1280, 800], ['portrait', 390, 844], ['landscape', 844, 390]];
+  const ZONES = { overview: ['intake', 'pallet', 'press', 'skip', 'terminal'], intake: ['intake', 'pallet'], toPress: ['intake', 'pallet', 'press'], press: ['press', 'skip'], sale: ['skip', 'terminal'] };
+  const settled = () => waitFor(() => page.eval(`!window.__game.view().moving && window.__game.busy() === false`), 15000, 'camera settled').then(() => sleep(150));
+  const tapWith = (input, p) => (input === 'touch' ? touchAt(p) : mouseAt(p));
+  const buttonAt = (label) => page.eval(`(() => { const b = [...document.querySelectorAll('button')].find((x) => x.textContent.startsWith(${JSON.stringify(label)}));
+    if (!b || b.disabled) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  /** A point the player taps: on screen, inside the free area, and the canvas (not a HUD element) is what's there. */
+  const reachable = (p) => page.eval(`(() => { const [x, y] = ${JSON.stringify(p)}; const a = window.__game.view().avail;
+    return x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h && document.elementFromPoint(x, y)?.tagName === 'CANVAS'; })()`);
+  /** Every zone of the current focus lies inside the free area (1 px tolerance). */
+  const zonesFree = () => page.eval(`(() => { const G = window.__game, v = G.view(), a = v.avail;
+    return ${JSON.stringify(ZONES)}[v.focus].every((z) => { const r = G.zoneRect(z);
+      return r.left >= a.x - 1 && r.right <= a.x + a.w + 1 && r.top >= a.y - 1 && r.bottom <= a.y + a.h + 1; }); })()`);
+  const targetsMeasured = {};
+  for (const [name, vw, vh] of VIEWS) {
+    for (const input of ['mouse', 'touch']) {
+      await page.resize(vw, vh);
+      await page.eval('localStorage.clear()');
+      await page.reload();
+      const tag = `${name} ${vw}×${vh} (${input})`;
+      const problems = [];
+      const expect = (ok, what) => ok || problems.push(what);
+      await settled();
+      expect(await zonesFree(), 'idle: zones under HUD');
+      await tapWith(input, await buttonAt('Принять машину'));
+      await until("s.car?.stage === 'parked'", `${tag}: car parked`);
+      await settled();
+      expect(await zonesFree(), 'wheels: zones under HUD');
+      const targets = await g('wheelTargets()');
+      let minGap = Infinity;
+      for (const t of targets) for (const u of targets) if (t !== u) minGap = Math.min(minGap, Math.hypot(t.x - u.x, t.y - u.y));
+      targetsMeasured[name] = { focus: (await g('view()')).focus, pxPerM: +(await g('view()')).zoom.toFixed(1), targetDiameter: Math.round(2 * targets[0].r), minCentreGap: Math.round(minGap) };
+      for (const t of targets) expect(await reachable([t.x, t.y]), `${t.wheel} not reachable`);
+      if (SHOTS_013 && input === 'mouse') {
+        fs.mkdirSync(SHOT_DIR_013, { recursive: true });
+        await page.screenshot(path.join(SHOT_DIR_013, `${name}.png`));
+      }
+      // overlap: tap 40% of the way towards the nearest neighbour → only the nearer wheel comes off
+      const [a] = targets;
+      const nb = targets.filter((t) => t !== a).sort((p, q) => Math.hypot(p.x - a.x, p.y - a.y) - Math.hypot(q.x - a.x, q.y - a.y))[0];
+      await tapWith(input, [a.x + (nb.x - a.x) * 0.4, a.y + (nb.y - a.y) * 0.4]);
+      await sleep(250);
+      let st = await state();
+      expect(st.car.wheelsRemoved.length === 1 && st.car.wheelsRemoved[0] === a.wheel && st.inventory.wheels === 1, `overlap tap removed ${st.car.wheelsRemoved}`);
+      for (const t of targets.slice(1)) {
+        const last = t === targets[targets.length - 1];
+        const live = (await g('wheelTargets()')).find((x) => x.wheel === t.wheel);
+        if (last && input === 'touch') {
+          // hold the finger: the focus may change (portrait), but the camera waits for the release
+          const z0 = (await g('view()')).zoom;
+          await page.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: live.x, y: live.y, id: 1 }] });
+          await sleep(700);
+          const held = await g('view()');
+          expect(held.zoom === z0, 'camera moved during a held touch');
+          await page.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          if (name === 'portrait') {
+            await settled();
+            expect((await g('view()')).zoom !== z0, 'portrait focus did not follow the stage after release');
+          }
+        } else await tapWith(input, [live.x, live.y]);
+        await sleep(120);
+      }
+      await until('s.car.wheelsRemoved.length === 4 && s.inventory.wheels === 4', `${tag}: 4 wheels, one per tap`);
+      await settled();
+      expect(await zonesFree(), 'to press: zones under HUD');
+      const carP = await point('car');
+      expect(await reachable(carP), 'car not reachable');
+      await tapWith(input, carP);
+      await until("s.car?.stage === 'in_press'", `${tag}: car into press`);
+      await settled();
+      expect(await zonesFree(), 'press: zones under HUD');
+      const pressP = await point('press');
+      expect(await reachable(pressP), 'press not reachable');
+      await tapWith(input, pressP);
+      await until('s.car === null && s.inventory.bales === 1', `${tag}: crushed`);
+      await settled();
+      expect(await zonesFree(), 'sale: zones under HUD');
+      const termP = await point('terminal');
+      expect(await reachable(termP), 'terminal not reachable');
+      await tapWith(input, termP);
+      await until('s.money === 100', `${tag}: sold`, 8000).catch(() => {});
+      st = await state();
+      expect(st.money === 100 && st.stats.wheelsRemoved === 4 && st.saleSeq === 1, `economy ${st.money}/${st.stats.wheelsRemoved}/${st.saleSeq}`);
+      if (name === 'desktop') {
+        const roof = await g(`zoneRect('garage')`);
+        const a2 = (await g('view()')).avail;
+        expect(roof.top >= a2.y - 1, `workshop roof under the top panel (${roof.top.toFixed(0)} < ${a2.y})`);
+      }
+      check(`task 013 ${tag}: full cycle, targets reachable, nothing under HUD`, !problems.length, problems.length ? problems.join('; ') : targetsMeasured[name]);
+    }
+  }
+  if (SHOTS_013) fs.writeFileSync(path.join(SHOT_DIR_013, 'targets.json'), JSON.stringify(targetsMeasured, null, 2) + '\n');
+  check('task 013: wheel targets ≥ 44 px wherever the wheels are ≥ 44 px apart', Object.values(targetsMeasured).every((t) => t.targetDiameter >= 44 && (t.minCentreGap >= 44 || t.focus === 'overview')), targetsMeasured);
+
+  // rotation / resize mid-game: no reset, animation finishes, save intact, frame valid
+  await page.resize(390, 844);
+  await page.eval('localStorage.clear()');
+  await page.reload();
+  const run0 = await g('run()');
+  await g(`perform({ kind: 'receive' })`);
+  await page.resize(844, 390); // while the car is driving in
+  await until("s.car?.stage === 'parked'", 'car parked after rotation');
+  for (const w of ['wheel-front-left', 'wheel-front-right', 'wheel-back-left', 'wheel-back-right']) await g(`perform({ kind: 'wheel', wheel: '${w}' })`);
+  await idle('wheels after rotation');
+  await g(`perform({ kind: 'car' })`);
+  await idle('car into press');
+  await g(`perform({ kind: 'press' })`);
+  await sleep(400);
+  await page.resize(390, 844); // mid-crush
+  await sleep(200);
+  await page.resize(1280, 800);
+  await until('s.car === null && s.inventory.bales === 1', 'crush finished across resizes');
+  await settled();
+  s = await state();
+  const saved = await page.eval(`JSON.parse(localStorage.getItem(window.__game.saveKey)).state.inventory.bales`);
+  check('task 013: rotation/resize mid-drive and mid-crush keep the run, animation and save', (await g('run()')) === run0 && s.inventory.wheels === 4 && saved === 1 && (await zonesFree()), {
+    bales: s.inventory.bales,
+    saved,
+  });
 
   const ours = page.problems.filter((p) => !IGNORED_CONSOLE.test(p) && !expectedProblems.some((r) => r.test(p)));
   check('console clean (except the injected test error)', !ours.length, ours.slice(0, 5).join(' | '));
@@ -316,5 +498,5 @@ if (!QUICK) {
 }
 
 const failed = results.filter((r) => !r.ok);
-console.log(`\n${results.length - failed.length}/${results.length} checks passed${SHOTS ? `; screenshot in ${SHOT_DIR}/` : ''}`);
+console.log(`\n${results.length - failed.length}/${results.length} checks passed${SHOTS ? `; screenshot in ${SHOT_DIR}/` : ''}${COMPARE ? `; comparison ${COMPARE_FILE}` : ''}`);
 process.exitCode = failed.length ? 1 : 0;

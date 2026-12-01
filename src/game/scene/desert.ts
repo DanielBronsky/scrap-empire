@@ -126,27 +126,23 @@ export function inert(root: THREE.Object3D) {
 type DecorKey = 'stoneLargeD' | 'stoneLargeB' | 'stoneSmallH' | 'stoneSmallG' | 'grass' | 'tire' | 'bumper' | 'door';
 
 /**
- * Hand-placed decor (x, z, rotY, scale), kept outside every interaction zone: behind the fence (z < −3.6),
+ * Hand-placed decor (x, z, rotY, scale = 1, laidFlat = false — tipped 90° about Z onto the ground), kept outside every interaction zone and clear of the Task 008/012 yard (see yard.ts): behind the fence (z < −3.6),
  * left of the pad beside the road, right of the terminal and along the front edge (z > 7).
  */
-export const DECOR: [DecorKey, number, number, number, number?][] = [
+export const DECOR: [DecorKey, number, number, number, number?, boolean?][] = [
   // behind the fence
-  ['stoneLargeD', -8.2, -6.6, 0.5, 0.75],
-  ['stoneSmallH', -6.4, -5.3, 1.2],
   ['grass', -5.2, -4.4, 0],
-  ['door', 4.8, -4.3, 0.35],
-  ['stoneLargeB', 8.6, -6.2, 2.1, 0.8],
-  ['grass', 10.4, -4.5, 1.1],
+  ['door', 4.8, -4.3, 0.35, 1, true],
+  ['grass', 11.2, -4.2, 1.1],
   ['stoneSmallG', 1.2, -6.8, 0.2],
   // left, by the access road
   ['stoneLargeB', -13.6, 4.6, 0.9],
   ['stoneSmallG', -12.6, -3.4, 2.4],
   ['grass', -12.2, 3.0, 0.4],
   ['grass', -14.4, -2.6, 2.0, 1.2],
-  ['tire', -12.4, 6.4, 1.9],
   // right of the terminal
   ['stoneLargeD', 15.2, 1.2, 2.6, 0.85],
-  ['stoneSmallH', 13.8, -2.2, 0.8],
+  ['stoneSmallH', 16.2, -3.0, 0.8],
   ['grass', 13.4, 4.6, 1.5],
   // front edge
   ['tire', -8.8, 7.7, 0.3],

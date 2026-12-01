@@ -38,8 +38,6 @@ export const LAYOUT = {
   pallet: [-6, 0, 3.6] as V3,
   skip: [3.5, 0, 4.4] as V3,
   terminal: [10, 0, 2.6] as V3,
-  /** Box the fixed iso camera keeps fully visible (re-fit on resize). */
-  frame: { min: [-10.5, 0, -3.5] as V3, max: [11.5, 3.6, 6.5] as V3 },
 } as const;
 
 /** Press built from primitives, sized around the car body (checked at load: see scene/press.ts). */

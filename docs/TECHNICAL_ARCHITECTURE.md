@@ -40,6 +40,14 @@ src/ core/ game/{state,systems,economy,production,vehicles,machinery,inventory,c
 - Balance/config values centralized in `config/`, not hardcoded.
 - Modular and testable; no premature overengineering.
 
+## Platform, ads, monetization services (design, tasks 009 + 010 — not implemented)
+Detail: `LOADING_AND_PLATFORM_SDK.md` §7 (contract, capabilities, lifecycle) and §10 (stages), `ADVERTISING.md` (state machine, placements, policies).
+- `services/platform/` PlatformService contract + one independent adapter per host: Local (standalone/mock), GameMonetize, Playgama, CrazyGames (future Android, iOS, own site). `init` with timeout, never throws; idempotent `gameReady` only after `scene_ready`. Capabilities default to false until the official doc is verified.
+- `services/ads/` AdManager + AdPolicy; game calls only placements. `game/pause.ts` PauseController with pause reasons (none exists today: `World.update` always runs).
+- Existing services keep their roles: SessionTracker = session manager, SaveManager = save service, AnalyticsManager = analytics service. PurchaseService only in Phase 6+ and only with documented IAP.
+- Future hybrid monetization (rewarded bonuses, premium currency, upgrades, cosmetics, premium, seasonal content, IAP) only where the platform documents support. Base balance never depends on ads or purchases. Rewards/purchases = ledger tx ids, idempotent; purchases confirmed by the platform before granting.
+- Possible multiplayer: a local ad pause never pauses the server; purchases, resources and results are validated server-side. Not planned before the core loop is validated.
+
 ## Asset Lab requirements (Phase 1)
 Library browser, categories, search, preview, rotate/zoom, ortho + perspective + isometric preset, auto-center, grid, ground, scale, material inspection (base color / roughness / metalness), lighting + shadow controls, background, reset materials, **save visual presets**, list animation clips, hierarchy + separable components.
 Load on demand, never whole library in GPU memory, dispose on switch, never alter original geometry/materials on disk.
@@ -60,6 +68,8 @@ Reusable materials (see `ART_DIRECTION.md`), consistent lighting/tone mapping/co
 From first prototype. When justified: lazy loading, caching, geometry/material reuse, instancing, atlases, sized textures, frustum culling, adaptive quality, configurable shadow resolution and DPR, pooling, disposal, cheap particles.
 Avoid excess React re-renders, per-frame allocations, per-frame updates of everything; production must scale with machine count.
 Targets: 60 FPS typical desktop; stable on mobile; low-quality mode; small initial download; no unused models/deps. Measure, don't assume.
+
+Startup / loading (Task 009 audit, details `LOADING_AND_PLATFORM_SDK.md` §4–5): today every model and texture gates the first frame (historical single headless run with unfinished 008 changes: ≈ 2.37 MB, 46 requests; 12.4 s compressed / 16.9 s uncompressed JS in an emulated 4G + CPU×4 profile; real devices/hosting not tested). Target: static loader in `game.html`; critical vs deferred asset tiers; one shared atlas texture per pack (no per-GLB pack `colormap.png`); loaders split by format; `scene_ready` before `gameReady`; low-tier GPU profile from measured frame time.
 
 ## Mobile / browser
 Targets: Chrome/Safari/Firefox desktop, Chrome Android, Safari iOS, platform WebViews/iframes.

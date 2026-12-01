@@ -1,26 +1,60 @@
-import { useEffect } from 'react';
-import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import { useEffect, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { frameBox } from '../../asset-lab/viewer/frameBox';
-import { LAYOUT } from '../config';
+import { gameStore } from '../state/store';
+import { applyView, desiredView, gesture, hudAvail, TOUCH_RADIUS, type Focus, type View } from './camera';
 import type { Actionable, World } from './World';
 import { SCENE_LOOK } from './look';
+import { installDevInspector } from './devInspector';
 
-const ISO = new THREE.Vector3(1, 1, 1).normalize();
-const FRAME = new THREE.Box3(new THREE.Vector3(...LAYOUT.frame.min), new THREE.Vector3(...LAYOUT.frame.max));
 const LOOK = SCENE_LOOK.lighting;
+/** Seconds-ish time constant of the portrait focus move. */
+const EASE_RATE = 5;
 
-/** Fixed isometric game camera (same framing helper as the Asset Lab demo yard), re-fit on every resize. */
+/** Last applied view (dev/test readout: `__game.view()`). */
+export const cameraView: { focus: Focus | null; zoom: number; target: [number, number, number]; moving: boolean } = { focus: null, zoom: 0, target: [0, 0, 0], moving: false };
+
+/**
+ * Fixed isometric game camera, framed into the area between the HUD panels every frame. Canvas size changes
+ * (resize, rotation, iframe) snap to the new frame; focus changes between stages ease, and wait while a pointer
+ * is down. Rendering only — game state, saves and running animations are untouched.
+ */
 function Rig({ world }: { world: World }) {
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera;
   const size = useThree((s) => s.size);
+  const gl = useThree((s) => s.gl);
+  const cur = useRef<{ view: View; w: number; h: number } | null>(null);
   useEffect(() => {
-    if (!size.width || !size.height) return;
-    frameBox(camera, { target: new THREE.Vector3(), update() {} }, FRAME, ISO, size.width, size.height, 1.02);
+    world.renderer = gl;
     world.camera = camera;
-  }, [camera, world, size.width, size.height]);
-  useFrame((_, dt) => world.update(Math.min(dt, 0.1)));
+  }, [gl, camera, world]);
+  useEffect(() => gesture.install(), []);
+  useFrame((_, dt) => {
+    dt = Math.min(dt, 0.1);
+    world.update(dt);
+    const { width: w, height: h } = size;
+    if (!w || !h) return;
+    const want = desiredView(world, gameStore.getState(), hudAvail(gl.domElement), w, h);
+    const c = cur.current;
+    let moving = false;
+    if (!c || c.w !== w || c.h !== h) cur.current = { view: { target: want.target.clone(), zoom: want.zoom }, w, h };
+    else if (!gesture.active) {
+      const k = 1 - Math.exp(-dt * EASE_RATE);
+      const v = c.view;
+      moving = v.target.distanceTo(want.target) > 0.01 || Math.abs(v.zoom - want.zoom) > 0.05;
+      if (moving) {
+        v.target.lerp(want.target, k);
+        v.zoom += (want.zoom - v.zoom) * k;
+      } else {
+        v.target.copy(want.target);
+        v.zoom = want.zoom;
+      }
+    } else moving = true;
+    const v = cur.current!.view;
+    applyView(camera, v);
+    Object.assign(cameraView, { focus: want.focus, zoom: v.zoom, target: v.target.toArray(), moving });
+  }, -1); // before the default render pass
   return null;
 }
 
@@ -81,35 +115,62 @@ function actionOf(o: THREE.Object3D | null, root: THREE.Object3D): Actionable | 
   return action;
 }
 
-/** Mouse and touch go through the same pointer events (R3F raycasting). */
+/**
+ * One decision per primary pointer-down (mouse and touch alike): a wheel tap target (screen space, ≥ 44 px,
+ * nearest centre wins) beats anything behind it; otherwise the first tagged object under the ray. Decor is inert.
+ */
+function Picker({ world, onAction }: { world: World; onAction: (a: Actionable) => void }) {
+  const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
+  useEffect(() => {
+    const el = gl.domElement;
+    const ray = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    const pick = (e: PointerEvent): Actionable | null => {
+      const wheel = world.wheelAt(e.clientX, e.clientY, el, TOUCH_RADIUS);
+      if (wheel) return { kind: 'wheel', wheel };
+      const r = el.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      for (const h of ray.intersectObject(world.root, true)) {
+        const a = actionOf(h.object, world.root);
+        if (a && a.kind !== 'wheel') return a; // wheels are decided in screen space above
+      }
+      return null;
+    };
+    const down = (e: PointerEvent) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      if (import.meta.env.DEV && e.altKey) return; // Alt+click = dev inspector
+      const a = pick(e);
+      if (a) onAction(a);
+    };
+    const move = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') el.style.cursor = pick(e) ? 'pointer' : '';
+    };
+    const leave = () => (el.style.cursor = '');
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', leave);
+    const uninspect = import.meta.env.DEV ? installDevInspector(world, el, camera) : null;
+    return () => {
+      uninspect?.();
+      el.removeEventListener('pointerdown', down);
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+    };
+  }, [gl, camera, world, onAction]);
+  return null;
+}
+
 export function GameCanvas({ world, onAction }: { world: World; onAction: (a: Actionable) => void }) {
-  // Decide once per tap over ALL hits: a wheel wins over the car body in front of it (generous touch target).
-  const down = (e: ThreeEvent<PointerEvent>) => {
-    e.stopPropagation();
-    const acts = e.intersections.map((i) => actionOf(i.object, world.root)).filter((x): x is Actionable => !!x);
-    const a = acts.find((x) => x.kind === 'wheel') ?? acts[0];
-    if (a) onAction(a);
-  };
-  const move = (e: ThreeEvent<PointerEvent>) => {
-    if (!actionOf(e.object, world.root)) return;
-    e.stopPropagation();
-    document.body.style.cursor = 'pointer';
-  };
-  const clear = () => (document.body.style.cursor = '');
   return (
-    <Canvas
-      shadows="percentage"
-      dpr={[1, 2]}
-      orthographic
-      camera={{ position: [20, 20, 20], near: 0.1, far: 200 }}
-      gl={{ antialias: true }}
-      onPointerMissed={clear}
-    >
+    <Canvas shadows="percentage" dpr={[1, 2]} orthographic camera={{ position: [20, 20, 20], near: 0.1, far: 200 }} gl={{ antialias: true }}>
       <color attach="background" args={[SCENE_LOOK.background]} />
       <Rig world={world} />
+      <Picker world={world} onAction={onAction} />
       <Environment />
       <Lights />
-      <primitive object={world.root} onPointerDown={down} onPointerMove={move} onPointerOut={clear} />
+      <primitive object={world.root} />
     </Canvas>
   );
 }

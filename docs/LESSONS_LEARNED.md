@@ -17,7 +17,7 @@ Reported metrics from **different testing periods**; not independently verified,
 v0.4.0 (after gameplay + ad changes): avg play time 4:34; qualifying plays 660/100; ad shows per play 1.20/0.30.
 Play-time gain coincided with several changes — **do not attribute it to any single change**.
 
-Platform outcomes: rejected by CrazyGames and GameMonetize. GameMonetize stated: fully AI-generated games are not accepted; quality is judged regardless of method; repeated low-quality/AI submissions may lead to account suspension.
+Platform outcomes: rejected by CrazyGames and GameMonetize. Later (per developer): **GameMonetize approved Bumper Logic 30.11.2026** after rework; moderator remark: "ads must show after game load, quick play button also add" — remark about that game, applies to GameMonetize only (see `ADVERTISING.md`). GameMonetize stated: fully AI-generated games are not accepted; quality is judged regardless of method; repeated low-quality/AI submissions may lead to account suspension.
 
 Problems observed: low retention, shallow/repetitive gameplay, early and frequent ads, lost saves / unexpected restarts on mobile, moderation rejections, high AI token use (Blender MCP modelling).
 

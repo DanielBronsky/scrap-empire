@@ -1,7 +1,10 @@
 import { analytics, dispatch, gameStore, metaStore, playtestExport, saves, SAVE_KEY, session } from './state/store';
 import { perform } from './intents';
-import type { World } from './scene/World';
+import type { World, Zone } from './scene/World';
 import { SCENE_LOOK } from './scene/look';
+import type { CarCondition } from './scene/carCondition';
+import { cameraView } from './scene/GameCanvas';
+import { hudAvail, TOUCH_RADIUS } from './scene/camera';
 
 /**
  * Dev-only hooks for scripts/verify-game.mjs (headless Chrome). Installed only when import.meta.env.DEV,
@@ -19,7 +22,14 @@ export function installDevHooks(world: World) {
     busy: () => world.busy,
     screenOf: (name: string) => world.screenOf(name, canvas()),
     pressFit: () => world.pressFit(),
+    carCondition: (force?: CarCondition) => world.carCondition(force),
     look: () => ({ preset: SCENE_LOOK.preset, decor: world.decorCount }),
+    render: () => world.renderStats(),
+    decorProbe: () => world.decorProbe(),
+    /** Task 013: camera readout, free area between HUD panels, wheel tap targets (CSS px). */
+    view: () => ({ ...cameraView, avail: hudAvail(canvas()) }),
+    wheelTargets: () => world.wheelTargets(canvas(), TOUCH_RADIUS),
+    zoneRect: (z: Zone) => world.zoneRect(z, canvas()),
     events: () => analytics.current(),
     session: () => {
       session.tick();

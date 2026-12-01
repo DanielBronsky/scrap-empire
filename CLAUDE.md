@@ -42,6 +42,7 @@ Specs live in `tasks/NNN-name.md` (template `tasks/TEMPLATE.md`). One independen
 | Persistence | `docs/SAVE_SYSTEM.md` |
 | Analytics events, session metrics | `docs/ANALYTICS.md` |
 | Advertising | `docs/ADVERTISING.md` |
+| Platform SDK contract, capabilities, startup lifecycle | `docs/LOADING_AND_PLATFORM_SDK.md` |
 | Tests, release/moderation checklist | `docs/QUALITY_CHECKLIST.md` |
 | Bumper Logic history, targets | `docs/LESSONS_LEARNED.md` |
 | Original full approved spec (consult only if docs are ambiguous) | `PROJECT_REQUIREMENTS.md` |

@@ -7,6 +7,9 @@ import type { AssetKey, Template } from './assets';
 import { buildPress, type Press } from './press';
 import { DECOR, TYRE_STACKS, dryRecolor, inert, sandGround, sandMaterial, type DesertTextures } from './desert';
 import { applyWear } from './wear';
+import { BODY_STACK, GARAGE, LOT_PATCHES, SCRAP_PILES, STORED_CARS, settle, type YardCarKey } from './yard';
+import { corners, silhouette } from './camera';
+import { conditionMaterial, conditionOf, type BodyFrame, type CarCondition } from './carCondition';
 
 const v3 = (a: readonly number[]) => new THREE.Vector3(a[0], a[1], a[2]);
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -14,6 +17,16 @@ const easeIn = (t: number) => t * t;
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
 export type Actionable = { kind: 'wheel'; wheel: WheelId } | { kind: 'car' } | { kind: 'press' } | { kind: 'terminal' };
+
+/** Task 013: world-space boxes of the active zones (camera focus). `garage` = back-left workshop (desert look only). */
+export type Zone = 'intake' | 'pallet' | 'press' | 'skip' | 'terminal' | 'garage';
+/** A wheel's tap target on screen (CSS px, client coords): centre and radius. */
+export interface WheelTarget {
+  wheel: WheelId;
+  x: number;
+  y: number;
+  r: number;
+}
 
 type CarAnim =
   | { kind: 'drive'; t: number }
@@ -23,6 +36,8 @@ type CarAnim =
 interface CarVis {
   id: string;
   root: THREE.Group;
+  body: THREE.Mesh;
+  condition: CarCondition | null;
   wheels: Map<WheelId, THREE.Object3D>;
   removed: Set<WheelId>;
   at: 'intake' | 'press';
@@ -44,6 +59,8 @@ const _box = new THREE.Box3();
 const FLAT = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI / 2));
 const BALE = { x: 0.8, y: 0.55, z: 1.3 };
 const MAX_PILE = 12;
+/** Colour multiplier for stored hulks: dusty, less saturated than the active car (which stays the focus). */
+const DUST = '#c9b29a';
 
 /**
  * Imperative scene controller. Reads the authoritative state (sync) and animates the difference;
@@ -53,6 +70,8 @@ const MAX_PILE = 12;
 export class World {
   readonly root = new THREE.Group();
   camera: THREE.Camera | null = null;
+  /** Set by the canvas; read only by dev stats (draw calls / triangles of the last frame). */
+  renderer: THREE.WebGLRenderer | null = null;
   readonly press: Press;
   private car: CarVis | null = null;
   private flights: Flight[] = [];
@@ -70,8 +89,13 @@ export class World {
   readonly body: { minY: number; maxY: number; size: THREE.Vector3 };
   private wheelThickness: number;
   private palletTop: number;
+  /** Task 007: one shared body material per condition (desert look only), built on first use. */
+  private conditionMats = new Map<CarCondition, THREE.Material>();
+  private bodyFrame: BodyFrame;
   /** Number of decor objects placed (desert look only; never interactive). */
   decorCount = 0;
+  /** Task 013: active zones for camera framing as world points (built once; layout is static). */
+  readonly zones = new Map<Zone, THREE.Vector3[]>();
 
   /** `desert` = Task 006 visual preset textures; null = classic Phase 2.0 look. */
   constructor(
@@ -93,6 +117,9 @@ export class World {
     const bodyNode = carT.getObjectByName('body')!;
     const bb = new THREE.Box3().setFromObject(bodyNode);
     this.body = { minY: bb.min.y, maxY: bb.max.y, size: bb.getSize(new THREE.Vector3()) };
+    const bodyGeo = (bodyNode as THREE.Mesh).geometry;
+    bodyGeo.computeBoundingBox();
+    this.bodyFrame = { scale: bodyNode.getWorldScale(new THREE.Vector3()).y, minY: bodyGeo.boundingBox!.min.y, maxY: bodyGeo.boundingBox!.max.y };
 
     // Loose wheel: same mesh as on the car, car scale baked in, re-centred (Kenney wheel meshes are
     // offset from their node origin), so the group origin is the wheel centre and its frame = node frame.
@@ -142,7 +169,25 @@ export class World {
       this.hits.set(w, hit);
       this.root.add(hit);
     }
+    this.buildZones();
     this.sync(initial);
+  }
+
+  private buildZones() {
+    this.root.updateMatrixWorld(true);
+    const byName = (n: string) => this.root.children.find((o) => o.name === n);
+    const of = (o: THREE.Object3D | undefined, ...extra: THREE.Vector3[]) => [...(o ? silhouette(o) : []), ...extra];
+    const [ix, , iz] = LAYOUT.intake;
+    // intake bay (yellow frame) up to the floating arrow over the car
+    this.zones.set('intake', corners(new THREE.Box3(new THREE.Vector3(ix - 2.6, 0, iz - 1.7), new THREE.Vector3(ix + 2.6, this.body.maxY + 1.6, iz + 1.7))));
+    const pile = new THREE.Box3().setFromPoints([this.wheelSlot(0), this.wheelSlot(MAX_PILE - 1)]).expandByScalar(0.4);
+    this.zones.set('pallet', of(byName('pallet'), ...corners(pile)));
+    this.zones.set('press', of(this.press.group, v3(LAYOUT.press).setY(this.press.interior.bedTop + this.body.maxY + 1.8)));
+    const bales = new THREE.Box3().setFromPoints([this.baleSlot(0), this.baleSlot(MAX_PILE - 1)]).expandByScalar(0.5);
+    this.zones.set('skip', of(byName('skip'), ...corners(bales)));
+    this.zones.set('terminal', of(byName('terminal'), v3(LAYOUT.terminal).setY(2.9)));
+    const garage = byName('garage');
+    if (garage) this.zones.set('garage', silhouette(garage));
   }
 
   private place(key: AssetKey, pos: THREE.Vector3, rotY = 0, action?: Actionable) {
@@ -180,6 +225,9 @@ export class World {
       const pad = new THREE.MeshStandardMaterial({ color: '#d8bf9e', roughness: 0.95, metalness: 0 });
       flat(23, 9.5, 0.5, 1.5, 0, '', 0.95, pad);
       flat(52, 3.4, -35.5, 0, 0.002, '', 0.97, road);
+      // Tasks 008/012: packed-earth storage lot behind the fence + spur from the road (no interaction)
+      const lot = new THREE.MeshStandardMaterial({ color: '#cfb08c', roughness: 0.97, metalness: 0 });
+      for (const [w, dd, x, z] of LOT_PATCHES) flat(w, dd, x, z, 0.001, '', 0.97, lot);
     }
     // intake bay: yellow frame
     const [ix, , iz] = LAYOUT.intake;
@@ -188,14 +236,16 @@ export class World {
     ] as const)
       flat(w, d, x, z, 0.004, PALETTE.yellow, 0.8);
 
-    this.place('pallet', v3(LAYOUT.pallet));
-    this.place('skip', v3(LAYOUT.skip));
-    this.place('terminal', v3(LAYOUT.terminal), (-3 * Math.PI) / 4, { kind: 'terminal' }); // screen towards the camera
+    this.place('pallet', v3(LAYOUT.pallet)).userData.src = 'config.ts LAYOUT.pallet';
+    this.place('skip', v3(LAYOUT.skip)).userData.src = 'config.ts LAYOUT.skip';
+    this.place('terminal', v3(LAYOUT.terminal), (-3 * Math.PI) / 4, { kind: 'terminal' }).userData.src = 'config.ts LAYOUT.terminal'; // screen towards the camera
     const fence = this.t.fence;
     const alongX = fence.size.x >= fence.size.z;
     const step = Math.max(fence.size.x, fence.size.z);
     const fences: THREE.Object3D[] = [];
     for (let x = -10.5 + step / 2; x < 11.5; x += step) fences.push(this.place('fence', new THREE.Vector3(x, 0, -3.3), alongX ? 0 : Math.PI / 2));
+    fences.forEach((f, i) => (f.userData.src = `World.ts fence row #${i}`));
+    this.press.group.userData.src = "config.ts LAYOUT.press + PRESS (scene/press.ts)";
     this.root.add(this.press.group);
     if (d) this.dressDesert(d, fences);
   }
@@ -214,24 +264,115 @@ export class World {
       applyWear(m, d.rust, { amount: std.color.getHexString() === new THREE.Color(PALETTE.yellow).getHexString() ? 0.35 : 0.3, height: 0.6 }, worn);
     }
     const dry = new Map<string, THREE.Material>();
-    for (const [key, x, z, rotY, scale = 1] of DECOR) {
+    for (const [i, [key, x, z, rotY, scale = 1, laidFlat = false]] of DECOR.entries()) {
       const o = this.place(key, new THREE.Vector3(x, 0, z), rotY);
+      o.userData.src = `desert.ts DECOR[${i}]`;
       o.scale.setScalar(scale);
+      if (laidFlat) {
+        o.rotation.z = Math.PI / 2;
+        settle(o, []); // rest the tipped piece on the ground
+      }
       dryRecolor(o, dry);
       inert(o);
+      o.userData.decor = true;
       this.decorCount++;
     }
-    for (const [x, z, n] of TYRE_STACKS) {
+    for (const [s, [x, z, n]] of TYRE_STACKS.entries()) {
       for (let i = 0; i < n; i++) {
         const o = this.wheelTemplate.clone(true);
+        o.userData.src = `desert.ts TYRE_STACKS[${s}] tyre #${i}`;
         o.position.set(x + (i % 2) * 0.05, this.wheelThickness * (i + 0.5), z);
         o.quaternion.copy(FLAT);
         inert(o);
+        o.userData.decor = true;
         this.root.add(o);
       }
       this.decorCount++;
     }
+    this.composeYard(d, worn);
     this.disposables.push(...worn.values(), ...dry.values());
+  }
+
+  /** Tasks 008/012: workshop, old-car storage, a stack of flattened hulks, scrap piles. Inert decor only. */
+  private composeYard(d: DesertTextures, worn: Map<string, THREE.Material>) {
+    const decor = (o: THREE.Object3D) => {
+      inert(o);
+      o.userData.decor = true;
+      this.decorCount++;
+    };
+    const garage = this.place('garage', new THREE.Vector3(GARAGE[0], 0, GARAGE[1]), GARAGE[2]);
+    garage.scale.setScalar(GARAGE[3]);
+    garage.userData.src = 'yard.ts GARAGE';
+    applyWear(garage, d.rust, { amount: 0.4, height: 1.2 }, worn);
+    decor(garage);
+    /** Old car: worn (world-space rust, shared per source material); wheelless hulks drop onto the ground. */
+    const hulk = (key: YardCarKey, x: number, z: number, rotY: number, wheels: boolean) => {
+      const o = this.place(key, new THREE.Vector3(x, 0, z), rotY);
+      if (!wheels) {
+        const strip: THREE.Object3D[] = [];
+        o.traverse((n) => /^wheel-(front|back)-(left|right)$/.test(n.name) && strip.push(n));
+        strip.forEach((n) => n.removeFromParent());
+      }
+      // sun/dust film: one warm-muted clone per source material (Car Kit cars share the atlas material)
+      o.traverse((n) => {
+        const m = n as THREE.Mesh;
+        if (!m.isMesh || Array.isArray(m.material)) return;
+        const k = `dust|${m.material.uuid}`;
+        let dm = worn.get(k) as THREE.MeshStandardMaterial | undefined;
+        if (!dm) worn.set(k, (dm = (m.material as THREE.MeshStandardMaterial).clone()));
+        dm.color.set(DUST);
+        m.material = dm;
+      });
+      applyWear(o, d.rust, { amount: wheels ? 0.6 : 0.85, height: 1.4, scale: 0.7 }, worn);
+      decor(o);
+      return o;
+    };
+    for (const [i, [key, x, z, rotY, wheels]] of STORED_CARS.entries()) {
+      const o = hulk(key, x, z, rotY, wheels);
+      o.userData.src = `yard.ts STORED_CARS[${i}]`;
+      settle(o, []);
+    }
+    const stack: THREE.Box3[] = [];
+    for (const [i, [key, rotY]] of BODY_STACK.bodies.entries()) {
+      const o = hulk(key, BODY_STACK.x, BODY_STACK.z, rotY, false);
+      o.userData.src = `yard.ts BODY_STACK.bodies[${i}]`;
+      o.scale.y = BODY_STACK.flatten;
+      settle(o, stack);
+    }
+    for (const [p, { at, pieces }] of SCRAP_PILES.entries()) {
+      const under: THREE.Box3[] = [];
+      for (const [i, [key, dx, dz, rotY, laidFlat]] of pieces.entries()) {
+        const o = this.place(key, new THREE.Vector3(at[0] + dx, 0, at[1] + dz), rotY);
+        o.userData.src = `yard.ts SCRAP_PILES[${p}].pieces[${i}]`;
+        if (laidFlat) o.rotation.z = Math.PI / 2;
+        settle(o, under);
+        inert(o);
+        o.userData.decor = true;
+      }
+      this.decorCount++;
+    }
+  }
+
+  /**
+   * Dev/test: casts a camera ray through the centre of every decor object and reports what the first hit is.
+   * Decor must never be hit (taps fall through to the yard / actionables behind it).
+   */
+  decorProbe() {
+    if (!this.camera) return null;
+    const ray = new THREE.Raycaster();
+    const roots = this.root.children.filter((o) => o.userData.decor);
+    let hitDecor = 0;
+    for (const r of roots) {
+      const c = new THREE.Box3().setFromObject(r).getCenter(new THREE.Vector3()).project(this.camera);
+      ray.setFromCamera(new THREE.Vector2(c.x, c.y), this.camera);
+      for (const h of ray.intersectObject(this.root, true)) {
+        let o: THREE.Object3D | null = h.object;
+        while (o && !o.userData.decor) o = o.parent;
+        if (o) hitDecor++;
+        break;
+      }
+    }
+    return { probed: roots.length, hitDecor };
   }
 
   // ---------- state → scene ----------
@@ -272,7 +413,9 @@ export class World {
     root.userData.action = { kind: 'car' } satisfies Actionable;
     const wheels = new Map<WheelId, THREE.Object3D>();
     for (const w of WHEELS) wheels.set(w, model.getObjectByName(w)!);
-    const v: CarVis = { id, root, wheels, removed: new Set(removed), at: 'intake', lower: 0, anim: null };
+    const body = model.getObjectByName('body') as THREE.Mesh;
+    const v: CarVis = { id, root, body, condition: null, wheels, removed: new Set(removed), at: 'intake', lower: 0, anim: null };
+    this.setCondition(v, this.desert ? conditionOf(id) : null);
     for (const w of removed) wheels.get(w)!.visible = false;
     v.lower = removed.length === WHEELS.length ? 1 : 0;
     this.root.add(root);
@@ -281,6 +424,29 @@ export class World {
       v.anim = { kind: 'drive', t: 0 };
       root.position.copy(v3(LAYOUT.gate));
     } else this.putAt(v, stage === 'parked' ? 'intake' : 'press');
+  }
+
+  /** Swaps the body material (shared per condition); null = the template's own material (classic look). */
+  private setCondition(v: CarVis, c: CarCondition | null) {
+    v.condition = c;
+    const src = this.t.car.root.getObjectByName('body') as THREE.Mesh;
+    if (!c || !this.desert) {
+      v.body.material = src.material;
+      return;
+    }
+    let m = this.conditionMats.get(c);
+    if (!m) {
+      m = conditionMaterial(src.material as THREE.Material, this.desert.rust, c, this.bodyFrame);
+      this.conditionMats.set(c, m);
+      this.disposables.push(m);
+    }
+    v.body.material = m;
+  }
+
+  /** Condition of the car on screen (tests); `force` = dev-only preview for the comparison screenshot. */
+  carCondition(force?: CarCondition) {
+    if (this.car && force) this.setCondition(this.car, force);
+    return this.car?.condition ?? null;
   }
 
   private putAt(v: CarVis, at: 'intake' | 'press') {
@@ -494,6 +660,50 @@ export class World {
     return [r.left + ((p.x + 1) / 2) * r.width, r.top + ((1 - p.y) / 2) * r.height];
   }
 
+  /**
+   * Task 013: screen-space tap targets of the removable wheels (only while the wheels are tappable). Radius = the
+   * projected 3D hit sphere, at least `minR` CSS px; overlapping targets are resolved by `wheelAt` (nearest centre).
+   */
+  wheelTargets(canvas: HTMLCanvasElement, minR: number): WheelTarget[] {
+    const cam = this.camera as THREE.OrthographicCamera | null;
+    if (!cam) return [];
+    const r = canvas.getBoundingClientRect();
+    const out: WheelTarget[] = [];
+    for (const [wheel, hit] of this.hits) {
+      if (!hit.visible) continue;
+      const p = hit.position.clone().project(cam);
+      // ortho camera from R3F: frustum in CSS px, so 1 m = zoom px; sphere radius 0.75 m at pulse 1
+      const sphere = cam.isOrthographicCamera ? 0.75 * cam.zoom : 0;
+      out.push({ wheel, x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height, r: Math.max(minR, sphere) });
+    }
+    return out;
+  }
+
+  /** The tappable wheel whose target contains the point and whose centre is nearest — never two, never a neighbour by depth order. */
+  wheelAt(x: number, y: number, canvas: HTMLCanvasElement, minR: number): WheelId | null {
+    let best: WheelId | null = null;
+    let bestD = Infinity;
+    for (const t of this.wheelTargets(canvas, minR)) {
+      const d = Math.hypot(t.x - x, t.y - y);
+      if (d <= t.r && d < bestD) [best, bestD] = [t.wheel, d];
+    }
+    return best;
+  }
+
+  /** Screen rectangle (CSS px, client coords) of a zone's points — dev/test only. */
+  zoneRect(zone: Zone, canvas: HTMLCanvasElement) {
+    const pts = this.zones.get(zone);
+    if (!pts || !this.camera) return null;
+    const r = canvas.getBoundingClientRect();
+    let l = Infinity, t = Infinity, rr = -Infinity, bt = -Infinity;
+    for (const w of pts) {
+      const p = w.clone().project(this.camera);
+      const x = r.left + ((p.x + 1) / 2) * r.width, y = r.top + ((1 - p.y) / 2) * r.height;
+      [l, t, rr, bt] = [Math.min(l, x), Math.min(t, y), Math.max(rr, x), Math.max(bt, y)];
+    }
+    return { left: l, top: t, right: rr, bottom: bt };
+  }
+
   /** Measured fit of the car body in the press (metres). */
   pressFit() {
     const s = this.t.car.size; // normalized (x = width, z = length) before the 90° turn
@@ -502,6 +712,18 @@ export class World {
       interior: this.press.interior,
       openClearance: this.press.openBottom - this.press.interior.bedTop - (this.body.maxY - this.body.minY),
     };
+  }
+
+  /** Render statistics of the last frame (incl. shadow pass) + scene object counts — dev/test only. */
+  renderStats() {
+    let meshes = 0, instances = 0;
+    this.root.traverse((o) => {
+      if (!(o as THREE.Mesh).isMesh || !o.visible) return;
+      meshes++;
+      instances += (o as THREE.InstancedMesh).isInstancedMesh ? (o as THREE.InstancedMesh).count : 1;
+    });
+    const r = this.renderer?.info;
+    return { meshes, instances, calls: r?.render.calls ?? null, triangles: r?.render.triangles ?? null, geometries: r?.memory.geometries ?? null, textures: r?.memory.textures ?? null, programs: r?.programs?.length ?? null };
   }
 
   dispose() {

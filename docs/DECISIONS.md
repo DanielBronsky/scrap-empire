@@ -29,11 +29,14 @@ Format: date — decision — rationale. Newest last. Don't change approved deci
 - 2026-12-01 — Save: localStorage envelope {format, version, seq, checksum FNV-1a, state}; previous main copied to `.backup` only if valid; corrupt main kept in `.corrupt`; memory fallback + notice if storage unavailable; `crushing` rolls back to `in_press` on load (reward only on completion). — SAVE_SYSTEM minimum; IndexedDB later if needed.
 - 2026-12-01 — First upgrade = automatic wheel removal (not auto-delivery). — Removes the most repetitive manual step; visible change.
 - 2026-12-01 — Press is built from primitives sized to the car (bed 4.6×3.2 m), not factory-kit `machine-bed`/`piston-square` (too small). Crushing = plate transform + body Y-scale, no deformation physics. — Task 003; GAME_DESIGN implementation notes.
+- 2026-12-01 (tasks 009 + 010, proposal — needs developer approval) — Platform layer = PlatformService contract + one independent adapter per host (009's "PlatformAdapter") with capability flags (false until docs verified); `gameReady` only after `scene_ready`, once per page; AdManager single-flight state machine; cooldowns from `lastAdStartedAt`; pause/mute by reasons; existing SaveManager/SessionTracker/AnalyticsManager extended, not duplicated; internal launch metrics always labelled internal, never equated with Playgama Launches/Plays. — Bumper Logic ad bugs and metric confusion; `LOADING_AND_PLATFORM_SDK.md`, `ADVERTISING.md`.
+- 2026-12-01 (task 010, proposal) — Start ad on Play/Continue overlay **only for GameMonetize** (README/blog + Bumper Logic moderation remark); main interstitial point = car-cycle boundary ("receive next car") with cooldown; never on sale/upgrade/UI. — Natural break, no extra menu on other platforms.
+- 2026-12-01 (task 011) — `ROADMAP.md` is the only source of task status; other docs link to it. Work order: finish + review 008 → reproducible loading baseline + real playtest → minimal startup optimisation → gameplay evaluation/expansion → platform layer/mock, then SDK/ads, each only after separate approval (`LOADING_AND_PLATFORM_SDK.md` §10). — 009/010 ran in parallel and produced conflicting statuses.
 
 ## Open questions
 - How to convert FBX → GLB for production without Blender (and is it needed)?
 - Evidence of human authorship for Kenney packs — which source to cite?
-- Target publishing platforms and their current requirements (not verified).
+- Target publishing platforms and their current requirements (GameMonetize README read 2026-12-01; Playgama/CrazyGames not verified). First platform to integrate?
 - Test framework for game logic in Phase 2 (none installed; lab uses `npm run verify`).
-- GLB files each embed their own copy of the pack atlas → N texture uploads in the Original look. For the game: share one texture per pack (load once, reuse).
-- Precise metric definitions for analytics targets.
+- GLB files each embed their own copy of the pack atlas → N texture uploads in the Original look. For the game: share one texture per pack (load once, reuse). Task 009 (historical headless run): pack `colormap.png` fetched 14×.
+- Precise metric definitions for analytics targets (drafts in `ANALYTICS.md`; finalize before data collection).
