@@ -1,0 +1,6 @@
+# Sidecar written by Scrap Empire team (not part of the original download).
+Name: Nature Kit 2.1 · Author: Kenney (www.kenney.nl) · License.txt: CC0, created 29-04-2020
+Source: https://kenney.nl/assets/nature-kit (page: "CC0 License · 330 assets · Released April 29, 2020")
+Archive: kenney_nature-kit.zip, 10537521 bytes, SHA-256 fa7974a0d342bfe63c38664ba9f8ec1a4aab8ea25f099bdc56870e33588c4d9d
+Downloaded: 2026-12-01 via the page's public "Continue without donating" link (no login). Extracted unchanged; zip not kept.
+Contents: 3618 files; Models/{GLTF format (329 .glb), FBX, OBJ, DAE, STL}; Isometric/ + Side/ 2D renders.

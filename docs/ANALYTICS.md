@@ -1,6 +1,6 @@
 # Analytics
 
-Status: **not implemented** (Phase 2: basic analytics). Define events/metrics before implementing.
+Status: **minimal local version (Phase 2.0 prototype)** — `src/services/analytics/` (AnalyticsManager → memory + localStorage `scrap-empire.analytics.v1`, SessionTracker for active time). No external provider. Events used: game_launched, loading_completed/failed, session_started, session_heartbeat, first_interaction, vehicle_received, vehicle_part_removed, vehicle_crushed, sale_completed, first_sale_completed, upgrade_purchased, save_failed, checkpoint_restored, storage_unavailable, game_error, progress_reset. Every event carries `run` (playtest run id in localStorage `scrap-empire.run.v1`, survives reloads, new one only after a test-mode reset). Playtest summary + anonymised JSON export: `src/services/analytics/playtestReport.ts`, test panel `?test` (see `docs/PLAYTEST.md`). Metric definitions still open.
 
 ## Architecture (proposal)
 `src/services/analytics/` — AnalyticsManager, AnalyticsEvents, SessionTracker, AnalyticsTypes, `providers/` Debug, Platform.

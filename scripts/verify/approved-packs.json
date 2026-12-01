@@ -1,0 +1,20 @@
+{
+ "note": "Task 005 packs approved for the internal prototype (docs/ASSET_CREDITS.md). Not committed to git yet, so their integrity is pinned here instead; pinned 2026-12-01 (Task 006) from the unchanged Task 005 download/extraction. Poly Haven files also match the SHA-256 in ASSET_CREDITS.md.",
+ "packs": [
+  {
+   "dir": "asset-library/kenney_nature-kit_2.1",
+   "files": 3619,
+   "sha256": "40d7906fd09f7ca7422c855c07343c33f321338a66a70a66e09d437dc09b0621"
+  },
+  {
+   "dir": "asset-library/polyhaven_red_sand",
+   "files": 4,
+   "sha256": "94b455fb0df23ba7cafbda46ba0b525e779f2ad893565e6e810500979dd34d80"
+  },
+  {
+   "dir": "asset-library/polyhaven_rusty_metal_02",
+   "files": 4,
+   "sha256": "ea4ac1f9a5d2a95b107aad9970a6ad055117247b7243670515715014c00e4a7d"
+  }
+ ]
+}

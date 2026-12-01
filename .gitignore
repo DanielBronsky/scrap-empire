@@ -4,3 +4,6 @@ dist/
 *.log
 .vite/
 dist-asset-lab/
+dist-game/
+# visual review screenshots (local only; commit deliberately if needed)
+artifacts/

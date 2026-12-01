@@ -1,0 +1,7 @@
+# Sidecar written by Scrap Empire team (not part of the original download).
+Name: Rusty Metal 02 (texture) · Poly Haven asset id: rusty_metal_02
+Author: Rob Tuytel (API "authors": All) · Published: 2018-11-13 (API date_published)
+License: CC0 1.0 — https://polyhaven.com/license (no license file is distributed with Poly Haven files)
+Source: https://polyhaven.com/a/rusty_metal_02 · Files via https://api.polyhaven.com/files/rusty_metal_02 (dl.polyhaven.org), files_hash 2595fd56a6313da94557337a298aff4b162e7704
+Downloaded: 2026-12-01 · 1K JPG: diff, rough, nor_gl (OpenGL normal). MD5 matched API values.
+Authorship evidence: polyhaven.com/faq — "All of our assets are made by humans … we do not use any generative AI"; published 2018. Captures: docs/provenance/2026-12-01_polyhaven_*.

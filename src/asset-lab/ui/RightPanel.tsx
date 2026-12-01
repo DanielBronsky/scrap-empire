@@ -5,6 +5,8 @@ import { LIGHTING_PRESETS, type LightingPresetId } from '../viewer/lighting';
 import { assetUrl, libraryById, modelById } from '../manifest';
 import { useLab, VIEW_DEFAULTS, type ShadowQuality } from '../store';
 import { ColorInput, Row, Section, Segmented, Slider, Toggle } from './controls';
+import { MODEL_OVERRIDES, PACK_SCALE } from '../../assets/scale';
+import { defaultVariant, ORIGINAL_ATLAS, variantsFor } from '../../assets/atlasVariants';
 
 const fmt = (n: number) => (n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(1) : n.toFixed(2));
 
@@ -14,6 +16,7 @@ function ModelInfo() {
   const scale = useLab((s) => s.scale);
   const model = selectedId ? modelById.get(selectedId) : undefined;
   if (!model) return <div className="placeholder">No model selected</div>;
+  const unit = PACK_SCALE[model.library]?.unit === 0.01 ? 'cm' : 'units';
   const lib = libraryById.get(model.library);
   const info = loaded?.modelId === model.id ? loaded : null;
 
@@ -72,8 +75,14 @@ function ModelInfo() {
         </dd>
         {info && (
           <>
-            <dt>Size</dt>
-            <dd>{info.size.map((v) => fmt(v * scale)).join(' × ')}</dd>
+            <dt>Original</dt>
+            <dd title="Bounding box as loaded (x × y × z), source units">
+              {info.size.map(fmt).join(' × ')} {unit}
+            </dd>
+            <dt>Normalized</dt>
+            <dd title="Bounding box after scale metadata (x × y × z), metres">
+              {info.normalizedSize.map((v) => fmt(v * scale)).join(' × ')} m{scale !== 1 && <span className="tags"> (preview ×{fmt(scale)})</span>}
+            </dd>
             <dt>Polygons</dt>
             <dd>
               {info.triangles.toLocaleString()} tris · {info.vertices.toLocaleString()} verts · {info.meshes} mesh
@@ -129,27 +138,53 @@ function Components() {
   );
 }
 
+/** World scale (src/assets/scale.ts): metadata normalization, override preview, rotation. */
 function Transform() {
   const scale = useLab((s) => s.scale);
   const rotation = useLab((s) => s.rotation);
-  const { setScale, setRotation } = useLab.getState();
+  const normalized = useLab((s) => s.normalized);
+  const humanRef = useLab((s) => s.humanRef);
+  const loaded = useLab((s) => s.loaded);
+  const selectedId = useLab((s) => s.selectedId);
+  const { setScale, setRotation, setNormalized, setHumanRef } = useLab.getState();
   const deg = (v: number) => v.toFixed(0);
+  const norm = loaded?.modelId === selectedId ? loaded?.normalization : null;
+  const override = selectedId ? MODEL_OVERRIDES[selectedId] : undefined;
   return (
     <Section
-      title="Transform"
+      title="World scale"
       actions={
         <button
           className="link"
+          title="Back to the metadata defaults (normalized, no preview overrides)"
           onClick={() => {
             setScale(1);
             [0, 1, 2].forEach((a) => setRotation(a as 0 | 1 | 2, 0));
+            setNormalized(true);
           }}
         >
           reset
         </button>
       }
     >
-      <Slider label="Scale" value={scale} min={0.05} max={10} step={0.05} onChange={setScale} />
+      <Row label="Units">
+        <Segmented<'m' | 'src'>
+          options={[
+            { value: 'm', label: 'Metres', title: 'Scale metadata applied (1 unit = 1 m)' },
+            { value: 'src', label: 'Source', title: 'Raw file units, no normalization' },
+          ]}
+          value={normalized ? 'm' : 'src'}
+          onChange={(v) => setNormalized(v === 'm')}
+        />
+      </Row>
+      {norm && (
+        <div className="material-note">
+          Factor <b>{norm.scale.toPrecision(3)}</b> m/unit · rule <b>{norm.rule}</b>
+          {norm.rotationY ? ` · rot ${norm.rotationY}°` : ''} · ground +{fmt(norm.groundOffset)} m. {override?.note ?? norm.note}
+        </div>
+      )}
+      <Toggle label="1.75 m human" value={humanRef && normalized} onChange={setHumanRef} disabled={!normalized} />
+      <Slider label="Override ×" value={scale} min={0.1} max={4} step={0.05} onChange={setScale} />
       {(['X', 'Y', 'Z'] as const).map((axis, i) => (
         <Slider
           key={axis}
@@ -162,6 +197,7 @@ function Transform() {
           onChange={(v) => setRotation(i as 0 | 1 | 2, v)}
         />
       ))}
+      <div className="material-note">Override × previews a scale change only; metadata lives in src/assets/scale.ts.</div>
     </Section>
   );
 }
@@ -199,7 +235,7 @@ function MaterialEditor({ slot }: { slot: MaterialSlot }) {
       {slot.atlas && (
         <div className="material-note warn">
           Shared palette atlas <b>{slot.atlas}</b> · {slot.meshCount} mesh{slot.meshCount === 1 ? '' : 'es'}. Base color multiplies
-          the whole atlas, so every part using this material changes together; per-part recolor would need atlas editing.
+          the whole atlas (every part changes together); per-part recolor = Palette (derived atlases).
         </div>
       )}
       {metalness === null && (
@@ -253,6 +289,43 @@ function AtlasVariants() {
   );
 }
 
+/** Derived (recolored) atlases from derived-assets/ — styled look only; the original look keeps the author's atlas. */
+function PaletteVariants() {
+  const loaded = useLab((s) => s.loaded);
+  const selectedId = useLab((s) => s.selectedId);
+  const variant = useLab((s) => s.paletteVariant);
+  const authorAtlas = useLab((s) => s.atlas);
+  const model = selectedId ? modelById.get(selectedId) : undefined;
+  if (!model || !loaded || !loaded.slots.some((s) => s.atlas)) return null;
+  const variants = variantsFor(model.library);
+  if (!variants.length) return null;
+  const def = defaultVariant(model.id, model.library);
+  return (
+    <>
+      <Row label="Palette">
+        <select
+          value={variant ?? ''}
+          disabled={!!authorAtlas}
+          onChange={(e) => useLab.getState().setPaletteVariant(e.target.value || null)}
+        >
+          <option value="">default ({def ?? 'none'})</option>
+          <option value={ORIGINAL_ATLAS}>original atlas</option>
+          {variants.map((v) => (
+            <option key={v.id} value={v.id} title={v.file}>
+              {v.label}
+            </option>
+          ))}
+        </select>
+      </Row>
+      <div className="material-note">
+        {authorAtlas
+          ? 'An author variation is selected; it applies to both looks.'
+          : 'Recolored copy of the pack atlas (derived-assets/), used by the Styled look only. Press C to compare with the original.'}
+      </div>
+    </>
+  );
+}
+
 function Materials() {
   const loaded = useLab((s) => s.loaded);
   const edited = useLab((s) => Object.keys(s.overrides).length);
@@ -269,6 +342,7 @@ function Materials() {
       }
     >
       <AtlasVariants />
+      <PaletteVariants />
       {loaded.slots.map((m) => (
         <MaterialEditor key={m.id} slot={m} />
       ))}
@@ -316,8 +390,9 @@ function YardInfo() {
   return (
     <Section title="Demo yard">
       <div className="material-note">
-        Fixed isometric game view (zoom + pan). Built only from downloaded packs; ground pads are flat primitives in palette
-        colors. Each model is sized by a target size in metres because packs use different units.
+        Fixed isometric game view (zoom + pan, same framing on every entry and after resize). Built only from downloaded packs;
+        ground pads and paint lines are flat primitives in palette colors. Every model is sized by the shared scale metadata
+        (1 unit = 1 m); styled look uses the recolored atlases.
       </div>
       {stats && (
         <dl className="info">

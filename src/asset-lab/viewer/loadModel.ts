@@ -57,3 +57,16 @@ export function geometryStats(root: THREE.Object3D) {
   });
   return { meshes, triangles, vertices };
 }
+
+/** Frees geometries, materials and textures of an object that never entered a LookSet. */
+export function disposeObject(root: THREE.Object3D) {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    mesh.geometry.dispose();
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      for (const v of Object.values(m)) if ((v as THREE.Texture)?.isTexture) (v as THREE.Texture).dispose();
+      m.dispose();
+    }
+  });
+}

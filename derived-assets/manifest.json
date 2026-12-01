@@ -1,0 +1,172 @@
+[
+  {
+    "library": "factory-kit",
+    "id": "scrap-yellow",
+    "label": "Scrap · machinery yellow",
+    "file": "derived-assets/kenney_factory-kit_3.0/colormap.scrap-yellow.png",
+    "source": "asset-library/kenney_factory-kit_3.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "ff020610bfb303c072c1b16b16624a88",
+    "outputMd5": "309a6a1b3fa5fc29bce32bbb484d7c1f",
+    "cells": [
+      "r3c0",
+      "r3c1",
+      "r3c3",
+      "r3c4",
+      "r3c5",
+      "r3c7",
+      "r3c12",
+      "r3c13",
+      "r2c9",
+      "r3c9",
+      "r3c11"
+    ]
+  },
+  {
+    "library": "factory-kit",
+    "id": "scrap-orange",
+    "label": "Scrap · machinery orange",
+    "file": "derived-assets/kenney_factory-kit_3.0/colormap.scrap-orange.png",
+    "source": "asset-library/kenney_factory-kit_3.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "ff020610bfb303c072c1b16b16624a88",
+    "outputMd5": "687e2099cb05b6f69af36bd0fee6bdee",
+    "cells": [
+      "r3c0",
+      "r3c1",
+      "r3c3",
+      "r3c4",
+      "r3c5",
+      "r3c7",
+      "r3c12",
+      "r3c13",
+      "r2c9",
+      "r3c9",
+      "r3c11"
+    ]
+  },
+  {
+    "library": "factory-kit",
+    "id": "scrap-steel",
+    "label": "Scrap · neutral steel",
+    "file": "derived-assets/kenney_factory-kit_3.0/colormap.scrap-steel.png",
+    "source": "asset-library/kenney_factory-kit_3.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "ff020610bfb303c072c1b16b16624a88",
+    "outputMd5": "a2277714b7270c9eff1f883774e68c04",
+    "cells": [
+      "r3c0",
+      "r3c1",
+      "r3c3",
+      "r3c4",
+      "r3c5",
+      "r3c7",
+      "r3c12",
+      "r3c13",
+      "r2c9",
+      "r3c9",
+      "r3c11"
+    ]
+  },
+  {
+    "library": "city-kit-industrial",
+    "id": "scrap-steel",
+    "label": "Scrap · steel sheds",
+    "file": "derived-assets/kenney_city-kit-industrial_2.0/colormap.scrap-steel.png",
+    "source": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "f6295644b69210bdfeb9d5e11f089e4f",
+    "outputMd5": "87191621e3cfe1162331dd737cfec175",
+    "cells": [
+      "r2c11",
+      "r2c13",
+      "r2c15",
+      "r3c15",
+      "r1c11",
+      "r2c9"
+    ]
+  },
+  {
+    "library": "city-kit-industrial",
+    "id": "scrap-concrete",
+    "label": "Scrap · concrete walls",
+    "file": "derived-assets/kenney_city-kit-industrial_2.0/colormap.scrap-concrete.png",
+    "source": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "f6295644b69210bdfeb9d5e11f089e4f",
+    "outputMd5": "e65717a3fd45545732e526922d841758",
+    "cells": [
+      "r2c11",
+      "r2c13",
+      "r2c15",
+      "r3c15",
+      "r1c11",
+      "r2c9"
+    ]
+  },
+  {
+    "library": "city-kit-industrial",
+    "id": "scrap-container-grey",
+    "label": "Scrap · containers grey",
+    "file": "derived-assets/kenney_city-kit-industrial_2.0/colormap.scrap-container-grey.png",
+    "source": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "f6295644b69210bdfeb9d5e11f089e4f",
+    "outputMd5": "0cb25a0ba4172c6b6e675fa68f1eb2f2",
+    "cells": [
+      "r2c11",
+      "r2c13",
+      "r2c15",
+      "r3c15",
+      "r1c11",
+      "r2c9",
+      "r3c13"
+    ]
+  },
+  {
+    "library": "city-kit-industrial",
+    "id": "scrap-container-rust",
+    "label": "Scrap · containers rust",
+    "file": "derived-assets/kenney_city-kit-industrial_2.0/colormap.scrap-container-rust.png",
+    "source": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "f6295644b69210bdfeb9d5e11f089e4f",
+    "outputMd5": "92c979cbdd0c2550045e4a73afbcdaa7",
+    "cells": [
+      "r2c11",
+      "r2c13",
+      "r2c15",
+      "r3c15",
+      "r1c11",
+      "r2c9",
+      "r3c13"
+    ]
+  },
+  {
+    "library": "car-kit",
+    "id": "scrap-neutral",
+    "label": "Scrap · neutral metal parts",
+    "file": "derived-assets/kenney_car-kit/colormap.scrap-neutral.png",
+    "source": "asset-library/kenney_car-kit/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "451b163d51d08b73f7d98244fef3f979",
+    "outputMd5": "04bb6adb703a780d76c7b0b7d720ad67",
+    "cells": [
+      "r2c5",
+      "r2c7",
+      "r2c11",
+      "r2c13"
+    ]
+  },
+  {
+    "library": "building-kit",
+    "id": "scrap-neutral",
+    "label": "Scrap · neutral walls",
+    "file": "derived-assets/kenney_building-kit/colormap.scrap-neutral.png",
+    "source": "asset-library/kenney_building-kit/Models/GLB format/Textures/colormap.png",
+    "sourceMd5": "fd8b61515dfa871a16403918cd65ec04",
+    "outputMd5": "bc3072d5dc7af2352e905336b917c0e0",
+    "cells": [
+      "r3c4",
+      "r3c5",
+      "r3c6",
+      "r3c7",
+      "r3c8",
+      "r3c9",
+      "r3c10",
+      "r3c11"
+    ]
+  }
+]

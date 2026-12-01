@@ -17,12 +17,23 @@ Format: date — decision — rationale. Newest last. Don't change approved deci
 - 2026-12-01 — Lighting presets: Original (neutral), Industrial Daylight (default, main game look), Premium Stylized (rim light, stronger reflections). — Spec §5.
 - 2026-12-01 — Demo yard sizes each placement by a target size in metres instead of pack-wide factors. — Packs use different units; quick, honest comparison.
 
+- 2026-12-01 (Phase 1.1, developer-approved) — 1 world unit = 1 m; deterministic recolor of artist-made atlases allowed. 
+- 2026-12-01 — World scale = per-pack uniform factor + short list of per-model overrides (`src/assets/scale.ts`): factory-kit ×1.5, car-kit ×1.4, city-kit-industrial ×7.2, building-kit ×1, Anker cm×0.65, Quaternius cm×1.1; overrides: pallet, barrels, garbage/fire trucks, delivery vans. — Uniform scale keeps proportions; factors chosen from measured key models vs reference dims (basis recorded per pack).
+- 2026-12-01 — Asset Lab now opens models normalized to metres (Source units one click away). Supersedes "Asset Lab shows raw source units". — Scale consistency is the point of Phase 1.1.
+- 2026-12-01 — Kenney palette: derived atlases per equipment group (`derived-assets/`), used only by the Styled look; Original look always shows the untouched atlas. Supersedes "Kenney atlases are not recolored per part". — Developer approved deterministic recolor.
+- 2026-12-01 — Demo yard: Anker tower crane (24 m at consistent scale) removed; the yard's crane is now Kenney factory-kit gantry crane over the processing line. — A construction tower crane forced the iso camera ~20 % further out and doesn't belong to a scrapyard; previously it was shrunk to 14 m (inconsistent scale). Revisit if a tall landmark is wanted.
+- 2026-12-01 — Browser checks: own tiny CDP driver + Node (`npm run verify`), no test framework. — Enough for Phase 1; revisit for game logic tests in Phase 2.
+
+- 2026-12-01 (Phase 2.0) — Game = separate entry `game.html` + `vite.game.config.ts` (`dist-game/`), code in `src/game/`, services in `src/services/{save,analytics}/`; it imports the lab's loader/scale/LookSet/atlas/lighting/`frameBox` (shared pieces extracted: `src/assets/assetUrl.ts`, `src/asset-lab/viewer/frameBox.ts`) but not the 350 KB manifest. — Reuse without growing the lab; the build ships only the 5 listed models.
+- 2026-12-01 — State: pure rules in `src/game/state/logic.ts` (Zustand vanilla store, one `dispatch`), render (`scene/World.ts`) only animates state diffs and dispatches on animation end. Tx ids derive from monotonic counters (`car-N/wheel`, `car-N/bale`, `sale/N`, `upgrade/x`) + ledger check. — Rules 6/8; deterministic, testable.
+- 2026-12-01 — Save: localStorage envelope {format, version, seq, checksum FNV-1a, state}; previous main copied to `.backup` only if valid; corrupt main kept in `.corrupt`; memory fallback + notice if storage unavailable; `crushing` rolls back to `in_press` on load (reward only on completion). — SAVE_SYSTEM minimum; IndexedDB later if needed.
+- 2026-12-01 — First upgrade = automatic wheel removal (not auto-delivery). — Removes the most repetitive manual step; visible change.
+- 2026-12-01 — Press is built from primitives sized to the car (bed 4.6×3.2 m), not factory-kit `machine-bed`/`piston-square` (too small). Crushing = plate transform + body Y-scale, no deformation physics. — Task 003; GAME_DESIGN implementation notes.
+
 ## Open questions
-- Unit scale: Anker and Quaternius FBX are in centimetres (crane ≈ 3981 × 3674, taxi ≈ 181 × 131 × 422) while Kenney is ≈ 1 unit per tile. Pick a world unit and per-pack scale factors before building scenes.
-- Quaternius URL: spec says quaternius.com/packs/cars.html, download came from quaternius.itch.io/lowpoly-cars — same pack?
-- Kenney Factory/City Industrial atlases are lavender/blue; our palette is yellow/orange/graphite. Accept, use variation atlases, or allow runtime atlas remap (would be our own derived texture)?
 - How to convert FBX → GLB for production without Blender (and is it needed)?
 - Evidence of human authorship for Kenney packs — which source to cite?
 - Target publishing platforms and their current requirements (not verified).
-- Test framework choice (none installed).
+- Test framework for game logic in Phase 2 (none installed; lab uses `npm run verify`).
+- GLB files each embed their own copy of the pack atlas → N texture uploads in the Original look. For the game: share one texture per pack (load once, reuse).
 - Precise metric definitions for analytics targets.

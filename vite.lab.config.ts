@@ -43,6 +43,10 @@ function assetLibrary(): Plugin {
         if (lib.sourceFile) files.add(lib.sourceFile);
         lib.textureVariations.forEach((t) => files.add(t));
       }
+      // Derived (recolored) atlases + their provenance files.
+      const derived = JSON.parse(fs.readFileSync(path.join(root, 'derived-assets/manifest.json'), 'utf8')) as { file: string }[];
+      derived.forEach((d) => files.add(d.file));
+      files.add('derived-assets/README.md');
       for (const m of manifest.models) {
         files.add(m.path);
         if (m.preview) files.add(m.preview);

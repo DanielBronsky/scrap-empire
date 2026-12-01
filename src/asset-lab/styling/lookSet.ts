@@ -10,7 +10,7 @@ export interface MaterialSnapshot {
 }
 
 export interface MaterialSlot {
-  /** uuid of the original material — stable key for edits. */
+  /** Original material uuid (+ derived atlas uuid when styled with one) — stable key for edits. */
   id: string;
   name: string;
   original: THREE.Material;
@@ -18,6 +18,8 @@ export interface MaterialSlot {
   recipe: RecipeName;
   /** File name of the texture atlas, if the material uses one. */
   atlas: string | null;
+  /** File name of the derived atlas used by the styled material (null = same as original). */
+  styledAtlas: string | null;
   meshCount: number;
   snapOriginal: MaterialSnapshot;
   snapStyled: MaterialSnapshot;
@@ -32,7 +34,7 @@ export function snapshotMaterial(m: THREE.Material): MaterialSnapshot {
   };
 }
 
-function textureName(t: THREE.Texture | null | undefined): string | null {
+export function textureName(t: THREE.Texture | null | undefined): string | null {
   if (!t) return null;
   const src = (t.image as { src?: string } | undefined)?.src;
   return src ? decodeURIComponent(src.split('/').pop() ?? '') : t.name || 'embedded';
@@ -44,7 +46,7 @@ function textureName(t: THREE.Texture | null | undefined): string | null {
  */
 export class LookSet {
   readonly slots = new Map<string, MaterialSlot>();
-  private bindings: { mesh: THREE.Mesh; originals: THREE.Material | THREE.Material[] }[] = [];
+  private bindings: { mesh: THREE.Mesh; originals: THREE.Material | THREE.Material[]; keys: string[] }[] = [];
   /**
    * Own shadow depth material. three's shared depth material copies `material.map` every frame but
    * never recompiles when maps disappear, so it would keep (and re-upload) a disposed texture of the
@@ -52,32 +54,42 @@ export class LookSet {
    */
   private depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
 
-  add(root: THREE.Object3D, libraryId: string) {
+  /**
+   * Registers all meshes under `root`. `styledAtlas` (a derived, recolored copy of the pack atlas)
+   * replaces the map of atlas materials in the styled look only; it becomes owned by this LookSet.
+   */
+  add(root: THREE.Object3D, libraryId: string, styledAtlas: THREE.Texture | null = null) {
     root.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      this.bindings.push({ mesh, originals: mesh.material });
       mesh.customDepthMaterial = this.depth;
+      const keys: string[] = [];
       for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-        const existing = this.slots.get(m.uuid);
+        const derived = styledAtlas && (m as THREE.MeshStandardMaterial).map ? styledAtlas : null;
+        const key = derived ? `${m.uuid}|${derived.uuid}` : m.uuid;
+        keys.push(key);
+        const existing = this.slots.get(key);
         if (existing) {
           existing.meshCount++;
           continue;
         }
         const recipe = chooseRecipe(m, libraryId);
         const styled = createStyledMaterial(m, recipe);
-        this.slots.set(m.uuid, {
-          id: m.uuid,
+        if (derived) styled.map = derived;
+        this.slots.set(key, {
+          id: key,
           name: m.name,
           original: m,
           styled,
           recipe,
           atlas: textureName((m as THREE.MeshStandardMaterial).map),
+          styledAtlas: derived ? textureName(derived) : null,
           meshCount: 1,
           snapOriginal: snapshotMaterial(m),
           snapStyled: snapshotMaterial(styled),
         });
       }
+      this.bindings.push({ mesh, originals: mesh.material, keys });
     });
   }
 
@@ -86,12 +98,13 @@ export class LookSet {
   }
 
   apply(look: Look) {
-    const pick = (m: THREE.Material) => {
-      const s = this.slots.get(m.uuid);
-      return s ? this.active(s, look) : m;
-    };
     for (const b of this.bindings) {
-      b.mesh.material = Array.isArray(b.originals) ? b.originals.map(pick) : pick(b.originals);
+      const originals = Array.isArray(b.originals) ? b.originals : [b.originals];
+      const mats = originals.map((m, i) => {
+        const s = this.slots.get(b.keys[i]);
+        return s ? this.active(s, look) : m;
+      });
+      b.mesh.material = Array.isArray(b.originals) ? mats : mats[0];
     }
   }
 

@@ -1,6 +1,6 @@
 # Save system
 
-Status: **not implemented** (Phase 2: basic save). Persistence is a core requirement — Bumper Logic lost progress on mobile.
+Status: **minimal version implemented (Phase 2.0 prototype)** — `src/services/save/` (SaveManager, SaveTypes, LocalStorage/Memory adapters), game validator `src/game/state/validate.ts`. Not yet: IndexedDB/platform adapters, periodic checkpoints, persisted reward history beyond the capped ledger. Test-mode reset (`?test`, `SaveManager.reset()`): deletes only this save's main/backup/corrupt keys and blocks further writes from that page before reload, so the old backup can't be restored. Persistence is a core requirement — Bumper Logic lost progress on mobile.
 
 ## Proposed structure (adapt to codebase)
 `src/services/save/` — SaveManager, SaveStorage, SaveValidator, SaveMigration, SaveTypes, `adapters/` IndexedDB, LocalStorage, PlatformStorage.

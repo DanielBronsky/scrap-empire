@@ -14,7 +14,15 @@ src/asset-lab/styling/                materialLibrary.ts (palette + reusable rec
 src/asset-lab/viewer/                 Viewport (camera rig, lights), lighting.ts (3 presets), ModelStage, loadModel
 src/asset-lab/yard/                   yardLayout.ts (demo placements, data) + YardScene.tsx
 src/asset-lab/ui/                     panels, toolbar, controls
+src/asset-lab/devHooks.ts             dev-only window.__lab hooks for scripts (not in builds)
+src/assets/scale.ts                   world scale metadata (1 unit = 1 m): pack factors, reference dims, per-model overrides, normalize()
+src/assets/asset-dimensions.json      measured original bounding boxes of all models (`npm run measure`)
+src/assets/atlasVariants.ts           derived atlas variants + default variant per pack / equipment group
+derived-assets/                       recolored Kenney atlases (`npm run atlases`, config + report + provenance README)
+scripts/recolor-atlases.mjs, lib/     deterministic atlas recolor (own PNG/GLB readers, no deps)
+scripts/verify-lab.mjs, verify/       reproducible checks (`npm run verify`)
 ```
+`src/assets/` is plain data + pure functions (no React/Three) so the Phase 2 game can reuse it.
 `src/` outside `asset-lab/` is reserved for the game (Phase 2). The game must get its own Vite config and copy only assets it uses.
 
 ## Target structure (proposal — grow into it, don't restructure blindly)
@@ -38,9 +46,14 @@ Load on demand, never whole library in GPU memory, dispose on switch, never alte
 
 Status 2026-12-01: all items implemented, plus Original/Styled material comparison (key C), 3 lighting presets, Kenney atlas variations, demo yard. Runtime-verified in headless Chrome (GLB, animated GLB, multi-part GLB, FBX Anker, FBX Quaternius). Visual presets = view + camera mode + optional material overrides keyed by material *name*; stored in localStorage, exportable as JSON. FBX materials are Phong → metalness/roughness shown as n/a.
 
+## World scale (Phase 1.1)
+1 unit = 1 m. Model transform = uniform scale (pack `unit × scale`, or a per-model override/fit) → rotation correction about Y → offset so the bounding-box bottom-centre sits on the origin. Source geometry, hierarchy and animations untouched. Asset Lab shows Metres (default) or Source units, original vs normalized size, a 1.75 m human reference and a preview multiplier.
+
 ## Rendering
 - Shadows: PCF + `shadow.radius` (PCFSoftShadowMap was removed from three). Meshes get a per-model `customDepthMaterial` (see `styling/lookSet.ts`): three's shared depth material otherwise keeps a disposed texture of the previous model and re-uploads it (WebGL errors + leak).
 - Color: sRGB output; tone mapping per lighting preset (Neutral for Original, ACES for Daylight/Premium).
+- Derived atlases are loaded with the original texture's settings copied (flipY, colorSpace, filters, wrap, channel) and are used only by styled materials (`LookSet.add(root, lib, styledAtlas)`).
+- Yard camera: `frameBox()` fits the fixed `YARD_FRAME` box along the iso direction from the canvas size only → identical framing for tab/URL/reload; re-fit on resize (resets pan/zoom).
 Reusable materials (see `ART_DIRECTION.md`), consistent lighting/tone mapping/color management, optional performance-aware effects. Machinery animated via transforms.
 
 ## Performance
