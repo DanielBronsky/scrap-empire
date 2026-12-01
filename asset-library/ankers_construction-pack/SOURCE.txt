@@ -1,0 +1,9 @@
+# Sidecar written by Scrap Empire team (not part of the original download).
+Name: Low Poly Construction Pack
+Author: Anker's Assets
+License: Creative Commons Zero v1.0 Universal (CC0)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://ankersassets.itch.io/low-poly-construction-pack
+Archive: Low Poly Construction.zip (itch.io upload 5273478)
+Downloaded: 2026-12-01
+Notes: License stated on the itch.io page; the archive contains no license file. Page states "No generative AI was used".

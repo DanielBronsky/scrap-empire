@@ -1,0 +1,9 @@
+# Sidecar written by Scrap Empire team (not part of the original download).
+Name: LowPoly Cars (Realistic Car Pack - Nov 2018)
+Author: Quaternius
+License: CC0 1.0 Universal (see License.txt inside the pack)
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://quaternius.itch.io/lowpoly-cars
+Archive: Realistic Car Pack - Nov 2018.zip (itch.io upload 1148381)
+Downloaded: 2026-12-01
+Notes: The Cop SUV model is Patreon-only and not included. Page states "No generative AI was used".
