@@ -20,14 +20,15 @@ Stack: Vite + React + TypeScript + Three.js + React Three Fiber + Drei + Zustand
 13. Never inflate engagement metrics (forced waits, fake timers, auto-interactions).
 
 ## Working style (token budget matters)
-- Small, measurable steps. Read only relevant files; don't re-read unchanged large files (`asset-manifest.json` is ~350 KB — query it with `node -e`, don't Read it).
-- No unrelated refactoring, no speculative implementations, no unnecessary screenshots/commands.
-- Never claim unfinished work is done; report risks and limitations. Concise reports.
-- Record significant decisions in `docs/DECISIONS.md`; don't silently change approved requirements.
+- Do only the current task. Read only the docs/files it needs; don't scan the repo or re-read unchanged files (`asset-manifest.json` ~350 KB — query with `node -e`).
+- Don't restate approved requirements. No unrelated refactoring, speculative work, subagents, repeated checks or screenshots without a concrete reason.
+- Never claim unfinished work is done. Final report ≤ 10 lines: result, checks, problems, changed files.
+- Update `docs/ROADMAP.md` / `docs/DECISIONS.md` only on significant changes; always record unfinished work and known issues for the next session in `ROADMAP.md`.
+- No git commit/push without the developer's explicit permission.
 - Reply to the developer in Russian.
 
 ## Tasks
-Large task specs live in `tasks/NNN-name.md` (template `tasks/_TEMPLATE.md`). When asked to run one, read only that file + the docs it needs. One task per session; before finishing, update `docs/ROADMAP.md` / `docs/DECISIONS.md`.
+Specs live in `tasks/NNN-name.md` (template `tasks/TEMPLATE.md`). One independent task = one session; small fixes to it stay in the same session.
 
 ## Where details live (read only what the task needs)
 | Topic | File |
