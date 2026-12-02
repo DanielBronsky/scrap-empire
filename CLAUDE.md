@@ -2,7 +2,7 @@
 
 Browser + mobile 3D scrapyard / recycling / automation tycoon. Solo dev, AI-assisted coding.
 Stack: Vite + React + TypeScript + Three.js + React Three Fiber + Drei + Zustand.
-**Current phase: 1 — Asset Lab** (see `docs/ROADMAP.md`). No gameplay code yet.
+**Current phase: 2 — Core prototype** (2.0 done, internal; see `docs/ROADMAP.md`). Game code: `src/game/`, services `src/services/`.
 
 ## Hard rules (never break)
 1. **No AI-generated assets** of any kind (models, textures, icons, art, music, SFX). AI-assisted *code* is fine; primitives/procedural effects only as engineering tools, never to disguise asset origin.
@@ -42,9 +42,10 @@ Specs live in `tasks/NNN-name.md` (template `tasks/TEMPLATE.md`). One independen
 | Persistence | `docs/SAVE_SYSTEM.md` |
 | Analytics events, session metrics | `docs/ANALYTICS.md` |
 | Advertising | `docs/ADVERTISING.md` |
+| Platform SDK contract, capabilities, startup lifecycle | `docs/LOADING_AND_PLATFORM_SDK.md` |
 | Tests, release/moderation checklist | `docs/QUALITY_CHECKLIST.md` |
 | Bumper Logic history, targets | `docs/LESSONS_LEARNED.md` |
 | Original full approved spec (consult only if docs are ambiguous) | `PROJECT_REQUIREMENTS.md` |
 
 ## Commands
-`npm run lab` (rebuilds manifest, starts Asset Lab at http://localhost:5173) · `npm run lab:build` (→ `dist-asset-lab/`) · `npm run typecheck` · `npm run manifest`. Asset Lab is an internal tool (`src/asset-lab/`); the game will get its own entry/config in Phase 2.
+`npm run lab` (rebuilds manifest, starts Asset Lab at http://localhost:5173) · `npm run lab:build` (→ `dist-asset-lab/`) · `npm run game` (prototype at http://localhost:5174) · `npm run game:build` (→ `dist-game/`) · `npm run verify:game` · `npm run typecheck` · `npm run manifest`. Asset Lab is an internal tool (`src/asset-lab/`); the game has its own entry (`game.html`, `vite.game.config.ts`).

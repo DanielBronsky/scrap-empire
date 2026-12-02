@@ -5,10 +5,20 @@
   "type": "module",
   "scripts": {
     "manifest": "node scripts/build-manifest.mjs",
+    "atlases": "node scripts/recolor-atlases.mjs",
+    "measure": "node scripts/measure-assets.mjs",
+    "dev": "npm run lab",
     "lab": "npm run manifest && vite --config vite.lab.config.ts",
     "lab:build": "npm run manifest && tsc -b && vite build --config vite.lab.config.ts",
     "lab:preview": "vite preview --config vite.lab.config.ts",
-    "typecheck": "tsc -b"
+    "game": "vite --config vite.game.config.ts",
+    "game:lan": "vite --config vite.game.config.ts --host",
+    "game:build": "tsc -b && vite build --config vite.game.config.ts",
+    "game:preview": "vite preview --config vite.game.config.ts",
+    "typecheck": "tsc -b",
+    "verify": "node scripts/verify-lab.mjs",
+    "verify:game": "node scripts/verify-game.mjs",
+    "textures": "node scripts/derive-textures.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

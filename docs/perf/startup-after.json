@@ -1,0 +1,244 @@
+{
+ "label": "after",
+ "date": "2026-12-02",
+ "conditions": {
+  "build": "production (npm run game:build → dist-game/), local static server in this script",
+  "httpCompression": "gzip level 6 for html/js/css/json; binary assets uncompressed",
+  "cache": "html no-cache, other files max-age=3600; cold = cleared cache + storage, warm = after one priming load",
+  "fast": "no throttling",
+  "slow": "1.6 Mbit/s down, 750 kbit/s up, RTT 150 ms (CDP), CPU ×4",
+  "viewport": "390×844 CSS px, DPR 1, desktop UA",
+  "runs": 3,
+  "statistic": "median",
+  "renderer": "headless Chrome + SwiftShader (CPU) — not a real mobile GPU"
+ },
+ "build": {
+  "totalKb": 3068,
+  "files": 40,
+  "js": [
+   {
+    "file": "game-ARiiDRbh.js",
+    "kb": 1291,
+    "gzipKb": 358
+   }
+  ]
+ },
+ "scenarios": {
+  "fast-cold": {
+   "median": {
+    "fcp": 80,
+    "firstFrame": 438,
+    "controls": 513,
+    "reqs": 17,
+    "kb": 946,
+    "allReqs": 33,
+    "allKb": 2136,
+    "colormapFetches": 3,
+    "marks": {
+     "boot": 60,
+     "critical": 113,
+     "controls": 512,
+     "first-frame": 512,
+     "decor": 524
+    }
+   },
+   "runs": [
+    {
+     "fcp": 1056,
+     "firstFrame": 1106,
+     "controls": 3269,
+     "reqs": 21,
+     "kb": 1114,
+     "allReqs": 33,
+     "allKb": 2136,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 80,
+     "firstFrame": 232,
+     "controls": 298,
+     "reqs": 17,
+     "kb": 946,
+     "allReqs": 33,
+     "allKb": 2136,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 28,
+     "firstFrame": 438,
+     "controls": 513,
+     "reqs": 17,
+     "kb": 946,
+     "allReqs": 33,
+     "allKb": 2136,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    }
+   ]
+  },
+  "fast-warm": {
+   "median": {
+    "fcp": 28,
+    "firstFrame": 196,
+    "controls": 265,
+    "reqs": 21,
+    "kb": 2,
+    "allReqs": 33,
+    "allKb": 2,
+    "colormapFetches": 3,
+    "marks": {
+     "boot": 44,
+     "critical": 79,
+     "controls": 264,
+     "first-frame": 264,
+     "decor": 273
+    }
+   },
+   "runs": [
+    {
+     "fcp": 20,
+     "firstFrame": 207,
+     "controls": 274,
+     "reqs": 21,
+     "kb": 2,
+     "allReqs": 33,
+     "allKb": 2,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 28,
+     "firstFrame": 196,
+     "controls": 264,
+     "reqs": 18,
+     "kb": 2,
+     "allReqs": 33,
+     "allKb": 2,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 28,
+     "firstFrame": 195,
+     "controls": 265,
+     "reqs": 21,
+     "kb": 2,
+     "allReqs": 33,
+     "allKb": 2,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    }
+   ]
+  },
+  "slow-cold": {
+   "median": {
+    "fcp": 396,
+    "firstFrame": 5677,
+    "controls": 5781,
+    "reqs": 17,
+    "kb": 946,
+    "allReqs": 33,
+    "allKb": 2136,
+    "colormapFetches": 3,
+    "marks": {
+     "boot": 5309,
+     "critical": 5452,
+     "first-frame": 5777,
+     "controls": 5777,
+     "decor": 12063
+    }
+   },
+   "runs": [
+    {
+     "fcp": 396,
+     "firstFrame": 5704,
+     "controls": 5813,
+     "reqs": 17,
+     "kb": 946,
+     "allReqs": 33,
+     "allKb": 2136,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 408,
+     "firstFrame": 5677,
+     "controls": 5781,
+     "reqs": 17,
+     "kb": 946,
+     "allReqs": 33,
+     "allKb": 2136,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 396,
+     "firstFrame": 5641,
+     "controls": 5746,
+     "reqs": 17,
+     "kb": 946,
+     "allReqs": 33,
+     "allKb": 2136,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    }
+   ]
+  },
+  "slow-warm": {
+   "median": {
+    "fcp": 200,
+    "firstFrame": 638,
+    "controls": 739,
+    "reqs": 21,
+    "kb": 2,
+    "allReqs": 33,
+    "allKb": 2,
+    "colormapFetches": 3,
+    "marks": {
+     "boot": 286,
+     "critical": 428,
+     "first-frame": 734,
+     "controls": 734,
+     "decor": 783
+    }
+   },
+   "runs": [
+    {
+     "fcp": 196,
+     "firstFrame": 638,
+     "controls": 739,
+     "reqs": 21,
+     "kb": 2,
+     "allReqs": 33,
+     "allKb": 2,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 204,
+     "firstFrame": 651,
+     "controls": 751,
+     "reqs": 21,
+     "kb": 2,
+     "allReqs": 33,
+     "allKb": 2,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    },
+    {
+     "fcp": 200,
+     "firstFrame": 633,
+     "controls": 734,
+     "reqs": 21,
+     "kb": 2,
+     "allReqs": 33,
+     "allKb": 2,
+     "colormapFetches": 3,
+     "dupUrls": 0
+    }
+   ]
+  }
+ }
+}

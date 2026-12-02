@@ -13,9 +13,9 @@ export interface LoadedObject {
 /**
  * Loads one model on demand. No global caching (THREE.Cache stays off),
  * so each model owns its GPU resources until disposeObject() is called.
+ * `manager` (optional) lets a caller register URL handlers, e.g. the game's shared pack-atlas images (Task 014).
  */
-export async function loadModel(url: string, format: ModelFormat): Promise<LoadedObject> {
-  const manager = new THREE.LoadingManager();
+export async function loadModel(url: string, format: ModelFormat, manager = new THREE.LoadingManager()): Promise<LoadedObject> {
 
   switch (format) {
     case 'glb':
@@ -56,4 +56,17 @@ export function geometryStats(root: THREE.Object3D) {
     triangles += Math.floor((g.index ? g.index.count : pos) / 3);
   });
   return { meshes, triangles, vertices };
+}
+
+/** Frees geometries, materials and textures of an object that never entered a LookSet. */
+export function disposeObject(root: THREE.Object3D) {
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    mesh.geometry.dispose();
+    for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      for (const v of Object.values(m)) if ((v as THREE.Texture)?.isTexture) (v as THREE.Texture).dispose();
+      m.dispose();
+    }
+  });
 }

@@ -1,0 +1,32 @@
+{
+ "method": "downscale to 512² + JPEG q85 via macOS sips-316; no colour change",
+ "textures": [
+  {
+   "file": "derived-assets/polyhaven_red_sand/red_sand_diff_512.jpg",
+   "source": "asset-library/polyhaven_red_sand/red_sand_diff_1k.jpg",
+   "sourceSha256": "bac024c281b5a03f95bd22c89207d188fa62a41ed22e8615535f0e1ce5885fbc",
+   "sha256": "2b12a7c42ed43b6c451dab9e95d597098f7c4ba8193c73b71e2d190752dbb1db",
+   "bytes": 39809,
+   "license": "asset-library/polyhaven_red_sand/SOURCE.txt",
+   "role": "desert ground colour"
+  },
+  {
+   "file": "derived-assets/polyhaven_red_sand/red_sand_nor_gl_512.jpg",
+   "source": "asset-library/polyhaven_red_sand/red_sand_nor_gl_1k.jpg",
+   "sourceSha256": "b94d696ead345a8be6286a6597ba6ca1b75c549f466ece4211f2d6306569f9e3",
+   "sha256": "9de24b239026283e9ee4bd471db37f296e6764167643be0ceda07754169b7b1a",
+   "bytes": 149060,
+   "license": "asset-library/polyhaven_red_sand/SOURCE.txt",
+   "role": "desert ground normal (OpenGL)"
+  },
+  {
+   "file": "derived-assets/polyhaven_rusty_metal_02/rusty_metal_02_diff_512.jpg",
+   "source": "asset-library/polyhaven_rusty_metal_02/rusty_metal_02_diff_1k.jpg",
+   "sourceSha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9",
+   "sha256": "9afc9fa21fa2f4ee9f9b64eb7ea384dc1f8b844a5804a1fc333ec61e50296170",
+   "bytes": 125257,
+   "license": "asset-library/polyhaven_rusty_metal_02/SOURCE.txt",
+   "role": "rust wear overlay + bale surface"
+  }
+ ]
+}

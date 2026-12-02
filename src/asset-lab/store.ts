@@ -3,6 +3,7 @@ import { modelById, type ModelFormat } from './manifest';
 import { VIEW_DEFAULTS, type CameraMode, type CameraPreset, type LabMode, type MaterialOverride } from './labConfig';
 import type { MaterialSlot } from './styling/lookSet';
 import { loadPresets, storePresets, type VisualPreset } from './presets';
+import type { Normalization } from '../assets/scale';
 
 export { VIEW_DEFAULTS };
 export type { CameraMode, CameraPreset, LabMode, MaterialOverride, ShadowQuality } from './labConfig';
@@ -24,8 +25,13 @@ export interface LoadedModel {
   meshes: number;
   triangles: number;
   vertices: number;
+  /** Original bounding-box size in source units. */
   size: [number, number, number];
+  /** Bounding-sphere radius in source units. */
   radius: number;
+  /** Metadata normalization (src/assets/scale.ts) without the lab's preview multiplier. */
+  normalization: Normalization;
+  normalizedSize: [number, number, number];
 }
 
 const MODEL_EDIT_DEFAULTS = {
@@ -36,6 +42,8 @@ const MODEL_EDIT_DEFAULTS = {
   animation: null as string | null,
   /** Alternative texture atlas shipped with the pack (project-relative path), null = default. */
   atlas: null as string | null,
+  /** Derived (recolored) atlas for the styled look: variant id, 'original', or null = model default. */
+  paletteVariant: null as string | null,
 };
 
 interface LabState {
@@ -61,13 +69,20 @@ interface LabState {
   // view
   view: typeof VIEW_DEFAULTS;
 
+  // world scale (src/assets/scale.ts): true = metres via metadata, false = raw source units
+  normalized: boolean;
+  /** Show a 1.75 m human reference next to the model. */
+  humanRef: boolean;
+
   // per-model edits
+  /** Uniform multiplier on top of the normalization (scale override preview). */
   scale: number;
   rotation: [number, number, number];
   overrides: Record<string, MaterialOverride>;
   hidden: Record<string, boolean>;
   animation: string | null;
   atlas: string | null;
+  paletteVariant: string | null;
 
   // saved looks
   presets: VisualPreset[];
@@ -95,6 +110,9 @@ interface LabState {
   toggleHidden: (uuid: string) => void;
   setAnimation: (name: string | null) => void;
   setAtlas: (path: string | null) => void;
+  setPaletteVariant: (id: string | null) => void;
+  setNormalized: (on: boolean) => void;
+  setHumanRef: (on: boolean) => void;
 
   savePreset: (name: string, withMaterials: boolean) => void;
   applyPreset: (name: string) => void;
@@ -135,6 +153,8 @@ export const useLab = create<LabState>()((set, get) => ({
   cameraRequest: { preset: START_IN_YARD ? 'iso' : 'fit', n: 0 },
 
   view: START_IN_YARD ? { ...VIEW_DEFAULTS, look: 'styled', grid: false } : { ...VIEW_DEFAULTS },
+  normalized: true,
+  humanRef: true,
   ...MODEL_EDIT_DEFAULTS,
   presets: loadPresets(),
 
@@ -195,6 +215,11 @@ export const useLab = create<LabState>()((set, get) => ({
   toggleHidden: (uuid) => set((s) => ({ hidden: { ...s.hidden, [uuid]: !s.hidden[uuid] } })),
   setAnimation: (animation) => set({ animation }),
   setAtlas: (atlas) => set({ atlas }),
+  // A derived atlas only exists in the styled look, so picking one switches to it.
+  setPaletteVariant: (paletteVariant) =>
+    set((s) => ({ paletteVariant, view: paletteVariant === 'original' ? s.view : { ...s.view, look: 'styled' } })),
+  setNormalized: (normalized) => set((s) => ({ normalized, cameraRequest: { preset: 'fit', n: s.cameraRequest.n + 1 } })),
+  setHumanRef: (humanRef) => set({ humanRef }),
 
   savePreset: (name, withMaterials) => {
     const { loaded, overrides, view, cameraMode, selectedId, presets } = get();
@@ -238,6 +263,8 @@ export const useLab = create<LabState>()((set, get) => ({
       ...MODEL_EDIT_DEFAULTS,
       overrides: {},
       hidden: {},
+      normalized: true,
+      humanRef: true,
       view: { ...VIEW_DEFAULTS },
       cameraMode: 'perspective',
       cameraRequest: { preset: 'fit', n: s.cameraRequest.n + 1 },

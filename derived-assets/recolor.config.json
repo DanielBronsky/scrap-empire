@@ -1,0 +1,323 @@
+{
+  "$comment": "Deterministic recolor of Kenney palette atlases (CC0, human-made). Originals in asset-library/ are never modified. Run: npm run atlases. Cells are addressed as r<row>c<col> on the atlas grid. mode 'tint' keeps the source luminance per pixel (hue/saturation from the target); mode 'replace' maps the brightest pixel of the cell to the target and keeps the cell's relative shading; target 'neutral' removes saturation (keeps luminance). Cells not listed stay byte-identical. A variant may list cells in 'overrideKeep' to recolor a kept cell deliberately (documented side effects).",
+  "palette": {
+    "yellow": "#F4B334",
+    "orange": "#E67B35",
+    "graphite": "#39454E",
+    "steel": "#A4B1BA",
+    "concrete": "#C3B39B",
+    "asphalt": "#68717A",
+    "rust": "#A26945",
+    "vegetation": "#799653",
+    "neutral": "#FFFFFF"
+  },
+  "atlases": [
+    {
+      "library": "factory-kit",
+      "source": "asset-library/kenney_factory-kit_3.0/Models/GLB format/Textures/colormap.png",
+      "models": "asset-library/kenney_factory-kit_3.0/Models/GLB format",
+      "grid": [
+        16,
+        4
+      ],
+      "common": {
+        "r3c0": {
+          "to": "steel",
+          "mode": "tint",
+          "why": "window frames, glass pipe frames"
+        },
+        "r3c1": {
+          "to": "steel",
+          "mode": "tint",
+          "why": "main structural grey of most equipment (116 models)"
+        },
+        "r3c3": {
+          "to": "graphite",
+          "mode": "tint",
+          "why": "catwalks, hoppers, pipes (dark structure)"
+        },
+        "r3c4": {
+          "to": "asphalt",
+          "mode": "tint",
+          "why": "floors, structure walls"
+        },
+        "r3c5": {
+          "to": "steel",
+          "mode": "tint",
+          "why": "light structural parts, cogs, catwalk rails"
+        },
+        "r3c7": {
+          "to": "graphite",
+          "mode": "tint",
+          "why": "conveyor belts"
+        },
+        "r3c12": {
+          "to": "yellow",
+          "mode": "replace",
+          "why": "catwalk/indicator accents"
+        },
+        "r3c13": {
+          "to": "yellow",
+          "mode": "replace",
+          "why": "safety stripes, arrows, crane lift accents"
+        },
+        "r2c9": {
+          "to": "neutral",
+          "mode": "tint",
+          "why": "white→lavender trim (doors, windows, cones)"
+        }
+      },
+      "variants": {
+        "scrap-yellow": {
+          "label": "Scrap · machinery yellow",
+          "cells": {
+            "r3c9": {
+              "to": "yellow",
+              "mode": "replace",
+              "why": "machine/hopper/piston body paint"
+            },
+            "r3c11": {
+              "to": "orange",
+              "mode": "replace",
+              "why": "secondary body paint (hopper, fortified machine, scanner)"
+            }
+          }
+        },
+        "scrap-orange": {
+          "label": "Scrap · machinery orange",
+          "cells": {
+            "r3c9": {
+              "to": "orange",
+              "mode": "replace",
+              "why": "machine/hopper/piston body paint"
+            },
+            "r3c11": {
+              "to": "yellow",
+              "mode": "replace",
+              "why": "secondary body paint"
+            }
+          }
+        },
+        "scrap-steel": {
+          "label": "Scrap · neutral steel",
+          "cells": {
+            "r3c9": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "body paint → unpainted steel (structural / passive equipment)"
+            },
+            "r3c11": {
+              "to": "graphite",
+              "mode": "tint",
+              "why": "secondary body paint → graphite"
+            }
+          }
+        }
+      }
+    },
+    {
+      "library": "city-kit-industrial",
+      "source": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format/Textures/colormap.png",
+      "models": "asset-library/kenney_city-kit-industrial_2.0/Models/GLB format",
+      "grid": [
+        16,
+        4
+      ],
+      "common": {
+        "r2c11": {
+          "to": "graphite",
+          "mode": "tint",
+          "why": "dark roofs / trims"
+        },
+        "r2c13": {
+          "to": "steel",
+          "mode": "tint",
+          "why": "tanks, chimney, container frames"
+        },
+        "r2c15": {
+          "to": "neutral",
+          "mode": "tint",
+          "why": "white→lavender trims"
+        },
+        "r3c15": {
+          "to": "neutral",
+          "mode": "tint",
+          "why": "windmill white"
+        },
+        "r1c11": {
+          "to": "yellow",
+          "mode": "replace",
+          "why": "yellow/orange accents"
+        }
+      },
+      "keep": {
+        "r3c9": "windows (light blue glass) — not recolored",
+        "r3c11": "solar panel cells — not recolored",
+        "r1c9": "shipping-container-c green",
+        "r1c15": "shipping-container-a red",
+        "r1c1": "doors / brick",
+        "r3c3": "green trims",
+        "r3c13": "shared by solar panels and shipping-container-b — kept blue in the building variants; recolored only in the container variants"
+      },
+      "variants": {
+        "scrap-steel": {
+          "label": "Scrap · steel sheds",
+          "cells": {
+            "r2c9": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "main wall cladding"
+            }
+          }
+        },
+        "scrap-concrete": {
+          "label": "Scrap · concrete walls",
+          "cells": {
+            "r2c9": {
+              "to": "concrete",
+              "mode": "tint",
+              "why": "main wall cladding"
+            }
+          }
+        },
+        "scrap-container-grey": {
+          "label": "Scrap · containers grey",
+          "cells": {
+            "r2c9": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "main wall cladding"
+            },
+            "r3c13": {
+              "to": "asphalt",
+              "mode": "replace",
+              "why": "shipping-container-b blue paint → grey (also changes solar panels: do not use this variant on them)"
+            }
+          },
+          "overrideKeep": [
+            "r3c13"
+          ]
+        },
+        "scrap-container-rust": {
+          "label": "Scrap · containers rust",
+          "cells": {
+            "r2c9": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "main wall cladding"
+            },
+            "r3c13": {
+              "to": "rust",
+              "mode": "replace",
+              "why": "shipping-container-b blue paint → rust (also changes solar panels: do not use this variant on them)"
+            }
+          },
+          "overrideKeep": [
+            "r3c13"
+          ]
+        }
+      }
+    },
+    {
+      "library": "car-kit",
+      "source": "asset-library/kenney_car-kit/Models/GLB format/Textures/colormap.png",
+      "models": "asset-library/kenney_car-kit/Models/GLB format",
+      "grid": [
+        16,
+        4
+      ],
+      "common": {},
+      "keep": {
+        "r1c7,r1c9,r1c13,r1c15,r3c3,r3c5,r3c7,…": "body paints — vehicle color variety preserved",
+        "r3c1": "windows (glass)"
+      },
+      "variants": {
+        "scrap-neutral": {
+          "label": "Scrap · neutral metal parts",
+          "cells": {
+            "r2c5": {
+              "to": "graphite",
+              "mode": "tint",
+              "why": "tyres, interior, dark trim (near-neutral already)"
+            },
+            "r2c7": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "lavender-grey bumpers, axles, bolts"
+            },
+            "r2c11": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "light lavender trim, rims"
+            },
+            "r2c13": {
+              "to": "neutral",
+              "mode": "tint",
+              "why": "white→lavender trim"
+            }
+          }
+        }
+      }
+    },
+    {
+      "library": "building-kit",
+      "source": "asset-library/kenney_building-kit/Models/GLB format/Textures/colormap.png",
+      "models": "asset-library/kenney_building-kit/Models/GLB format",
+      "grid": [
+        16,
+        4
+      ],
+      "common": {},
+      "keep": {
+        "r0c0,r0c15,r3c0,r3c15": "glass material cells — not recolored"
+      },
+      "variants": {
+        "scrap-neutral": {
+          "label": "Scrap · neutral walls",
+          "cells": {
+            "r3c4": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "corner columns"
+            },
+            "r3c5": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "walls, plating"
+            },
+            "r3c6": {
+              "to": "graphite",
+              "mode": "tint",
+              "why": "gutters, column bases"
+            },
+            "r3c7": {
+              "to": "graphite",
+              "mode": "tint",
+              "why": "columns, doors, roofs"
+            },
+            "r3c8": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "gutters"
+            },
+            "r3c9": {
+              "to": "steel",
+              "mode": "tint",
+              "why": "borders, barricades (light lavender)"
+            },
+            "r3c10": {
+              "to": "neutral",
+              "mode": "tint",
+              "why": "white"
+            },
+            "r3c11": {
+              "to": "neutral",
+              "mode": "tint",
+              "why": "white→lavender floors/columns"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -55,7 +55,4 @@ export const manifest = raw as unknown as Manifest;
 export const libraryById = new Map(manifest.libraries.map((l) => [l.id, l]));
 export const modelById = new Map(manifest.models.map((m) => [m.id, m]));
 
-/** Project-relative path → URL served by Vite (dev: project root, prod: copied into dist). */
-export function assetUrl(p: string): string {
-  return import.meta.env.BASE_URL + p.split('/').map(encodeURIComponent).join('/');
-}
+export { assetUrl } from '../assets/assetUrl';

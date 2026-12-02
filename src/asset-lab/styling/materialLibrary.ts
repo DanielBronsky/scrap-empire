@@ -39,7 +39,7 @@ export const MATERIAL_LIBRARY = {
   light: { color: null, roughness: 0.3, metalness: 0, emissive: 0.45 },
   /** Kenney-style shared palette atlas: tune the surface only, the texture keeps the colors. */
   atlasMatte: { color: null, roughness: 0.68, metalness: 0.08 },
-  atlasSemiGloss: { color: null, roughness: 0.45, metalness: 0.18 },
+  atlasSemiGloss: { color: null, roughness: 0.48, metalness: 0.15 },
 } satisfies Record<string, MaterialRecipe>;
 
 export type RecipeName = keyof typeof MATERIAL_LIBRARY;
@@ -57,7 +57,8 @@ export function chooseRecipe(m: THREE.Material, libraryId: string): RecipeName {
 
   if (/glass|window/.test(name)) return 'glass';
   if (/lights?$/.test(name)) return 'light'; // Headlights, TailLights… (not "LightBlue")
-  if (hasMap) return /specular/.test(name) ? 'atlasSemiGloss' : 'atlasMatte';
+  // Painted machinery and vehicles: slightly glossy; buildings/structures: matte.
+  if (hasMap) return /specular/.test(name) || libraryId === 'factory-kit' || libraryId === 'car-kit' ? 'atlasSemiGloss' : 'atlasMatte';
   if (/yellow/.test(name)) return 'industrialYellow';
   if (/orange/.test(name)) return 'industrialOrange';
   if (/black/.test(name)) return 'rubber';

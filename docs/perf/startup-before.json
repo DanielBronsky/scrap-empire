@@ -1,0 +1,220 @@
+{
+ "label": "before",
+ "date": "2026-12-02",
+ "conditions": {
+  "build": "production (npm run game:build → dist-game/), local static server in this script",
+  "httpCompression": "gzip level 6 for html/js/css/json; binary assets uncompressed",
+  "cache": "html no-cache, other files max-age=3600; cold = cleared cache + storage, warm = after one priming load",
+  "fast": "no throttling",
+  "slow": "1.6 Mbit/s down, 750 kbit/s up, RTT 150 ms (CDP), CPU ×4",
+  "viewport": "390×844 CSS px, DPR 1, desktop UA",
+  "runs": 3,
+  "statistic": "median",
+  "renderer": "headless Chrome + SwiftShader (CPU) — not a real mobile GPU"
+ },
+ "build": {
+  "totalKb": 3061,
+  "files": 40,
+  "js": [
+   {
+    "file": "game-DpdlFfzt.js",
+    "kb": 1287,
+    "gzipKb": 357
+   }
+  ]
+ },
+ "scenarios": {
+  "fast-cold": {
+   "median": {
+    "fcp": 92,
+    "firstFrame": 223,
+    "controls": 293,
+    "reqs": 43,
+    "kb": 2133,
+    "allReqs": 43,
+    "allKb": 2133,
+    "colormapFetches": 13,
+    "marks": {}
+   },
+   "runs": [
+    {
+     "fcp": 924,
+     "firstFrame": 973,
+     "controls": 2945,
+     "reqs": 43,
+     "kb": 2133,
+     "allReqs": 43,
+     "allKb": 2133,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 92,
+     "firstFrame": 219,
+     "controls": 290,
+     "reqs": 43,
+     "kb": 2133,
+     "allReqs": 43,
+     "allKb": 2133,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 76,
+     "firstFrame": 223,
+     "controls": 293,
+     "reqs": 43,
+     "kb": 2133,
+     "allReqs": 43,
+     "allKb": 2133,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    }
+   ]
+  },
+  "fast-warm": {
+   "median": {
+    "fcp": 56,
+    "firstFrame": 200,
+    "controls": 268,
+    "reqs": 43,
+    "kb": 1,
+    "allReqs": 43,
+    "allKb": 1,
+    "colormapFetches": 13,
+    "marks": {}
+   },
+   "runs": [
+    {
+     "fcp": 60,
+     "firstFrame": 207,
+     "controls": 277,
+     "reqs": 43,
+     "kb": 1,
+     "allReqs": 43,
+     "allKb": 1,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 52,
+     "firstFrame": 200,
+     "controls": 268,
+     "reqs": 43,
+     "kb": 1,
+     "allReqs": 43,
+     "allKb": 1,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 56,
+     "firstFrame": 192,
+     "controls": 260,
+     "reqs": 43,
+     "kb": 1,
+     "allReqs": 43,
+     "allKb": 1,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    }
+   ]
+  },
+  "slow-cold": {
+   "median": {
+    "fcp": 2280,
+    "firstFrame": 11804,
+    "controls": 11916,
+    "reqs": 43,
+    "kb": 2133,
+    "allReqs": 43,
+    "allKb": 2133,
+    "colormapFetches": 13,
+    "marks": {}
+   },
+   "runs": [
+    {
+     "fcp": 2280,
+     "firstFrame": 11798,
+     "controls": 11907,
+     "reqs": 43,
+     "kb": 2133,
+     "allReqs": 43,
+     "allKb": 2133,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 2280,
+     "firstFrame": 11812,
+     "controls": 11925,
+     "reqs": 43,
+     "kb": 2133,
+     "allReqs": 43,
+     "allKb": 2133,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 2276,
+     "firstFrame": 11804,
+     "controls": 11916,
+     "reqs": 43,
+     "kb": 2133,
+     "allReqs": 43,
+     "allKb": 2133,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    }
+   ]
+  },
+  "slow-warm": {
+   "median": {
+    "fcp": 324,
+    "firstFrame": 669,
+    "controls": 809,
+    "reqs": 43,
+    "kb": 1,
+    "allReqs": 43,
+    "allKb": 1,
+    "colormapFetches": 13,
+    "marks": {}
+   },
+   "runs": [
+    {
+     "fcp": 324,
+     "firstFrame": 654,
+     "controls": 771,
+     "reqs": 43,
+     "kb": 1,
+     "allReqs": 43,
+     "allKb": 1,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 324,
+     "firstFrame": 712,
+     "controls": 851,
+     "reqs": 43,
+     "kb": 1,
+     "allReqs": 43,
+     "allKb": 1,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    },
+    {
+     "fcp": 308,
+     "firstFrame": 669,
+     "controls": 809,
+     "reqs": 43,
+     "kb": 1,
+     "allReqs": 43,
+     "allKb": 1,
+     "colormapFetches": 13,
+     "dupUrls": 10
+    }
+   ]
+  }
+ }
+}

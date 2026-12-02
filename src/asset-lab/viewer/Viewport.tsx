@@ -5,10 +5,12 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { modelById } from '../manifest';
 import { useLab, type CameraPreset } from '../store';
-import { YARD_RADIUS } from '../yard/yardLayout';
+import { YARD_FRAME, YARD_RADIUS } from '../yard/yardLayout';
+import { setDevThree } from '../devHooks';
 import { YardScene } from '../yard/YardScene';
 import { LIGHTING_PRESETS } from './lighting';
 import { ModelStage } from './ModelStage';
+import { frameBox, type FrameTarget } from './frameBox';
 
 const FOV = 40;
 const PRESET_DIRS: Record<Exclude<CameraPreset, 'fit'>, THREE.Vector3> = {
@@ -18,19 +20,21 @@ const PRESET_DIRS: Record<Exclude<CameraPreset, 'fit'>, THREE.Vector3> = {
   top: new THREE.Vector3(0, 1, 0.0001).normalize(),
 };
 /** The subset of OrbitControls the rig needs (drei registers it via makeDefault). */
-interface OrbitLike extends THREE.EventDispatcher<{ change: object }> {
-  target: THREE.Vector3;
-  update(): void;
-}
+interface OrbitLike extends THREE.EventDispatcher<{ change: object }>, FrameTarget {}
 
 const DEFAULT_DIR = new THREE.Vector3(1.2, 0.9, 1.6).normalize();
 
-/** Effective scene size: the demo yard, or the model after user scale. */
+/** Source units → displayed units: metadata normalization (if on) × preview multiplier. */
+function useDisplayScale() {
+  return useLab((s) => (s.normalized && s.loaded ? s.loaded.normalization.scale : 1) * s.scale);
+}
+
+/** Effective scene size: the demo yard, or the model after normalization + user scale. */
 function useModelRadius() {
   const radius = useLab((s) => s.loaded?.radius ?? 1);
-  const scale = useLab((s) => s.scale);
+  const k = useDisplayScale();
   const yard = useLab((s) => s.mode === 'yard');
-  return yard ? YARD_RADIUS : radius * scale;
+  return yard ? YARD_RADIUS : radius * k;
 }
 
 /** Positions the active camera for presets, camera-type switches and newly loaded models. */
@@ -39,7 +43,9 @@ function CameraRig() {
   const size = useThree((s) => s.size);
   const controls = useThree((s) => s.controls) as unknown as OrbitLike | null;
   const request = useLab((s) => s.cameraRequest);
-  const sizeY = useLab((s) => (s.mode === 'yard' ? 2 : (s.loaded?.size[1] ?? 1) * s.scale));
+  const yard = useLab((s) => s.mode === 'yard');
+  const k = useDisplayScale();
+  const sizeY = useLab((s) => s.loaded?.size[1] ?? 1) * k;
   const radius = useModelRadius();
   const lastDir = useRef(DEFAULT_DIR.clone());
   const handled = useRef(-1);
@@ -48,6 +54,11 @@ function CameraRig() {
     if (!controls) return;
     const isNewRequest = handled.current !== request.n;
     handled.current = request.n;
+    // The demo yard is a fixed game view: same framing on every entry, independent of navigation.
+    if (yard && (camera as THREE.OrthographicCamera).isOrthographicCamera) {
+      frameBox(camera as THREE.OrthographicCamera, controls, YARD_FRAME, PRESET_DIRS.iso, size.width, size.height);
+      return;
+    }
 
     let dir: THREE.Vector3;
     if (isNewRequest && request.preset !== 'fit') dir = PRESET_DIRS[request.preset].clone();
@@ -73,6 +84,12 @@ function CameraRig() {
     controls.update();
     // Intentionally re-run only on explicit triggers (camera swap, controls ready, new request).
   }, [camera, controls, request.n]);
+
+  // Yard: re-fit after the canvas is resized so the whole yard stays visible (resets pan/zoom).
+  useEffect(() => {
+    if (!controls || !yard || !(camera as THREE.OrthographicCamera).isOrthographicCamera || !size.width) return;
+    frameBox(camera as THREE.OrthographicCamera, controls, YARD_FRAME, PRESET_DIRS.iso, size.width, size.height);
+  }, [camera, controls, yard, size.width, size.height]);
 
   // Track the user's orbit direction so switching cameras keeps the view.
   useEffect(() => {
@@ -103,10 +120,14 @@ function StudioEnvironment() {
       pmrem.dispose();
     };
   }, [gl, scene]);
-  // Dev-only hook for automated checks (renderer.info.memory after model switches).
+  // Dev-only hooks for automated checks (scripts/verify-lab.mjs).
+  const camera = useThree((s) => s.camera);
+  const controls = useThree((s) => s.controls) as unknown as OrbitLike | null;
   useEffect(() => {
-    if (import.meta.env.DEV) (window as unknown as { __gl?: THREE.WebGLRenderer }).__gl = gl;
-  }, [gl]);
+    if (!import.meta.env.DEV) return;
+    setDevThree({ gl, scene, camera, controls });
+    return () => setDevThree(null);
+  }, [gl, scene, camera, controls]);
   useEffect(() => {
     const p = LIGHTING_PRESETS[lighting];
     scene.environmentIntensity = p.environment * envLight;

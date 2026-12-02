@@ -1,0 +1,7 @@
+# Sidecar written by Scrap Empire team (not part of the original download).
+Name: Red Sand (texture) · Poly Haven asset id: red_sand
+Author: Rohit Seervi (API "authors": All; "donated": true) · Published: 2023-10-26 (API date_published)
+License: CC0 1.0 — https://polyhaven.com/license (no license file is distributed with Poly Haven files)
+Source: https://polyhaven.com/a/red_sand · Files via https://api.polyhaven.com/files/red_sand (dl.polyhaven.org), files_hash c78965feee79ff1b01357624ea61d9058a43892e
+Downloaded: 2026-12-01 · 1K JPG: diff, rough, nor_gl (OpenGL normal). MD5 matched API values.
+Authorship evidence: polyhaven.com/faq — "All of our assets are made by humans … we do not use any generative AI"; textures made with photogrammetry/photometric stereo, not procedurally. Captures: docs/provenance/2026-12-01_polyhaven_*.

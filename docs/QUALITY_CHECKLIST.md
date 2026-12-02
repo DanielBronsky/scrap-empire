@@ -2,6 +2,8 @@
 
 Testing from early development: unit, integration, browser tests as appropriate. No test framework is installed yet — choose one only after inspecting deps and getting approval.
 
+**Current checks (Phase 1.1):** `npm run verify` = scale metadata over all models, derived atlases, `asset-library/` untouched, typecheck, headless-Chrome lab checks (GLB/FBX load, switching + GPU disposal, Original/Styled + C key, palette variants, normalization, yard build, deterministic camera: tab vs URL vs reload vs resize, key objects in view, console clean), production build. `--quick` = browser only, `--shots` = review screenshots → `artifacts/visual-review/phase-1.1/` (git-ignored). Script: `scripts/verify-lab.mjs` + `scripts/verify/cdp.mjs` (needs local Chrome; `CHROME_PATH` overrides). SwiftShader rendering — says nothing about real GPU/mobile performance.
+
 ## Test priorities
 - **Economy:** purchases, sales, consumption, production, inventory limits, invalid + duplicate transactions, balance consistency.
 - **Save:** normal save/load, refresh, corrupted/missing/interrupted saves, migrations, storage unavailable, backup recovery, no duplicate rewards after restore.
