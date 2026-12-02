@@ -55,6 +55,11 @@ const g = (expr) => page.eval(`window.__game.${expr}`);
 const state = () => g('state()');
 const until = (expr, what, ms = 45000) => waitFor(() => page.eval(`(() => { const G = window.__game; const s = G?.state?.(); return ${expr}; })()`), ms, what);
 const idle = (what) => until('G.busy() === false', what);
+/** Task 014: deferred decor placed and two frames rendered after it (its first frame compiles new shaders). */
+const decorSettled = async (what) => {
+  await until("G.startup().decor !== 'pending'", what, 60000);
+  await page.eval('new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))');
+};
 
 async function mouseAt([x, y]) {
   for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased'])
@@ -328,6 +333,7 @@ try {
   const lookOld = await g('look()');
   const saveClassic = await savedState();
   await page.goto(server.base);
+  await decorSettled('deferred decor loaded');
   check(
     'visual preset: desert by default with decor, ?look=classic = Phase 2.0 look, saved game state unchanged',
     lookNew.preset === 'desert' && lookNew.decor > 0 && lookOld.preset === 'classic' && lookOld.decor === 0 && saveBefore === saveClassic,
@@ -368,6 +374,7 @@ try {
       await page.resize(vw, vh);
       await page.eval('localStorage.clear()');
       await page.reload();
+      await decorSettled('decor loaded (task 013 views)'); // shots show the full yard
       const tag = `${name} ${vw}×${vh} (${input})`;
       const problems = [];
       const expect = (ok, what) => ok || problems.push(what);
@@ -469,6 +476,112 @@ try {
     saved,
   });
 
+  // ---------- Task 014: static loader, critical tier, deferred decor, readiness marks ----------
+  const html = await (await fetch(server.base)).text();
+  check('task 014: static loader is in the HTML, before the game script', html.indexOf('id="boot"') > 0 && html.indexOf('id="boot"') < html.indexOf('src/game/main.tsx') && !/%/.test(html.match(/<div id="boot"[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? '%'));
+  await page.send('Network.enable');
+  expectedProblems.push(/ERR_BLOCKED_BY_CLIENT/);
+  const navigate = async (url = server.base) => {
+    await page.send('Page.navigate', { url });
+    await sleep(300);
+  };
+  const bootState = () => page.eval(`(() => { const b = document.getElementById('boot'); return b ? { failed: b.classList.contains('failed'), text: b.innerText, retry: !!b.querySelector('button') && getComputedStyle(b.querySelector('button')).display !== 'none', visible: getComputedStyle(b).display !== 'none' } : null; })()`);
+  const retryClick = async () => {
+    const r = await page.eval(`(() => { const r = document.querySelector('#boot button').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await mouseAt(r);
+    await sleep(300);
+    await waitFor(() => page.eval('!!window.__game?.ready'), 60000, 'game after retry');
+  };
+
+  // game script fails to download → loader switches to error + retry; retry loads the game
+  await page.send('Network.setBlockedURLs', { urls: ['*src/game/main.tsx*'] });
+  await navigate();
+  const scriptFail = await waitFor(async () => { const b = await bootState(); return b?.failed && b; }, 20000, 'loader error state (script)');
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  await retryClick();
+  check('task 014: game script failure → loader error with retry; retry starts the game', scriptFail.retry && /Не удалось загрузить игру/.test(scriptFail.text) && (await bootState()) === null, scriptFail.text);
+
+  // critical model fails → loading_failed, error + retry (no endless spinner); retry works
+  await page.send('Network.setBlockedURLs', { urls: ['*sedan.glb*'] });
+  await navigate();
+  const critFail = await waitFor(async () => { const b = await bootState(); return b?.failed && b; }, 30000, 'loader error state (critical model)');
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  await retryClick();
+  const failEv = await page.eval(`JSON.parse(localStorage.getItem('scrap-empire.analytics.v1') || '[]').filter((e) => e.name === 'loading_failed').length`);
+  check('task 014: critical model failure → loading_failed + error/retry; retry starts the game', critFail.retry && /Не удалось загрузить двор/.test(critFail.text) && failEv >= 1 && (await bootState()) === null, critFail.text);
+
+  // save restore with the car model held back: taps on the loader are not gameplay; restored stage playable before decor
+  await page.eval('localStorage.clear()');
+  await page.reload();
+  await g(`perform({ kind: 'receive' })`);
+  await until("s.car?.stage === 'parked'", 'car parked (014)');
+  await g(`perform({ kind: 'wheel', wheel: 'wheel-front-left' })`);
+  await g(`perform({ kind: 'wheel', wheel: 'wheel-back-left' })`);
+  await idle('two wheels off (014)');
+  const savedChecksum = await savedState();
+  const held = [];
+  let release = false;
+  const offPause = page.on('Fetch.requestPaused', (p) => (release ? page.send('Fetch.continueRequest', { requestId: p.requestId }).catch(() => {}) : held.push(p)));
+  await page.send('Fetch.enable', { patterns: ['*sedan.glb*', '*nature-kit*', '*van.glb*'].map((urlPattern) => ({ urlPattern, requestStage: 'Request' })) });
+  await navigate();
+  await waitFor(() => held.some((p) => /sedan\.glb/.test(p.request.url)), 30000, 'car model request held');
+  const loaderShown = await bootState();
+  await mouseAt([W / 2, H / 2]); // tap on the loader
+  await sleep(300);
+  const preReady = { game: await page.eval('!!window.__game') };
+  for (const p of held.splice(0).filter((p) => /sedan\.glb/.test(p.request.url))) await page.send('Fetch.continueRequest', { requestId: p.requestId });
+  // decor requests stay held: the game must become ready without them
+  await waitFor(() => page.eval('!!window.__game?.ready'), 60000, 'ready with decor held');
+  const st = await g('startup()');
+  s = await state();
+  const ev = (await g('events()')).map((e) => ({ n: e.name, p: e.props }));
+  const fi = ev.find((e) => e.n === 'first_interaction');
+  check('task 014: loader visible while critical assets load; a tap on it is not a gameplay action', loaderShown?.visible && !loaderShown.failed && !preReady.game && fi?.p.scene_ready === false && !ev.some((e) => e.n === 'first_gameplay_action'), { loaderShown, fi: fi?.p });
+  const order = st.bootMs <= st.criticalMs && st.criticalMs <= st.firstFrameMs && st.firstFrameMs <= st.controlsMs;
+  check(
+    'task 014: controls ready before decor; marks boot ≤ critical ≤ first frame ≤ controls; loader gone',
+    st.decor === 'pending' && order && ['boot', 'critical', 'first-frame', 'controls'].every((m) => st.marks.includes(m)) && (await bootState()) === null && ev.some((e) => e.n === 'initial_assets_loaded') && ev.some((e) => e.n === 'scene_ready'),
+    st,
+  );
+  const restored = s.car?.stage === 'parked' && s.car.wheelsRemoved.length === 2 && (await savedState()) === savedChecksum;
+  const targets = await g('wheelTargets()');
+  const free = targets.find((t) => !s.car.wheelsRemoved.includes(t.wheel));
+  check('task 014: save restored before decor: same stage, car on screen, wheel targets ready', restored && free && inViewport([free.x, free.y], W, H), { stage: s.car?.stage, removed: s.car?.wheelsRemoved, free });
+  await mouseAt([free.x, free.y]);
+  await until('s.car.wheelsRemoved.length === 3', 'wheel removed with decor pending');
+  const ev2 = (await g('events()')).filter((e) => e.name === 'first_gameplay_action');
+  const st2 = await g('startup()');
+  check('task 014: first_gameplay_action once, from a real accepted command after scene_ready', ev2.length === 1 && ev2[0].props.action === 'wheel' && st2.firstActionMs >= st2.controlsMs && st2.decor === 'pending', ev2.map((e) => e.props));
+  // portrait while decor is still loading, then release it
+  await page.resize(390, 844);
+  await sleep(300);
+  release = true;
+  for (const p of held.splice(0)) await page.send('Fetch.continueRequest', { requestId: p.requestId });
+  await until("G.startup().decor === 'ready'", 'decor after release');
+  await page.send('Fetch.disable');
+  offPause();
+  const probe2 = await g('decorProbe()');
+  s = await state();
+  const ptsP = (await g('wheelTargets()')).filter((t) => !s.car.wheelsRemoved.includes(t.wheel)).map((t) => [t.x, t.y]);
+  check('task 014: late decor in portrait: full yard, inert, state untouched, last wheel target on screen', probe2.probed >= 30 && probe2.hitDecor === 0 && s.car.wheelsRemoved.length === 3 && ptsP.length === 1 && ptsP.every((p) => inViewport(p, 390, 844)) && (await g('startup()')).decorFailed.length === 0, { probe2, ptsP });
+  await page.resize(W, H);
+  await sleep(300);
+
+  // decor models fail → game unaffected, failures reported, no error events
+  await page.send('Network.setBlockedURLs', { urls: ['*suv.glb*', '*stone_largeD*'] });
+  await page.reload();
+  await decorSettled('decor with failures');
+  const st3 = await g('startup()');
+  const ev3 = (await g('events()')).map((e) => e.name);
+  const okRecv = await page.eval(`(() => { const G = window.__game, s = G.state(); const w = ['wheel-front-left', 'wheel-front-right', 'wheel-back-left', 'wheel-back-right'].find((x) => !s.car.wheelsRemoved.includes(x)); return G.perform({ kind: 'wheel', wheel: w }); })()`);
+  const probe3 = await g('decorProbe()');
+  await page.send('Network.setBlockedURLs', { urls: [] });
+  check(
+    'task 014: failed decor models are skipped (no error, game playable, rest of the yard placed)',
+    st3.decorFailed.includes('carSuv') && st3.decorFailed.includes('stoneLargeD') && !ev3.includes('loading_failed') && !ev3.includes('game_error') && ev3.includes('decor_loaded') && probe3.probed >= 25 && probe3.hitDecor === 0 && okRecv === true,
+    { failed: st3.decorFailed, probed: probe3.probed, okRecv, unexpected: (await g('events()')).filter((e) => ['loading_failed', 'game_error'].includes(e.name)).map((e) => [e.name, e.props, e.session]), sess: await page.eval('window.__game.events().at(-1)?.session'), decorEvent: ev3.includes('decor_loaded') },
+  );
+
   const ours = page.problems.filter((p) => !IGNORED_CONSOLE.test(p) && !expectedProblems.some((r) => r.test(p)));
   check('console clean (except the injected test error)', !ours.length, ours.slice(0, 5).join(' | '));
 } catch (e) {
@@ -483,6 +596,13 @@ if (!QUICK) {
   check('production build (npm run game:build)', ok, ok ? (out.match(/copied \d+ files \([^)]+\)/) ?? [''])[0] : out.slice(-400));
   if (ok) {
     const js = fs.readdirSync('dist-game/assets').filter((f) => f.endsWith('.js')).map((f) => fs.readFileSync(path.join('dist-game/assets', f), 'utf8')).join('');
+    const built = fs.readFileSync('dist-game/game.html', 'utf8');
+    const preloads = [...built.matchAll(/<link rel="preload"[^>]*href="([^"]+)"/g)].map((m) => decodeURIComponent(m[1]));
+    check(
+      'task 014: built HTML has the static loader and preloads only critical files (all shipped, no decor, no normal map)',
+      built.includes('id="boot"') && preloads.length > 0 && preloads.every((p) => fs.existsSync(path.join('dist-game', p))) && preloads.some((p) => p.endsWith('sedan.glb')) && !preloads.some((p) => /suv|stone_|_nor_/.test(p)),
+      `${preloads.length} preloads`,
+    );
     check('build excludes dev hooks and the asset manifest', !js.includes('__game') && !js.includes('preferredFormat'));
     const models = [];
     const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.(glb|fbx|obj)$/i.test(e.name) && models.push(e.name)));

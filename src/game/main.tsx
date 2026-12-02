@@ -2,10 +2,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { analytics, session } from './state/store';
 import { App } from './App';
+import { bootStarted, startup } from './startup';
 import './styles.css';
 
 const launched = performance.now();
-analytics.track('game_launched', { ua_mobile: /Mobi|Android/i.test(navigator.userAgent) });
+analytics.track('game_launched', { ua_mobile: /Mobi|Android/i.test(navigator.userAgent), ms: bootStarted() });
 session.start();
 
 // Errors are reported, never rethrown into gameplay.
@@ -19,7 +20,8 @@ window.addEventListener(
     session.interaction();
     if (first) {
       first = false;
-      analytics.track('first_interaction', { ms_since_launch: Math.round(performance.now() - launched) });
+      // scene_ready=false: the tap hit the loader, not the game (Task 014)
+      analytics.track('first_interaction', { ms_since_launch: Math.round(performance.now() - launched), scene_ready: startup.controlsMs !== null });
     }
   },
   { capture: true, passive: true },

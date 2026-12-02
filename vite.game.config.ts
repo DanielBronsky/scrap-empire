@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import gameAssets from './src/game/gameAssets.json';
 import derivedTextures from './derived-assets/textures.json';
+import { CRITICAL_DESERT } from './src/game/criticalAssets';
 
 /**
  * Phase 2.0 prototype — separate entry (`game.html`) and output (`dist-game/`), independent of the Asset Lab.
@@ -28,13 +29,7 @@ function gameAssetFiles(): Plugin {
         files.add(a.path);
         files.add(a.license);
         if (a.atlas) files.add(a.atlas);
-        if (a.format === 'glb') {
-          const buf = fs.readFileSync(path.join(root, a.path));
-          const json = JSON.parse(buf.toString('utf8', 20, 20 + buf.readUInt32LE(12)));
-          for (const ref of [...(json.images ?? []), ...(json.buffers ?? [])]) {
-            if (ref.uri && !ref.uri.startsWith('data:')) files.add(path.posix.join(path.posix.dirname(a.path), decodeURI(ref.uri)));
-          }
-        }
+        if (a.format === 'glb') glbRefs(root, a.path).forEach((f) => files.add(f));
       }
       for (const t of derivedTextures.textures) {
         files.add(t.file);
@@ -48,6 +43,52 @@ function gameAssetFiles(): Plugin {
         bytes += fs.statSync(dst).size;
       }
       config.logger.info(`game assets: copied ${files.size} files (${(bytes / 1024).toFixed(0)} KB)`);
+    },
+  };
+}
+
+/** External images (and buffers) a GLB references, project-relative. */
+function glbRefs(root: string, p: string): string[] {
+  const buf = fs.readFileSync(path.join(root, p));
+  const json = JSON.parse(buf.toString('utf8', 20, 20 + buf.readUInt32LE(12)));
+  return [...(json.images ?? []), ...(json.buffers ?? [])]
+    .filter((ref: { uri?: string }) => ref.uri && !ref.uri.startsWith('data:'))
+    .map((ref: { uri: string }) => path.posix.join(path.posix.dirname(p), decodeURI(ref.uri)));
+}
+
+/**
+ * Task 014 (build only): <link rel="preload"> for the critical tier of the default (desert) look — its models, their
+ * pack atlases, derived atlases and the ground/rust textures — so they download while the JS bundle is still
+ * arriving instead of after it runs. `as`/`crossorigin` match how three requests them (FileLoader fetch for models,
+ * <img crossorigin=anonymous> for images), so the preloaded responses are reused, not fetched twice.
+ * `?look=classic` (comparison mode) needs a subset; the garage and desert textures are then unused bytes.
+ */
+function criticalPreload(): Plugin {
+  // pack atlases, derived atlases, sand colour + rust; models of CRITICAL_DESERT
+  let root = '';
+  return {
+    name: 'scrap-empire-critical-preload',
+    apply: 'build',
+    configResolved(c) {
+      root = c.root;
+    },
+    transformIndexHtml() {
+      const crit = new Set<string>(CRITICAL_DESERT);
+      const models: string[] = [];
+      const images = new Set<string>();
+      for (const a of gameAssets as { key: string; path: string; format: string; atlas: string | null }[]) {
+        if (!crit.has(a.key)) continue;
+        models.push(a.path);
+        if (a.atlas) images.add(a.atlas);
+        if (a.format === 'glb') glbRefs(root, a.path).forEach((f) => images.add(f));
+      }
+      // the sand normal map is deferred (scene/desert.ts loadSandNormal)
+      for (const t of derivedTextures.textures) if (!t.file.includes('_nor_')) images.add(t.file);
+      const href = (p: string) => './' + p.split('/').map(encodeURIComponent).join('/');
+      return [
+        ...models.map((p) => ({ tag: 'link', attrs: { rel: 'preload', as: 'fetch', crossorigin: 'anonymous', href: href(p) }, injectTo: 'head' as const })),
+        ...[...images].map((p) => ({ tag: 'link', attrs: { rel: 'preload', as: 'image', crossorigin: 'anonymous', href: href(p) }, injectTo: 'head' as const })),
+      ];
     },
   };
 }
@@ -66,7 +107,7 @@ function gameIndex(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), gameIndex(), gameAssetFiles()],
+  plugins: [react(), gameIndex(), gameAssetFiles(), criticalPreload()],
   publicDir: false,
   base: './',
   server: { port: 5174 },

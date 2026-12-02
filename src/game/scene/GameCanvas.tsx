@@ -20,11 +20,13 @@ export const cameraView: { focus: Focus | null; zoom: number; target: [number, n
  * (resize, rotation, iframe) snap to the new frame; focus changes between stages ease, and wait while a pointer
  * is down. Rendering only — game state, saves and running animations are untouched.
  */
-function Rig({ world }: { world: World }) {
+function Rig({ world, onReady }: { world: World; onReady?: (firstFrameMs: number) => void }) {
   const camera = useThree((s) => s.camera) as THREE.OrthographicCamera;
   const size = useThree((s) => s.size);
   const gl = useThree((s) => s.gl);
   const cur = useRef<{ view: View; w: number; h: number } | null>(null);
+  const firstFrame = useRef<number | null>(null);
+  const readyFired = useRef(false);
   useEffect(() => {
     world.renderer = gl;
     world.camera = camera;
@@ -32,6 +34,9 @@ function Rig({ world }: { world: World }) {
   useEffect(() => gesture.install(), []);
   useFrame((_, dt) => {
     dt = Math.min(dt, 0.1);
+    // Task 014: the render pass runs right after these callbacks in the same task, so a microtask queued here
+    // runs after the frame was drawn. Controls ready = a framed frame drawn while the picker is bound.
+    if (firstFrame.current === null) queueMicrotask(() => (firstFrame.current ??= performance.now()));
     world.update(dt);
     const { width: w, height: h } = size;
     if (!w || !h) return;
@@ -54,6 +59,10 @@ function Rig({ world }: { world: World }) {
     const v = cur.current!.view;
     applyView(camera, v);
     Object.assign(cameraView, { focus: want.focus, zoom: v.zoom, target: v.target.toArray(), moving });
+    if (!readyFired.current && world.inputBound && onReady) {
+      readyFired.current = true;
+      queueMicrotask(() => onReady(firstFrame.current ?? performance.now()));
+    }
   }, -1); // before the default render pass
   return null;
 }
@@ -151,9 +160,11 @@ function Picker({ world, onAction }: { world: World; onAction: (a: Actionable) =
     el.addEventListener('pointerdown', down);
     el.addEventListener('pointermove', move);
     el.addEventListener('pointerleave', leave);
+    world.inputBound = true;
     const uninspect = import.meta.env.DEV ? installDevInspector(world, el, camera) : null;
     return () => {
       uninspect?.();
+      world.inputBound = false;
       el.removeEventListener('pointerdown', down);
       el.removeEventListener('pointermove', move);
       el.removeEventListener('pointerleave', leave);
@@ -162,11 +173,11 @@ function Picker({ world, onAction }: { world: World; onAction: (a: Actionable) =
   return null;
 }
 
-export function GameCanvas({ world, onAction }: { world: World; onAction: (a: Actionable) => void }) {
+export function GameCanvas({ world, onAction, onReady }: { world: World; onAction: (a: Actionable) => void; onReady?: (firstFrameMs: number) => void }) {
   return (
     <Canvas shadows="percentage" dpr={[1, 2]} orthographic camera={{ position: [20, 20, 20], near: 0.1, far: 200 }} gl={{ antialias: true }}>
       <color attach="background" args={[SCENE_LOOK.background]} />
-      <Rig world={world} />
+      <Rig world={world} onReady={onReady} />
       <Picker world={world} onAction={onAction} />
       <Environment />
       <Lights />

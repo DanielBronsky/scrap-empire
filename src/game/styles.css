@@ -22,18 +22,6 @@ canvas {
   touch-action: none;
   display: block;
 }
-.loading {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: var(--graphite);
-  font-size: 18px;
-}
-.loading.error {
-  color: #a33;
-  padding: 24px;
-  text-align: center;
-}
 .hud {
   position: fixed;
   inset: 0;

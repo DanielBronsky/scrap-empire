@@ -67,6 +67,7 @@ export async function openBrowser({ width = 1600, height = 900, port = 9333, rea
   let id = 0;
   const pending = new Map();
   const problems = [];
+  const listeners = new Map(); // CDP event method → callbacks (Task 014: Fetch.requestPaused)
   ws.onmessage = (ev) => {
     const msg = JSON.parse(ev.data);
     if (msg.id && pending.has(msg.id)) {
@@ -75,6 +76,7 @@ export async function openBrowser({ width = 1600, height = 900, port = 9333, rea
       return;
     }
     const p = msg.params;
+    for (const cb of listeners.get(msg.method) ?? []) cb(p);
     if (msg.method === 'Runtime.consoleAPICalled' && ['error', 'warning', 'assert'].includes(p.type)) {
       problems.push(`console.${p.type}: ` + p.args.map((a) => a.value ?? a.description ?? '').join(' '));
     } else if (msg.method === 'Runtime.exceptionThrown') {
@@ -106,6 +108,12 @@ export async function openBrowser({ width = 1600, height = 900, port = 9333, rea
   const page = {
     problems,
     send,
+    /** Subscribes to a CDP event; returns the unsubscribe function. */
+    on(method, cb) {
+      if (!listeners.has(method)) listeners.set(method, new Set());
+      listeners.get(method).add(cb);
+      return () => listeners.get(method).delete(cb);
+    },
     /** Evaluates an expression (awaits promises) and returns its JSON value; throws on page exceptions. */
     async eval(expression, ms) {
       const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, ms);

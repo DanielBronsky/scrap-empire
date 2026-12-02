@@ -4,7 +4,11 @@
  */
 export type AnalyticsEventName =
   | 'game_launched'
+  | 'initial_assets_loaded'
   | 'loading_completed'
+  | 'scene_ready'
+  | 'first_gameplay_action'
+  | 'decor_loaded'
   | 'loading_failed'
   | 'session_started'
   | 'session_heartbeat'

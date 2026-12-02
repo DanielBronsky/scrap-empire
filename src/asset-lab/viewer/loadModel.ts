@@ -13,9 +13,9 @@ export interface LoadedObject {
 /**
  * Loads one model on demand. No global caching (THREE.Cache stays off),
  * so each model owns its GPU resources until disposeObject() is called.
+ * `manager` (optional) lets a caller register URL handlers, e.g. the game's shared pack-atlas images (Task 014).
  */
-export async function loadModel(url: string, format: ModelFormat): Promise<LoadedObject> {
-  const manager = new THREE.LoadingManager();
+export async function loadModel(url: string, format: ModelFormat, manager = new THREE.LoadingManager()): Promise<LoadedObject> {
 
   switch (format) {
     case 'glb':

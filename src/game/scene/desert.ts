@@ -10,8 +10,11 @@ import derived from '../../../derived-assets/textures.json';
  */
 export interface DesertTextures {
   sand: THREE.Texture;
+  /** Task 014: starts as a flat 512² placeholder; `loadSandNormal` swaps the real image in after the first frame. */
   sandNormal: THREE.Texture;
   rust: THREE.Texture;
+  /** Clones of `sandNormal` made by sandMaterial (they share its image; each needs its own version bump). */
+  normalClones: THREE.Texture[];
 }
 
 const file = (suffix: string) => {
@@ -20,21 +23,40 @@ const file = (suffix: string) => {
   return t.file;
 };
 
+const NORMAL = 'red_sand_nor_gl_512.jpg';
+const setup = (t: THREE.Texture, srgb: boolean) => {
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.anisotropy = 4;
+  return t;
+};
+
+/**
+ * Critical desert textures (sand colour, rust — rust also drives wear and the active car's condition). Task 014:
+ * the sand normal map is cosmetic, so it starts as a flat-normal placeholder of the same size (same shader, same
+ * GPU allocation) and arrives later through loadSandNormal; the fully loaded ground is unchanged.
+ */
 export async function loadDesertTextures(): Promise<DesertTextures> {
   const loader = new THREE.TextureLoader();
-  const load = async (suffix: string, srgb: boolean) => {
-    const t = await loader.loadAsync(assetUrl(file(suffix)));
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-    t.anisotropy = 4;
-    return t;
-  };
-  const [sand, sandNormal, rust] = await Promise.all([
-    load('red_sand_diff_512.jpg', true),
-    load('red_sand_nor_gl_512.jpg', false),
-    load('rusty_metal_02_diff_512.jpg', true),
-  ]);
-  return { sand, sandNormal, rust };
+  const load = async (suffix: string, srgb: boolean) => setup(await loader.loadAsync(assetUrl(file(suffix))), srgb);
+  const [sand, rust] = await Promise.all([load('red_sand_diff_512.jpg', true), load('rusty_metal_02_diff_512.jpg', true)]);
+  const flat = document.createElement('canvas');
+  flat.width = flat.height = 512; // = the derived normal map size: the real image replaces it in place
+  const ctx = flat.getContext('2d', { willReadFrequently: true }); // CPU canvas: a GPU one costs a readback on upload
+  if (ctx) {
+    ctx.fillStyle = 'rgb(128,128,255)'; // tangent-space "straight up"
+    ctx.fillRect(0, 0, 512, 512);
+  }
+  return { sand, rust, sandNormal: Object.assign(setup(new THREE.Texture(flat), false), { needsUpdate: true }), normalClones: [] };
+}
+
+/** Swaps the real sand normal image into the placeholder and every clone of it. Rejects on failure (cosmetic). */
+export async function loadSandNormal(tex: DesertTextures): Promise<void> {
+  const img = await new THREE.ImageLoader().loadAsync(assetUrl(file(NORMAL)));
+  for (const t of [tex.sandNormal, ...tex.normalClones]) {
+    t.image = img;
+    t.needsUpdate = true;
+  }
 }
 
 /** Deterministic value noise in [0,1] (no Math.random: same yard every load). */
@@ -60,6 +82,7 @@ export function sandMaterial(tex: DesertTextures, size: number, tint = SAND_TINT
   map.repeat.set(size / SAND_TILE, size / SAND_TILE);
   const nrm = tex.sandNormal.clone();
   nrm.repeat.copy(map.repeat);
+  tex.normalClones.push(nrm);
   return new THREE.MeshStandardMaterial({
     map,
     normalMap: nrm,
@@ -136,12 +159,12 @@ export const DECOR: [DecorKey, number, number, number, number?, boolean?][] = [
   ['grass', 11.2, -4.2, 1.1],
   ['stoneSmallG', 1.2, -6.8, 0.2],
   // left, by the access road
-  ['stoneLargeB', -13.6, 4.6, 0.9],
+  ['stoneLargeB', -14.9, 4.4, 0.9], // task 015: was -13.6, 4.6 — the road pile's bumper cut into it
   ['stoneSmallG', -12.6, -3.4, 2.4],
   ['grass', -12.2, 3.0, 0.4],
   ['grass', -14.4, -2.6, 2.0, 1.2],
   // right of the terminal
-  ['stoneLargeD', 15.2, 1.2, 2.6, 0.85],
+  ['stoneLargeD', 15.4, 2.3, 2.6, 0.85], // task 015: was 15.2, 1.2 — the terminal pile's door/bumper cut into it
   ['stoneSmallH', 16.2, -3.0, 0.8],
   ['grass', 13.4, 4.6, 1.5],
   // front edge
@@ -157,5 +180,5 @@ export const DECOR: [DecorKey, number, number, number, number?, boolean?][] = [
 export const TYRE_STACKS: [number, number, number][] = [
   [-2.6, -4.7, 3],
   [-1.5, -5.2, 2],
-  [-2.1, -5.9, 1],
+  [-1.1, -6.1, 1], // task 015: was -2.1, -5.9 — the tyre sat inside the SUV hulk's side
 ];

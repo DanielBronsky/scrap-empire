@@ -3,11 +3,11 @@ import { LAYOUT, TIMING } from '../config';
 import type { Action } from '../state/logic';
 import { WHEELS, type CarStage, type GameState, type WheelId } from '../state/types';
 import { PALETTE } from '../../asset-lab/styling/materialLibrary';
-import type { AssetKey, Template } from './assets';
+import type { AssetKey, Template, Templates } from './assets';
 import { buildPress, type Press } from './press';
 import { DECOR, TYRE_STACKS, dryRecolor, inert, sandGround, sandMaterial, type DesertTextures } from './desert';
 import { applyWear } from './wear';
-import { BODY_STACK, GARAGE, LOT_PATCHES, SCRAP_PILES, STORED_CARS, settle, type YardCarKey } from './yard';
+import { BODY_STACK, GARAGE, LOT_PATCHES, SCRAP_PILES, STORED_CARS, rest, settle, type YardCarKey } from './yard';
 import { corners, silhouette } from './camera';
 import { conditionMaterial, conditionOf, type BodyFrame, type CarCondition } from './carCondition';
 
@@ -94,12 +94,20 @@ export class World {
   private bodyFrame: BodyFrame;
   /** Number of decor objects placed (desert look only; never interactive). */
   decorCount = 0;
+  /** Task 014: shared worn / dry-recoloured / dusty materials (critical yard + deferred decor), freed in dispose. */
+  private worn = new Map<string, THREE.Material>();
+  private dry = new Map<string, THREE.Material>();
+  /** Task 014: deferred decor placed (once). */
+  private decorAdded = false;
+  /** Task 014: set while the canvas picker listens for taps (controls-ready condition). */
+  inputBound = false;
   /** Task 013: active zones for camera framing as world points (built once; layout is static). */
   readonly zones = new Map<Zone, THREE.Vector3[]>();
 
   /** `desert` = Task 006 visual preset textures; null = classic Phase 2.0 look. */
+  /** `t` = critical templates (assets.ts criticalKeys); decor arrives later through addDecor. */
   constructor(
-    private t: Record<AssetKey, Template>,
+    private t: Templates,
     initial: GameState,
     private dispatch: (a: Action) => boolean,
     private desert: DesertTextures | null = null,
@@ -112,7 +120,7 @@ export class World {
       this.baleMat.color.set('#c79a7c');
       this.disposables.push(desert.sand, desert.sandNormal, desert.rust);
     }
-    const carT = t.car.root;
+    const carT = this.tpl('car').root;
     carT.updateMatrixWorld(true);
     const bodyNode = carT.getObjectByName('body')!;
     const bb = new THREE.Box3().setFromObject(bodyNode);
@@ -136,7 +144,7 @@ export class World {
     flat.updateMatrixWorld(true);
     const wb = new THREE.Box3().setFromObject(flat);
     this.wheelThickness = wb.max.y - wb.min.y;
-    this.palletTop = t.pallet.size.y;
+    this.palletTop = this.tpl('pallet').size.y;
 
     this.press = buildPress(this.body.maxY);
     this.press.group.position.copy(v3(LAYOUT.press));
@@ -190,8 +198,14 @@ export class World {
     if (garage) this.zones.set('garage', silhouette(garage));
   }
 
+  private tpl(key: AssetKey): Template {
+    const t = this.t[key];
+    if (!t) throw new Error(`model ${key} not loaded`);
+    return t;
+  }
+
   private place(key: AssetKey, pos: THREE.Vector3, rotY = 0, action?: Actionable) {
-    const o = this.t[key].root.clone(true);
+    const o = this.tpl(key).root.clone(true);
     o.position.copy(pos);
     o.rotation.y = rotY;
     if (action) o.userData.action = action;
@@ -239,7 +253,7 @@ export class World {
     this.place('pallet', v3(LAYOUT.pallet)).userData.src = 'config.ts LAYOUT.pallet';
     this.place('skip', v3(LAYOUT.skip)).userData.src = 'config.ts LAYOUT.skip';
     this.place('terminal', v3(LAYOUT.terminal), (-3 * Math.PI) / 4, { kind: 'terminal' }).userData.src = 'config.ts LAYOUT.terminal'; // screen towards the camera
-    const fence = this.t.fence;
+    const fence = this.tpl('fence');
     const alongX = fence.size.x >= fence.size.z;
     const step = Math.max(fence.size.x, fence.size.z);
     const fences: THREE.Object3D[] = [];
@@ -250,9 +264,12 @@ export class World {
     if (d) this.dressDesert(d, fences);
   }
 
-  /** Task 006: wear on yard metal (never on the car), dry-palette decor. Visual only, not interactive. */
+  /**
+   * Task 006: wear on yard metal (never on the car), tyre stacks, workshop. Visual only, not interactive.
+   * Task 014: only what the critical models allow; models-only decor comes later in addDecor.
+   */
   private dressDesert(d: DesertTextures, fences: THREE.Object3D[]) {
-    const worn = new Map<string, THREE.Material>();
+    const worn = this.worn;
     for (const o of this.root.children) {
       if (o.name === 'skip') applyWear(o, d.rust, { amount: 0.75, height: 1.4 }, worn);
       if (o.name === 'terminal') applyWear(o, d.rust, { amount: 0.3, height: 0.6 }, worn);
@@ -262,20 +279,6 @@ export class World {
       const std = m.material as THREE.MeshStandardMaterial;
       if (std.metalness >= 0.7) continue; // polished hydraulic rod stays clean
       applyWear(m, d.rust, { amount: std.color.getHexString() === new THREE.Color(PALETTE.yellow).getHexString() ? 0.35 : 0.3, height: 0.6 }, worn);
-    }
-    const dry = new Map<string, THREE.Material>();
-    for (const [i, [key, x, z, rotY, scale = 1, laidFlat = false]] of DECOR.entries()) {
-      const o = this.place(key, new THREE.Vector3(x, 0, z), rotY);
-      o.userData.src = `desert.ts DECOR[${i}]`;
-      o.scale.setScalar(scale);
-      if (laidFlat) {
-        o.rotation.z = Math.PI / 2;
-        settle(o, []); // rest the tipped piece on the ground
-      }
-      dryRecolor(o, dry);
-      inert(o);
-      o.userData.decor = true;
-      this.decorCount++;
     }
     for (const [s, [x, z, n]] of TYRE_STACKS.entries()) {
       for (let i = 0; i < n; i++) {
@@ -289,22 +292,50 @@ export class World {
       }
       this.decorCount++;
     }
-    this.composeYard(d, worn);
-    this.disposables.push(...worn.values(), ...dry.values());
-  }
-
-  /** Tasks 008/012: workshop, old-car storage, a stack of flattened hulks, scrap piles. Inert decor only. */
-  private composeYard(d: DesertTextures, worn: Map<string, THREE.Material>) {
-    const decor = (o: THREE.Object3D) => {
-      inert(o);
-      o.userData.decor = true;
-      this.decorCount++;
-    };
+    // workshop: critical in the desert look (it is a camera zone, see camera.ts)
     const garage = this.place('garage', new THREE.Vector3(GARAGE[0], 0, GARAGE[1]), GARAGE[2]);
     garage.scale.setScalar(GARAGE[3]);
     garage.userData.src = 'yard.ts GARAGE';
     applyWear(garage, d.rust, { amount: 0.4, height: 1.2 }, worn);
-    decor(garage);
+    this.inertDecor(garage);
+  }
+
+  private inertDecor(o: THREE.Object3D) {
+    inert(o);
+    o.userData.decor = true;
+    this.decorCount++;
+  }
+
+  /**
+   * Task 014: deferred decor (desert look only) — Task 006 stones/grass/debris and Tasks 008/012 old-car storage,
+   * flattened-hulk stack, scrap piles. Placed once, after the first frame; a missing (failed) model is skipped.
+   * Same positions, materials and wear as when everything loaded up front. Returns the number of roots placed.
+   */
+  addDecor(extra: Templates): number {
+    const d = this.desert;
+    if (!d || this.decorAdded) return 0;
+    this.decorAdded = true;
+    Object.assign(this.t, extra);
+    const has = (k: AssetKey) => !!this.t[k];
+    const before = this.root.children.length;
+    for (const [i, [key, x, z, rotY, scale = 1, laidFlat = false]] of DECOR.entries()) {
+      if (!has(key)) continue;
+      const o = this.place(key, new THREE.Vector3(x, 0, z), rotY);
+      o.userData.src = `desert.ts DECOR[${i}]`;
+      o.scale.setScalar(scale);
+      if (laidFlat) {
+        o.rotation.z = Math.PI / 2;
+        settle(o, []); // rest the tipped piece on the ground
+      }
+      dryRecolor(o, this.dry);
+      this.inertDecor(o);
+    }
+    this.composeYard(d, this.worn, has);
+    return this.root.children.length - before;
+  }
+
+  /** Tasks 008/012: old-car storage, a stack of flattened hulks, scrap piles. Inert decor only. */
+  private composeYard(d: DesertTextures, worn: Map<string, THREE.Material>, has: (k: AssetKey) => boolean) {
     /** Old car: worn (world-space rust, shared per source material); wheelless hulks drop onto the ground. */
     const hulk = (key: YardCarKey, x: number, z: number, rotY: number, wheels: boolean) => {
       const o = this.place(key, new THREE.Vector3(x, 0, z), rotY);
@@ -324,28 +355,31 @@ export class World {
         m.material = dm;
       });
       applyWear(o, d.rust, { amount: wheels ? 0.6 : 0.85, height: 1.4, scale: 0.7 }, worn);
-      decor(o);
+      this.inertDecor(o);
       return o;
     };
     for (const [i, [key, x, z, rotY, wheels]] of STORED_CARS.entries()) {
+      if (!has(key)) continue;
       const o = hulk(key, x, z, rotY, wheels);
       o.userData.src = `yard.ts STORED_CARS[${i}]`;
       settle(o, []);
     }
-    const stack: THREE.Box3[] = [];
+    const stack: THREE.Object3D[] = [];
     for (const [i, [key, rotY]] of BODY_STACK.bodies.entries()) {
+      if (!has(key)) continue;
       const o = hulk(key, BODY_STACK.x, BODY_STACK.z, rotY, false);
       o.userData.src = `yard.ts BODY_STACK.bodies[${i}]`;
       o.scale.y = BODY_STACK.flatten;
-      settle(o, stack);
+      rest(o, stack); // task 015: real contact, not AABB tops
     }
     for (const [p, { at, pieces }] of SCRAP_PILES.entries()) {
-      const under: THREE.Box3[] = [];
+      const under: THREE.Object3D[] = [];
       for (const [i, [key, dx, dz, rotY, laidFlat]] of pieces.entries()) {
+        if (!has(key)) continue;
         const o = this.place(key, new THREE.Vector3(at[0] + dx, 0, at[1] + dz), rotY);
         o.userData.src = `yard.ts SCRAP_PILES[${p}].pieces[${i}]`;
         if (laidFlat) o.rotation.z = Math.PI / 2;
-        settle(o, under);
+        rest(o, under); // task 015: real contact, not AABB tops
         inert(o);
         o.userData.decor = true;
       }
@@ -405,7 +439,7 @@ export class World {
   }
 
   private createCar(id: string, stage: CarStage, removed: WheelId[]) {
-    const model = this.t.car.root.clone(true);
+    const model = this.tpl('car').root.clone(true);
     const root = new THREE.Group();
     root.name = id;
     root.rotation.y = Math.PI / 2; // car faces +Z in the pack → drive along +X
@@ -429,7 +463,7 @@ export class World {
   /** Swaps the body material (shared per condition); null = the template's own material (classic look). */
   private setCondition(v: CarVis, c: CarCondition | null) {
     v.condition = c;
-    const src = this.t.car.root.getObjectByName('body') as THREE.Mesh;
+    const src = this.tpl('car').root.getObjectByName('body') as THREE.Mesh;
     if (!c || !this.desert) {
       v.body.material = src.material;
       return;
@@ -706,7 +740,7 @@ export class World {
 
   /** Measured fit of the car body in the press (metres). */
   pressFit() {
-    const s = this.t.car.size; // normalized (x = width, z = length) before the 90° turn
+    const s = this.tpl('car').size; // normalized (x = width, z = length) before the 90° turn
     return {
       car: { length: s.z, width: s.x, height: this.body.maxY },
       interior: this.press.interior,
@@ -728,5 +762,6 @@ export class World {
 
   dispose() {
     this.disposables.forEach((d) => d.dispose());
+    for (const m of [...this.worn.values(), ...this.dry.values()]) m.dispose();
   }
 }

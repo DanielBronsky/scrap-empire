@@ -3,6 +3,7 @@ import { nextSaleTxId, saleValue, type Action } from './state/logic';
 import { dispatch, gameStore, toast } from './state/store';
 import { WHEELS } from './state/types';
 import type { Actionable } from './scene/World';
+import { gameplayAction } from './startup';
 
 export type Intent = Actionable | { kind: 'receive' } | { kind: 'sell' } | { kind: 'upgrade' };
 
@@ -29,6 +30,12 @@ export function sceneDispatch(a: Action): boolean {
 
 /** Maps a player input (3D tap or HUD button) to a game action + short feedback. */
 export function perform(i: Intent): boolean {
+  const ok = act(i);
+  if (ok) gameplayAction(i.kind); // Task 014: first accepted command of the page (hints / refusals don't count)
+  return ok;
+}
+
+function act(i: Intent): boolean {
   const s = gameStore.getState();
   const car = s.car;
   switch (i.kind) {

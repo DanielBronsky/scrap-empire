@@ -1,6 +1,6 @@
 # Loading & platform SDK
 
-Status: **design only. Nothing here is implemented.** No SDK, ads, purchases or server are connected. One spec for tasks 009 (loading / SDK / analytics audit) and 010 (platform advertising audit) — don't create parallel ones. Task status: `ROADMAP.md` only.
+Status: **design, except the startup part of stage 3 (task 014: static loader, critical/deferred assets, local startup marks).** No SDK, ads, purchases or server are connected. One spec for tasks 009 (loading / SDK / analytics audit) and 010 (platform advertising audit) — don't create parallel ones. Task status: `ROADMAP.md` only.
 Provenance note (task 011, 2026-12-01): 009 and 010 ran in parallel; 010 rewrote this file and the 009 sections were lost. §2, §4, §5 were restored from the developer's 009 report, `ROADMAP.md`, `TECHNICAL_ARCHITECTURE.md`, `ANALYTICS.md` and the 009 spec. 009 details not present in those sources are lost and are **not** re-invented here.
 
 Ads detail: `ADVERTISING.md`. Events/metrics: `ANALYTICS.md`. Save: `SAVE_SYSTEM.md`.
@@ -24,9 +24,10 @@ Relayed by the developer from Playgama support; **not verified against current p
 - **Sandbox Avg Play Time** — mean over the last 200 Qualifying Plays.
 - **Ad Shows per Play** — mean ad shows over all Qualifying Plays.
 
-## 3. Current startup chain (code, 2026-12-01)
+## 3. Current startup chain (code, task 014, 2026-12-02)
+0. `game.html`: static loader `#boot` (inline CSS, spinner + text, no %), painted before any JS; build adds `<link rel="preload">` for the critical files (`vite.game.config.ts` `criticalPreload`). Script download failure → error text + «Повторить» (reload). App failure (`loading_failed`) → same error state.
 1. `game.html` → `src/game/main.tsx`: imports `state/store.ts` (module init: storage probe, `AnalyticsManager`, `SaveManager.load()` main→backup→new, `recoverInterrupted`, immediate save, `SessionTracker`), then `analytics.track('game_launched')`, `session.start()` (`session_started`), global error handlers, first `pointerdown` → `first_interaction` (fires even on the loading screen).
-2. `src/game/App.tsx`: `loadGameAssets` + `loadDesertTextures` in parallel → `new World` → `loading_completed {ms}` / `loading_failed` → renders `GameCanvas` + `Hud`. **No menu; the yard is playable as soon as it renders.**
+2. `src/game/App.tsx`: **critical tier** (`src/game/criticalAssets.ts`: car, terminal, pallet, skip, fence + garage in the desert look; sand colour + rust textures) → `initial_assets_loaded` → `new World` → loader removed (before the canvas mounts) → `loading_completed` → `GameCanvas` + `Hud` → first framed frame with the picker bound = **`scene_ready`** (controls ready) → **deferred tier** in the background: 15 decor models (max 3 in flight) + sand normal map (flat 512² placeholder swapped in place) → `World.addDecor` → `decor_loaded`. A failed decor model is skipped (`decorFailed`), never an error. Save restore needs only the critical tier. **No menu; the yard is playable as soon as it renders.** Images are shared per load (`GameAssetLoader`): each pack `colormap.png` fetched once, one `Source` per atlas, one texture per derived atlas.
 3. Gameplay: input → `intents.perform()` → `store.dispatch()` (pure `logic.apply`, tx-id ledger, synchronous save after every accepted action). Time-driven animations: `World.update(dt)` from `GameCanvas` `useFrame`; animation end dispatches `carArrived` / `completeCrush`.
 
 ## 4. Measurements (historical, task 009 — not re-measured)
@@ -41,8 +42,21 @@ Source: developer-relayed 009 report, 2026-12-01. **One run each**, headless Chr
 **Not checked:** real devices (weak Android, iOS), real hosting/CDN compression, platform iframes. Other numbers: Phase 2.0 bundle 1.29 MB; Task 006 build 1 637 656 → 2 052 356 B (`ROADMAP.md`, build output size, not network).
 Before any optimisation: reproducible baseline (committed script, fixed profile, several runs, real Android) — see §10 stage 2.
 
+### Task 014 baseline vs result (2026-12-02) — `scripts/measure-startup.mjs`, data `docs/perf/startup-{before,after}.json`
+Production build on a local static server (gzip for html/js/css/json, binary assets uncompressed; html no-cache, rest max-age), headless Chrome + **SwiftShader (CPU, not a mobile GPU)**, 390×844, 3 runs per scenario, **median**. slow = CDP 1.6 Mbit/s down / 750 kbit/s up, RTT 150 ms, CPU ×4. `firstFrame` = first WebGL draw into the screen; `controls` = first animation frame after it with the HUD mounted (app mark `se:controls` agrees within a few ms). Bytes = `transferSize` up to `controls`.
+| Scenario | first frame before → after | controls before → after | requests / KB before controls |
+|---|---|---|---|
+| fast cold | 223 → 438 ms | 293 → 513 ms (runs 298 / 513; before 290 / 293) | 43 / 2133 → 17 / 946 |
+| fast warm | 200 → 196 ms | 268 → 265 ms | 43 / 1 → 21 / 2 |
+| **slow cold** | **11.80 → 5.68 s** | **11.92 → 5.78 s** | 43 / 2133 → 17 / 946 |
+| slow warm | 0.67 → 0.64 s | 0.81 → 0.74 s | 43 / 1 → 21 / 2 |
+Everything incl. decor: 43 requests / 2133 KB → 33 / 2136 KB (pack atlas 13 → 3 fetches; decor + normal map finish after controls — slow cold ≈ 12.1 s, i.e. later than the old all-at-once 11.9 s, by design). JS 1.29 MB / 358 KB gzip (unchanged, one chunk); `dist-game` 3.06 MB. The first run in a fresh browser is slower in both builds (~3 s fast cold: GPU program cache empty) — the median hides it. Fast cold/warm: no gain expected; fast cold varies 0.3–0.5 s between runs in both builds (SwiftShader), 3 runs are not enough to separate that from noise.
+- Slow cold is now bandwidth-bound: ≈946 KB at 200 KB/s ≈ 4.7 s + RTT; the JS (358 KB) arrives last because preloads share the link (`boot` ≈ 5.3 s). Further gains need fewer critical bytes: rust texture 125 KB (also drives wear + the active car's condition → deferring it changes the first frames' look: developer decision), car GLB 172 KB, garage 91 KB (camera zone), JS (brotli on hosting, code splitting — not done).
+- Found while measuring: a full-screen DOM layer over the canvas during the first frame delayed shader compilation by ~1 s in headless Chrome; the loader is therefore removed when the World exists, right before the canvas mounts (same moment the old React loader disappeared). Real devices unknown.
+- **Not measured:** real Android / iOS, real hosting/CDN (compression, HTTP/2), platform iframes. Stays open (§10 stage 2).
+
 ## 5. Bottlenecks & startup target (task 009)
-Bottlenecks (from the 009 audit): every model and texture gates the first frame; pack atlas downloaded per model and duplicated as GPU textures; blank page until the JS bundle runs; single JS chunk; no `scene_ready` / `gameReady` signal; `first_interaction` can fire before the scene is ready.
+Bottlenecks (from the 009 audit; task 014 fixed the first five for decor/atlases/loader/readiness — see §4): every model and texture gates the first frame; pack atlas downloaded per model and duplicated as GPU textures; blank page until the JS bundle runs; single JS chunk; no `scene_ready` / `gameReady` signal; `first_interaction` can fire before the scene is ready.
 Target sequence:
 ```
 page open → static loader in game.html → minimal app bootstrap
@@ -117,7 +131,7 @@ Only the Playgama support statements (§2) exist — **not verified against publ
 Each stage = own task with its own approval. Regression checks every stage: full car loop, saves/reload, touch, (ads when present); real devices + slow-network profile where stated.
 1. **Finish Task 008** + developer visual review.
 2. **Reproducible loading baseline** (committed script, fixed network/CPU profile, several runs, cold/warm, real Android + real hosting) + **real playtest** (`PLAYTEST.md`). (009 "base measurements")
-3. **Minimal startup optimisation**: static loader; critical asset tier; exact readiness (`scene_ready`) with no false first actions; then bundle split / texture reuse only as stage-2 numbers justify. Internal funnel events added here. (009 "startup optimisation" + "internal events")
+3. **Minimal startup optimisation** — *startup part done in task 014 (headless; see §3–4); real-device numbers still open*: static loader; critical asset tier; exact readiness (`scene_ready`) with no false first actions; then bundle split / texture reuse only as stage-2 numbers justify. Internal funnel events added here. (009 "startup optimisation" + "internal events")
 4. **Gameplay evaluation and mechanics expansion** (Phase 3 validation, then Phase 4/5 per ROADMAP).
 5. **Platform layer + mock** (separately approved): contract + Local adapter + PauseController + AdManager; lifecycle/failure tests via mock (`ADVERTISING.md` matrix); analytics + save hooks. (009 "mock/standalone adapter"; 010 stages 1–3)
 6. **SDK / ads** (separately approved; production ads only in Phase 6, CLAUDE rule 10): one platform adapter at a time after reading its current official SDK docs; then real devices in the platform iframe + slow network. (009 "Playgama" + "other platforms"; 010 stages 4–5)

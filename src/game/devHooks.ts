@@ -5,6 +5,7 @@ import { SCENE_LOOK } from './scene/look';
 import type { CarCondition } from './scene/carCondition';
 import { cameraView } from './scene/GameCanvas';
 import { hudAvail, TOUCH_RADIUS } from './scene/camera';
+import { startup } from './startup';
 
 /**
  * Dev-only hooks for scripts/verify-game.mjs (headless Chrome). Installed only when import.meta.env.DEV,
@@ -26,6 +27,8 @@ export function installDevHooks(world: World) {
     look: () => ({ preset: SCENE_LOOK.preset, decor: world.decorCount }),
     render: () => world.renderStats(),
     decorProbe: () => world.decorProbe(),
+    /** Task 014: startup marks (ms) + deferred decor status. */
+    startup: () => ({ ...startup, marks: performance.getEntriesByType('mark').filter((m) => m.name.startsWith('se:')).map((m) => m.name.slice(3)) }),
     /** Task 013: camera readout, free area between HUD panels, wheel tap targets (CSS px). */
     view: () => ({ ...cameraView, avail: hudAvail(canvas()) }),
     wheelTargets: () => world.wheelTargets(canvas(), TOUCH_RADIUS),
@@ -38,5 +41,7 @@ export function installDevHooks(world: World) {
     run: () => analytics.run,
     playtest: () => playtestExport(),
     saveNow: () => saves.save(gameStore.getState(), 'test'),
+    /** Task 015: scene QA (scripts/scene-qa.mjs) — inventory + diagnostic renders with a separate camera. */
+    world,
   };
 }

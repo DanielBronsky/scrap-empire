@@ -5,8 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>Scrap Empire — prototype 2.0 (internal)</title>
+    <!-- Task 014: static loader, painted before the game JS arrives. No progress %, no button to start: it disappears
+         when the critical assets are in (the canvas mounts right after). Error state only when the game script fails to load (or the app reports a failure). -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #b9c9d6; }
+      #boot { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 24px; text-align: center;
+        background: #b9c9d6; color: #39454e; font: 18px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+      #boot .spin { width: 28px; height: 28px; margin: 0 auto 14px; border: 3px solid rgba(57, 69, 78, 0.25); border-top-color: #39454e;
+        border-radius: 50%; animation: boot-spin 0.9s linear infinite; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      #boot .detail { margin-top: 6px; font-size: 13px; opacity: 0.75; overflow-wrap: anywhere; }
+      #boot button { display: none; margin-top: 16px; min-height: 44px; padding: 0 22px; border: 0; border-radius: 10px;
+        background: #f4b334; color: #39454e; font: 600 17px system-ui, sans-serif; cursor: pointer; }
+      #boot.failed .spin { display: none; }
+      #boot.failed .msg { color: #a33; }
+      #boot.failed button { display: inline-block; }
+    </style>
   </head>
   <body>
+    <div id="boot" role="status" aria-live="polite">
+      <div>
+        <div class="spin"></div>
+        <div class="msg">Загрузка двора…</div>
+        <div class="detail"></div>
+        <button type="button" onclick="location.reload()">Повторить</button>
+      </div>
+    </div>
+    <script>
+      // The game script (or one of its chunks) failed to download: show the retry state instead of an endless spinner.
+      window.addEventListener('error', function (e) {
+        var t = e.target, b = document.getElementById('boot');
+        if (!b || !t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+        b.className = 'failed';
+        b.querySelector('.msg').textContent = 'Не удалось загрузить игру';
+        b.querySelector('.detail').textContent = 'Проверь соединение и попробуй ещё раз.';
+      }, true);
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/game/main.tsx"></script>
   </body>

@@ -21,7 +21,9 @@
 | 009 loading/SDK/analytics audit | **audit done** per report (docs only); doc section lost in a parallel overwrite, **restored in 011** from report + other docs; lost details not re-invented |
 | 010 platform advertising audit | **audit done** per report (docs only); results intact |
 | 011 state reconciliation | done (docs only) |
-| Startup optimisation, platform layer/mock, SDK/ads, real-device testing | **not started** — separate stages, `LOADING_AND_PLATFORM_SDK.md` §10; each needs its own task + approval |
+| 014 startup performance (baseline + critical assets) | **done** 2026-12-02, headless only (section below); real Android/iOS + hosting not measured |
+| 015 scene visual QA | **done** 2026-12-02, headless only (`docs/SCENE_VISUAL_QA.md`): 74 roots + dynamic states audited, overlaps + floating scrap pieces (AABB settle → real mesh contact) fixed; real GPU/phone not checked |
+| Platform layer/mock, SDK/ads, real-device testing | **not started** — separate stages, `LOADING_AND_PLATFORM_SDK.md` §10; each needs its own task + approval |
 
 ## Phase 1 status (2026-12-01, runtime-checked in headless Chrome)
 - Done: manifest with 15 categories + tags (397 models: 309 GLB, 88 FBX; 6 packs); Asset Lab (browser, search, categories, format filter, cameras incl. iso, grid/ground, lights/shadows, hierarchy, animations, material edit/reset with per-material limits, atlas variations, visual presets); reusable material library + Original/Styled comparison; 3 lighting presets; demo junkyard (41 models, 86 instances, fixed iso camera); lab split from future game build; console clean of our errors; disposal verified (renderer memory returns to baseline).
@@ -69,13 +71,18 @@
 - Results: `LOADING_AND_PLATFORM_SDK.md` §6–9 (service gaps, PlatformService contract + independent adapters, capability flags, lifecycle, GameMonetize facts from README/blog read 2026-12-01); `ADVERTISING.md` (single-flight ad state machine, pause/mute by reasons, attempt/start/completion timestamps, start/safety timeouts, late-callback handling, start gate, Bumper Logic 6 problems → protection/test, natural placements, per-platform policy, test matrix); sdk/ad events + metrics in `ANALYTICS.md`.
 - Unverified: Playgama + CrazyGames official docs not read (all capabilities "unverified"); GameMonetize no-fill/adblock behaviour, rewarded, cooldown values undocumented; cooldowns/timeouts and Bumper Logic remarks are hypotheses/history, not rules for all platforms; test matrix designed, not executed. Its stages 1–5 are merged into `LOADING_AND_PLATFORM_SDK.md` §10.
 
+## Startup performance (task `014-startup-performance.md`, 2026-12-02) — done, headless only
+- Done: reproducible production measurement `scripts/measure-startup.mjs` (data `docs/perf/startup-{before,after}.json`, conditions + table in `LOADING_AND_PLATFORM_SDK.md` §4); static loader in `game.html` with error/retry; critical tier (`src/game/criticalAssets.ts`) vs deferred decor + sand normal map (`World.addDecor`, ≤3 in flight, failures skipped); shared pack/derived atlases (`GameAssetLoader`: `colormap.png` 13 → 3 fetches, one GPU texture per atlas); build preloads for the critical files; local marks/events `initial_assets_loaded`, `scene_ready`, `first_gameplay_action`, `decor_loaded`, `first_interaction.scene_ready` (`src/game/startup.ts`). Fully loaded yard pixel-identical to HEAD in both looks (desert/classic, desktop/portrait/landscape; only the time-based wheel-ring pulse differs).
+- Result (median, SwiftShader): slow cold (1.6 Mbit/s, 150 ms, CPU ×4) controls **11.9 → 5.8 s**, 43 req / 2133 KB → 17 / 946 KB before controls; slow warm 0.81 → 0.74 s; fast cold/warm ~0.3–0.5 s both builds (noise). `verify:game` gained 9 task-014 checks.
+- Open / known: not at the 3–5 s internal target on the slow profile (bandwidth-bound; next candidates: rust texture 125 KB — affects wear/car condition look, needs visual approval; brotli on hosting; JS 358 KB gzip single chunk); real Android/iOS + real hosting/CDN + platform iframe not measured; headless first frames hide ~1.5 s of SwiftShader GPU work after `controls`; `?look=classic` still downloads the preloaded garage + desert textures (comparison mode only); decor pop-in after controls on slow networks (by design). Headless Chrome occasionally hangs a page (renderer unresponsive to CDP) under CPU ×4 throttling — reproduced on the HEAD build too (stress test 2026-12-02), so a tooling/SwiftShader issue, not task 014; a hung run of `measure-startup`/`verify:game` should simply be repeated.
+
 ## Next step (one; needs approval)
 Developer visual review of the yard composition + task 013 shots; then a real mobile playtest and the loading baseline below (separate tasks).
 
 Then, in order (`LOADING_AND_PLATFORM_SDK.md` §10): reproducible loading baseline + real playtest (`PLAYTEST.md`) → minimal startup optimisation (loader, critical assets, exact readiness without false first actions; bundle split / texture reuse only per measurements) → gameplay evaluation and mechanics expansion → platform layer/mock, then SDK/ads, each after separate approval. Exact SDK contracts are verified against official docs before integration.
 
 ## Open blockers
-- No reproducible loading baseline; real devices / hosting / platform iframe never tested.
+- Loading baseline exists (task 014, headless); real devices / hosting / platform iframe never tested.
 - No real playtest yet (desktop + phone); visual reviews of 001/006/007 pending.
 - Provenance items in `ASSET_CREDITS.md` open — all assets internal-only.
 - Playgama / CrazyGames official SDK docs unread; first platform not chosen.
